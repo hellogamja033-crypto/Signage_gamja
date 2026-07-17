@@ -1,0 +1,133 @@
+@model GF_Admin.Controllers.SignageDeviceListViewModel
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var sel = Model.SelectedDevice;
+    var rowOffset = (Model.Page - 1) * Model.PageSize;
+    ViewBag.SelectedDeviceId = sel != null ? (int?)sel.Id : null;
+    var dashLayoutJson = sel != null && Model.SelectedLayout != null
+        ? Newtonsoft.Json.JsonConvert.SerializeObject(Model.SelectedLayout)
+        : "null";
+    var dashMediaJson = sel != null && Model.SelectedMediaFiles != null
+        ? Newtonsoft.Json.JsonConvert.SerializeObject(Model.SelectedMediaFiles)
+        : "[]";
+    var dashScreenModeJson = sel != null
+        ? Newtonsoft.Json.JsonConvert.SerializeObject(sel.ScreenMode ?? "")
+        : "\"\"";
+}
+@section styles {
+    <link href="~/assets/css/signage.css" rel="stylesheet" />
+}
+@{
+    ViewBag.SgPageHeaderTitle = "대시보드";
+    ViewBag.SgPageDesc = "단말을 선택하고 재생 화면을 확인한 뒤, 재생·전원을 원격으로 제어합니다.";
+    ViewBag.SgPageSteps = "① 단말 선택 → ② 미리보기 확인 → ③ 재생 시작 / 중지";
+}
+<div class="sg-page" data-page-mode="dashboard">
+    @Html.Partial("_SignagePageHeader")
+    @Html.Partial("_SignageFeatureHub")
+    <div class="sg-dash-grid">
+        <div class="sg-panel sg-panel-list">
+            <div class="sg-panel-head">
+                <h2 class="sg-panel-title">단말기 목록</h2>
+                <span class="sg-badge-count">@Model.TotalCount</span>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover sg-table mb-0" id="sg_device_table">
+                    <thead>
+                        <tr>
+                            <th class="sg-col-check"><input type="checkbox" id="sg_check_all" title="전체 선택" /></th>
+                            <th class="sg-col-no">No</th>
+                            <th>단말기번호</th>
+                            <th>단말기명</th>
+                            <th>재생편성표</th>
+                            <th>화면</th>
+                            <th>등록일</th>
+                            <th>상태</th>
+                            <th class="sg-col-action">연결</th>
+                            <th class="sg-col-action">삭제</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.Devices.Count == 0)
+                        {
+                            <tr><td colspan="10" class="text-center text-muted py-4">등록된 단말기가 없습니다.</td></tr>
+                        }
+                        else
+                        {
+                            var rowIndex = 0;
+                            foreach (var d in Model.Devices)
+                            {
+                                rowIndex++;
+                                var rowNo = rowOffset + rowIndex;
+                                var isSel = sel != null && sel.Id == d.Id;
+                                <tr class="sg-device-row @(isSel ? "sg-row-selected" : "")" data-id="@d.Id">
+                                    <td class="sg-col-check"><input type="checkbox" class="sg-row-check" value="@d.Id" /></td>
+                                    <td class="sg-col-no text-center text-muted">@rowNo</td>
+                                    <td class="sg-mono">@d.DeviceNo</td>
+                                    <td>@d.DeviceName</td>
+                                    <td>@(string.IsNullOrWhiteSpace(d.ScheduleName) ? "—" : d.ScheduleName)</td>
+                                    <td>@d.ScreenMode</td>
+                                    <td>@d.RegisteredAt.ToString("yyyy.MM.dd")</td>
+                                    <td><span class="sg-status sg-status-@(d.ConnectionStatus == "연결" ? "on" : "off")">@d.ConnectionStatus</span></td>
+                                    <td class="sg-col-action">
+                                        <button type="button" class="btn btn-xs btn-outline-primary sg-btn-connect" data-id="@d.Id">연결</button>
+                                    </td>
+                                    <td class="sg-col-action">
+                                        <button type="button" class="btn btn-xs btn-outline-danger sg-btn-row-delete" data-id="@d.Id">삭제</button>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <div class="sg-panel-foot d-flex justify-content-between align-items-center">
+                <button type="button" class="btn btn-sm btn-outline-danger" id="sg_btn_delete">삭제</button>
+                @Html.Partial("_SignagePager", Model)
+            </div>
+        </div>
+
+        <div class="sg-dash-detail-row" id="sg_detail_wrap" data-device-id="@(sel != null ? sel.Id.ToString() : "")">
+            <div class="sg-panel sg-panel-info">
+                <div class="sg-panel-head">
+                    <h2 class="sg-panel-title">단말기정보</h2>
+                </div>
+                <div class="sg-panel-body" id="sg_info_body">
+                    @if (sel == null)
+                    {
+                        <div class="sg-empty-preview text-muted text-center py-4">단말기를 선택하세요.</div>
+                    }
+                    else
+                    {
+                        @Html.Partial("_SignageDeviceInfo", sel)
+                    }
+                </div>
+            </div>
+            <div class="sg-panel sg-panel-preview">
+                <div class="sg-panel-head">
+                    <h2 class="sg-panel-title">단말기 재생화면</h2>
+                </div>
+                <div class="sg-panel-body sg-panel-body--preview" id="sg_preview_body">
+                    @if (sel == null)
+                    {
+                        <div class="sg-empty-preview text-muted text-center py-4">단말기를 선택하세요.</div>
+                    }
+                    else
+                    {
+                        @Html.Partial("_SignageDevicePreview", sel)
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="application/json" id="sg_dash_layout_initial">@Html.Raw(dashLayoutJson)</script>
+<script type="application/json" id="sg_dash_media_options">@Html.Raw(dashMediaJson)</script>
+<script type="application/json" id="sg_dash_screen_mode">@Html.Raw(dashScreenModeJson)</script>
+<script type="application/json" id="sg_dash_playback_status">@Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(sel != null ? sel.PlaybackStatus : ""))</script>
+
+@section scripts {
+    <script src="~/assets/js/signage-layout.js"></script>
+    <script src="~/assets/js/signage.js"></script>
+}

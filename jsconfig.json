@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "checkJs": false,
+    "skipLibCheck": true,
+    "module": "none",
+    "target": "es5",
+    "types": []
+  },
+  "exclude": [
+    "node_modules",
+    "bin",
+    "obj",
+    "packages",
+    "assets/plugins",
+    "Upload"
+  ]
+}

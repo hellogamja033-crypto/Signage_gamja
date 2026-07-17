@@ -1,0 +1,93 @@
+@model GF_Admin.ViewModels.SignageProductListViewModel
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var rowOffset = (Model.Page - 1) * Model.PageSize;
+    ViewBag.SgPageHeaderTitle = "제품관리";
+    ViewBag.SgPageDesc = "사이니지·LED·스마트폴 등 제품 스펙, 견적, 도면을 등록하고 홈페이지에 노출합니다.";
+    ViewBag.SgPageSteps = "제품 등록 → 스펙·견적 입력 → 홈페이지 노출 ON → 저장";
+}
+@section styles {
+    <link href="~/assets/css/signage.css" rel="stylesheet" />
+}
+<div class="sg-page" data-page-mode="product">
+    @Html.Partial("_SignagePageHeader")
+
+    <div class="sg-toolbar d-flex flex-wrap align-items-center gap-2 mb-3">
+        <form method="get" action="@Url.Action("ProductList", "Signage")" class="d-flex flex-wrap align-items-center gap-2 flex-grow-1">
+            <div class="input-group sg-search-group">
+                <input type="text" name="keyword" class="form-control" placeholder="제품코드·제품명·제조사 검색" value="@Model.Keyword" />
+                <button type="submit" class="btn btn-primary">검색</button>
+            </div>
+        </form>
+        <a href="@Url.Action("ProductEdit", "Signage")" class="btn btn-success"><i class="fas fa-plus me-1"></i>제품 등록</a>
+        <button type="button" class="btn btn-outline-danger" id="sg_btn_delete">삭제</button>
+    </div>
+
+    <div class="sg-panel">
+        <div class="table-responsive">
+            <table class="table table-hover sg-table mb-0" id="sg_list_table">
+                <thead>
+                    <tr>
+                        <th class="sg-col-check"><input type="checkbox" id="sg_check_all" /></th>
+                        <th class="sg-col-no">No</th>
+                        <th>제품코드</th>
+                        <th>제품명</th>
+                        <th>제조사</th>
+                        <th>분류</th>
+                        <th>판매가</th>
+                        <th>최종견적</th>
+                        <th>마진</th>
+                        <th>홈페이지</th>
+                        <th class="sg-col-action">편집</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.Products.Count == 0)
+                    {
+                        <tr><td colspan="11" class="text-center text-muted py-4">등록된 제품이 없습니다.</td></tr>
+                    }
+                    else
+                    {
+                        var rowIndex = 0;
+                        foreach (var p in Model.Products)
+                        {
+                            rowIndex++;
+                            var rowNo = rowOffset + rowIndex;
+                            <tr class="sg-product-row" data-id="@p.Id">
+                                <td class="sg-col-check"><input type="checkbox" class="sg-row-check" value="@p.Id" /></td>
+                                <td class="sg-col-no text-center text-muted">@rowNo</td>
+                                <td class="sg-mono fw-semibold">@p.ProductCode</td>
+                                <td>@p.ProductName</td>
+                                <td>@(string.IsNullOrWhiteSpace(p.Manufacturer) ? "—" : p.Manufacturer)</td>
+                                <td>@(string.IsNullOrWhiteSpace(p.Category) ? "—" : p.Category)</td>
+                                <td>@p.SellingPrice.ToString("N0")</td>
+                                <td class="fw-semibold text-primary">@p.FinalEstimatePrice.ToString("N0")</td>
+                                <td>@(p.MarginRate.ToString("N1"))%</td>
+                                <td>
+                                    @if (p.ShowOnHomepage)
+                                    {
+                                        <span class="badge bg-success">노출</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary">숨김</span>
+                                    }
+                                </td>
+                                <td class="sg-col-action">
+                                    <a href="@Url.Action("ProductEdit", "Signage", new { id = p.Id })" class="btn btn-xs btn-outline-primary">편집</a>
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="sg-panel-foot d-flex justify-content-end">
+            @Html.Partial("_SignagePager", Model)
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script src="~/assets/js/signage.js"></script>
+}

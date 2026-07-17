@@ -1,0 +1,148 @@
+@model GF_Admin.ViewModels.SignageProductEditViewModel
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.SgPageHeaderTitle = Model.Id > 0 ? "제품 편집" : "제품 등록";
+    ViewBag.SgPageDesc = "18개 항목을 입력하면 마진율·최종견적가가 자동 계산됩니다. 홈페이지 노출을 켜면 공개 페이지에 표시됩니다.";
+    ViewBag.SgPageSteps = "기본정보 → 사양 → 견적 → 도면 → 홈페이지 노출 → 저장";
+}
+@section styles {
+    <link href="~/assets/css/signage.css" rel="stylesheet" />
+}
+<div class="sg-page" data-page-mode="product-edit" data-product-id="@Model.Id">
+    @Html.Partial("_SignagePageHeader")
+    <div class="d-flex justify-content-end mb-3">
+        <a href="@Url.Action("ProductList", "Signage")" class="btn btn-outline-secondary btn-sm">목록으로</a>
+    </div>
+
+    @Html.AntiForgeryToken()
+
+    <div class="row g-3">
+        <div class="col-lg-8">
+            <div class="sg-panel mb-3">
+                <div class="sg-panel-head"><h2 class="sg-panel-title">① 기본 정보</h2></div>
+                <div class="sg-panel-body">
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">제품코드 <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="sg_prd_code" maxlength="50" value="@Model.ProductCode" placeholder="예: SG-LED-P2.5" />
+                        </div>
+                        <div class="col-md-8">
+                            <label class="form-label fw-semibold">제품명 <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="sg_prd_name" maxlength="200" value="@Model.ProductName" placeholder="예: 실내용 P2.5 LED 전광판" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">제조사</label>
+                            <input type="text" class="form-control" id="sg_prd_manufacturer" maxlength="120" value="@Model.Manufacturer" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">분류</label>
+                            <select class="form-control" id="sg_prd_category">
+                                <option value="">선택</option>
+                                @{
+                                    var cats = new[] { "디지털사이니지", "LED전광판", "스마트폴", "수신카드/칩", "제어장비", "기타" };
+                                    foreach (var c in cats)
+                                    {
+                                        <option value="@c" @(Model.Category == c ? "selected" : "")>@c</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">홈페이지 요약</label>
+                            <textarea class="form-control" id="sg_prd_summary" rows="2" maxlength="500" placeholder="홈페이지 카드에 표시될 한 줄 설명">@Model.Summary</textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sg-panel mb-3">
+                <div class="sg-panel-head"><h2 class="sg-panel-title">② 사양</h2></div>
+                <div class="sg-panel-body">
+                    <div class="row g-3">
+                        <div class="col-md-6"><label class="form-label">칩</label><input type="text" class="form-control" id="sg_prd_chip" value="@Model.Chip" /></div>
+                        <div class="col-md-6"><label class="form-label">전원공급 장치 브랜드</label><input type="text" class="form-control" id="sg_prd_power_supply" value="@Model.PowerSupplyBrand" /></div>
+                        <div class="col-md-6"><label class="form-label">수신카드</label><input type="text" class="form-control" id="sg_prd_receiving_card" value="@Model.ReceivingCard" /></div>
+                        <div class="col-md-6"><label class="form-label">제어프로그램</label><input type="text" class="form-control" id="sg_prd_control_program" value="@Model.ControlProgram" /></div>
+                        <div class="col-md-4"><label class="form-label">소비전력</label><input type="text" class="form-control" id="sg_prd_power_consumption" value="@Model.PowerConsumption" placeholder="예: 450W/㎡" /></div>
+                        <div class="col-md-4"><label class="form-label">무게</label><input type="text" class="form-control" id="sg_prd_weight" value="@Model.Weight" placeholder="예: 28kg/㎡" /></div>
+                        <div class="col-md-4"><label class="form-label">AS기간</label><input type="text" class="form-control" id="sg_prd_as_period" value="@Model.AsPeriod" placeholder="예: 2년" /></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sg-panel mb-3">
+                <div class="sg-panel-head"><h2 class="sg-panel-title">③ 견적 · 마진</h2></div>
+                <div class="sg-panel-body">
+                    <div class="row g-3 sg-product-price-grid">
+                        <div class="col-md-3"><label class="form-label">원가</label><input type="number" class="form-control sg-prd-price-input" id="sg_prd_cost" min="0" step="1" value="@Model.Cost.ToString("0")" /></div>
+                        <div class="col-md-3"><label class="form-label">판매가</label><input type="number" class="form-control sg-prd-price-input" id="sg_prd_selling" min="0" step="1" value="@Model.SellingPrice.ToString("0")" /></div>
+                        <div class="col-md-3"><label class="form-label">설치비</label><input type="number" class="form-control sg-prd-price-input" id="sg_prd_install" min="0" step="1" value="@Model.InstallationCost.ToString("0")" /></div>
+                        <div class="col-md-3"><label class="form-label">운송비</label><input type="number" class="form-control sg-prd-price-input" id="sg_prd_shipping" min="0" step="1" value="@Model.ShippingCost.ToString("0")" /></div>
+                        <div class="col-md-4">
+                            <label class="form-label">마진율 (자동)</label>
+                            <div class="form-control bg-light" id="sg_prd_margin_display">@Model.MarginRate.ToString("N1")%</div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">최종견적가 (자동)</label>
+                            <div class="form-control bg-light fw-bold text-primary" id="sg_prd_final_display">@Model.FinalEstimatePrice.ToString("N0") 원</div>
+                            <input type="hidden" id="sg_prd_final" value="@Model.FinalEstimatePrice.ToString("0")" />
+                        </div>
+                    </div>
+                    <p class="form-text mb-0 mt-2">마진율 = (판매가 − 원가) ÷ 원가 · 최종견적가 = 판매가 + 설치비 + 운송비</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="sg-panel mb-3">
+                <div class="sg-panel-head"><h2 class="sg-panel-title">④ 도면</h2></div>
+                <div class="sg-panel-body">
+                    <input type="hidden" id="sg_prd_drawing" value="@Model.DrawingPath" />
+                    @if (!string.IsNullOrWhiteSpace(Model.DrawingPath))
+                    {
+                        <div class="sg-product-drawing-preview mb-2">
+                            @if (Model.DrawingPath.EndsWith(".pdf", StringComparison.OrdinalIgnoreCase))
+                            {
+                                <a href="@Model.DrawingPath" target="_blank" rel="noopener" class="btn btn-sm btn-outline-primary w-100"><i class="fas fa-file-pdf me-1"></i>도면 PDF 보기</a>
+                            }
+                            else
+                            {
+                                <img src="@Model.DrawingPath" alt="제품 도면" class="img-fluid rounded border" />
+                            }
+                        </div>
+                    }
+                    <input type="file" class="form-control form-control-sm" id="sg_prd_drawing_file" accept=".pdf,.png,.jpg,.jpeg,.webp,.dwg,.dxf" />
+                    <button type="button" class="btn btn-sm btn-outline-secondary mt-2 w-100" id="sg_prd_upload_drawing">도면 업로드</button>
+                </div>
+            </div>
+
+            <div class="sg-panel mb-3">
+                <div class="sg-panel-head"><h2 class="sg-panel-title">⑤ 홈페이지 · 게시</h2></div>
+                <div class="sg-panel-body">
+                    <div class="form-check form-switch mb-3">
+                        <input class="form-check-input" type="checkbox" id="sg_prd_home" @(Model.ShowOnHomepage ? "checked=\"checked\"" : "") />
+                        <label class="form-check-label fw-semibold" for="sg_prd_home">홈페이지에 노출</label>
+                    </div>
+                    <div class="form-check form-switch mb-3">
+                        <input class="form-check-input" type="checkbox" id="sg_prd_active" @(Model.IsActive ? "checked=\"checked\"" : "") />
+                        <label class="form-check-label" for="sg_prd_active">사용 중</label>
+                    </div>
+                    <div class="mb-0">
+                        <label class="form-label">노출 순서</label>
+                        <input type="number" class="form-control" id="sg_prd_sort" min="0" value="@Model.SortOrder" />
+                        <p class="form-text mb-0">숫자가 작을수록 홈페이지에서 먼저 표시됩니다.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-grid gap-2">
+                <button type="button" class="btn btn-primary btn-lg" id="sg_prd_save"><i class="fas fa-save me-1"></i>제품 저장</button>
+                <a href="@Url.Action("ProductList", "Signage")" class="btn btn-default">취소</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script src="~/assets/js/signage.js"></script>
+}

@@ -1,0 +1,79 @@
+@model GF_Admin.ViewModels.SignageTemplateListViewModel
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var rowOffset = (Model.Page - 1) * Model.PageSize;
+    ViewBag.SgPageHeaderTitle = "템플릿관리";
+    ViewBag.SgPageDesc = "6종 테마·캐릭터·AI로 화면 레이아웃을 만들고, 편성표에 연결합니다.";
+    ViewBag.SgPageSteps = "등록 → 테마·AI 편집 → 저장 → 편성표에 적용";
+}
+@section styles {
+    <link href="~/assets/css/signage.css" rel="stylesheet" />
+}
+<div class="sg-page" data-page-mode="template">
+    @Html.Partial("_SignagePageHeader")
+    <div class="sg-toolbar d-flex flex-wrap align-items-center gap-2 mb-3">
+        <form method="get" action="@Url.Action("TemplateList", "Signage")" class="d-flex flex-wrap align-items-center gap-2 flex-grow-1">
+            <div class="input-group sg-search-group">
+                <input type="text" name="keyword" class="form-control" placeholder="템플릿검색" value="@Model.Keyword" />
+                <button type="submit" class="btn btn-primary">검색</button>
+            </div>
+        </form>
+        <a href="@Url.Action("TemplateEdit", "Signage")" class="btn btn-success"><i class="fas fa-plus me-1"></i>새 템플릿</a>
+        <button type="button" class="btn btn-outline-danger" id="sg_btn_delete">삭제</button>
+    </div>
+
+    <div class="sg-panel">
+        <div class="table-responsive">
+            <table class="table table-hover sg-table mb-0" id="sg_list_table">
+                <thead>
+                    <tr>
+                        <th class="sg-col-check"><input type="checkbox" id="sg_check_all" /></th>
+                        <th class="sg-col-no">No</th>
+                        <th>템플릿명</th>
+                        <th>화면</th>
+                        <th>화면배치</th>
+                        <th>등록일</th>
+                        <th class="sg-col-action">편집</th>
+                        <th class="sg-col-action">삭제</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.Templates.Count == 0)
+                    {
+                        <tr><td colspan="8" class="text-center text-muted py-4">등록된 템플릿이 없습니다.</td></tr>
+                    }
+                    else
+                    {
+                        var rowIndex = 0;
+                        foreach (var t in Model.Templates)
+                        {
+                            rowIndex++;
+                            var rowNo = rowOffset + rowIndex;
+                            <tr class="sg-template-row" data-id="@t.Id" data-href="@Url.Action("TemplateEdit", "Signage", new { id = t.Id })">
+                                <td class="sg-col-check" onclick="event.stopPropagation();"><input type="checkbox" class="sg-row-check" value="@t.Id" /></td>
+                                <td class="sg-col-no text-center text-muted">@rowNo</td>
+                                <td><a href="@Url.Action("TemplateEdit", "Signage", new { id = t.Id })" class="text-decoration-none text-dark fw-semibold">@t.TemplateName</a></td>
+                                <td>@t.ScreenMode</td>
+                                <td>@(string.IsNullOrWhiteSpace(t.LayoutDisplay) ? "—" : t.LayoutDisplay)</td>
+                                <td>@t.CreatedAt.ToString("yyyy.MM.dd")</td>
+                                <td class="sg-col-action" onclick="event.stopPropagation();">
+                                    <a href="@Url.Action("TemplateEdit", "Signage", new { id = t.Id })" class="btn btn-xs btn-outline-primary">편집</a>
+                                </td>
+                                <td class="sg-col-action" onclick="event.stopPropagation();">
+                                    <button type="button" class="btn btn-xs btn-outline-danger sg-btn-row-delete" data-id="@t.Id">삭제</button>
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="sg-panel-foot d-flex justify-content-end">
+            @Html.Partial("_SignagePager", Model)
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script src="~/assets/js/signage.js"></script>
+}

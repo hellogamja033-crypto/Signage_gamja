@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="정선 전체를 아우른 관리">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#dceef2"/>
+      <stop offset="40%" stop-color="#eef6f8"/>
+      <stop offset="100%" stop-color="#f7fafb"/>
+    </linearGradient>
+    <linearGradient id="land" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#7fb5ad"/>
+      <stop offset="55%" stop-color="#5f9a91"/>
+      <stop offset="100%" stop-color="#3f7f76"/>
+    </linearGradient>
+    <linearGradient id="hub" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#00838f"/>
+      <stop offset="100%" stop-color="#004d54"/>
+    </linearGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#004d54" flood-opacity="0.18"/>
+    </filter>
+    <filter id="dot" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="0" stdDeviation="5" flood-color="#00a3b0" flood-opacity="0.55"/>
+    </filter>
+    <radialGradient id="pulse" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <circle cx="220" cy="180" r="160" fill="#ffffff" opacity="0.35"/>
+  <circle cx="1380" cy="720" r="220" fill="#c8e4e8" opacity="0.45"/>
+
+  <!-- hills -->
+  <path d="M0 760 C280 690 520 820 780 740 C1040 660 1280 790 1600 720 L1600 900 L0 900 Z" fill="#c5dce2" opacity="0.55"/>
+
+  <!-- map body -->
+  <g filter="url(#soft)">
+    <path d="M460 200 C560 140 740 130 880 175 C1040 230 1180 205 1260 290 C1340 370 1355 490 1275 585 C1185 700 980 745 810 725 C620 700 470 740 395 640 C320 545 315 395 370 300 C395 255 420 225 460 200 Z"
+          fill="url(#land)" stroke="#245e58" stroke-width="3"/>
+  </g>
+
+  <!-- inner glow shape -->
+  <path d="M520 260 C610 210 760 205 870 245 C1000 290 1110 275 1170 340 C1230 405 1240 500 1175 575 C1100 670 950 700 810 685 C655 665 535 695 475 615 C420 545 415 420 460 345 C480 305 495 280 520 260 Z"
+        fill="#9fd0c8" opacity="0.28"/>
+
+  <!-- network lines -->
+  <g stroke="#dff7f4" stroke-width="2.5" fill="none" opacity="0.85">
+    <path d="M820 430 L590 305"/>
+    <path d="M820 430 L790 250"/>
+    <path d="M820 430 L1045 275"/>
+    <path d="M820 430 L1145 430"/>
+    <path d="M820 430 L1060 595"/>
+    <path d="M820 430 L700 620"/>
+    <path d="M820 430 L540 515"/>
+  </g>
+
+  <!-- center hub -->
+  <circle cx="820" cy="430" r="58" fill="url(#pulse)" opacity="0.55"/>
+  <circle cx="820" cy="430" r="38" fill="url(#hub)" filter="url(#dot)"/>
+  <circle cx="820" cy="430" r="14" fill="#ffffff"/>
+  <text x="820" y="505" text-anchor="middle" font-family="Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#1d3f3c">정선군청</text>
+
+  <!-- nodes -->
+  <g filter="url(#dot)">
+    <circle cx="590" cy="305" r="16" fill="#e8fffb" stroke="#00626b" stroke-width="3"/>
+    <circle cx="790" cy="250" r="14" fill="#e8fffb" stroke="#00626b" stroke-width="3"/>
+    <circle cx="1045" cy="275" r="14" fill="#e8fffb" stroke="#00626b" stroke-width="3"/>
+    <circle cx="1145" cy="430" r="16" fill="#e8fffb" stroke="#00626b" stroke-width="3"/>
+    <circle cx="1060" cy="595" r="14" fill="#e8fffb" stroke="#00626b" stroke-width="3"/>
+    <circle cx="700" cy="620" r="14" fill="#e8fffb" stroke="#00626b" stroke-width="3"/>
+    <circle cx="540" cy="515" r="14" fill="#e8fffb" stroke="#00626b" stroke-width="3"/>
+  </g>
+
+  <g font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="700" fill="#1d3f3c">
+    <text x="590" y="285" text-anchor="middle">읍면 센터</text>
+    <text x="790" y="230" text-anchor="middle">보건소</text>
+    <text x="1045" y="255" text-anchor="middle">소방서</text>
+    <text x="1145" y="410" text-anchor="middle">복지관</text>
+    <text x="1060" y="630" text-anchor="middle">마을회관</text>
+    <text x="700" y="655" text-anchor="middle">경로당</text>
+    <text x="540" y="550" text-anchor="middle">정류장</text>
+  </g>
+
+  <!-- title card -->
+  <g filter="url(#soft)">
+    <rect x="70" y="60" width="560" height="158" rx="6" fill="#ffffff"/>
+    <rect x="70" y="60" width="10" height="158" fill="#00626b"/>
+    <text x="105" y="120" font-family="Malgun Gothic, sans-serif" font-size="36" font-weight="700" fill="#111111">정선 전체를 아우른 관리</text>
+    <text x="105" y="168" font-family="Malgun Gothic, sans-serif" font-size="20" fill="#5f7370">행정지구 모든 위치에 중요한 소스 전환</text>
+  </g>
+
+  <!-- right metrics -->
+  <g filter="url(#soft)">
+    <rect x="1210" y="140" width="320" height="280" rx="6" fill="#ffffff"/>
+    <text x="1370" y="195" text-anchor="middle" font-family="Malgun Gothic, sans-serif" font-size="16" fill="#6b7f7c">연계 단말</text>
+    <text x="1370" y="275" text-anchor="middle" font-family="Malgun Gothic, sans-serif" font-size="64" font-weight="700" fill="#00626b">128+</text>
+    <text x="1370" y="320" text-anchor="middle" font-family="Malgun Gothic, sans-serif" font-size="18" fill="#334845">행정 · 복지 · 안전 거점</text>
+    <rect x="1260" y="350" width="220" height="1.5" fill="#e4eeec"/>
+    <text x="1370" y="390" text-anchor="middle" font-family="Malgun Gothic, sans-serif" font-size="16" font-weight="700" fill="#00707a">실시간 원격 송출</text>
+  </g>
+
+  <g filter="url(#soft)">
+    <rect x="1210" y="450" width="320" height="220" rx="6" fill="#00626b"/>
+    <text x="1370" y="510" text-anchor="middle" font-family="Malgun Gothic, sans-serif" font-size="16" fill="#a8d5d9">커버리지</text>
+    <text x="1370" y="575" text-anchor="middle" font-family="Malgun Gothic, sans-serif" font-size="42" font-weight="700" fill="#ffffff">군 전역</text>
+    <text x="1370" y="620" text-anchor="middle" font-family="Malgun Gothic, sans-serif" font-size="17" fill="#d5ecee">한곳에서 모든 화면 통합 운영</text>
+  </g>
+</svg>

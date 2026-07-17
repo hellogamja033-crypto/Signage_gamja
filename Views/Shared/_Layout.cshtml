@@ -1,0 +1,159 @@
+@using GF_Admin.Services
+@{
+    int agentLevel = HttpContext.Current.Session["superlevel"] != null ? Convert.ToInt32(HttpContext.Current.Session["superlevel"]) : 1;
+    string agentName = HttpContext.Current.Session["superagentname"] != null ? HttpContext.Current.Session["superagentname"].ToString() : "";
+    string login_partner_enterprise_name = (HttpContext.Current.Session["login_partner_enterprise_name"] != null ? HttpContext.Current.Session["login_partner_enterprise_name"].ToString() : null) ?? (HttpContext.Current.Session["login_partner_agent_name"] != null ? HttpContext.Current.Session["login_partner_agent_name"].ToString() : null) ?? "";
+    string login_partner_nickName = HttpContext.Current.Session["login_partner_nickName"] != null ? HttpContext.Current.Session["login_partner_nickName"].ToString() : "";
+    string displayAgentId = (HttpContext.Current.Session["saloginid"] != null ? HttpContext.Current.Session["saloginid"].ToString() : null) ?? login_partner_enterprise_name ?? "";
+    string displayNickname = !string.IsNullOrEmpty(agentName) ? agentName : login_partner_nickName;
+    string sidebarIdNickLine = string.IsNullOrWhiteSpace(displayAgentId)
+        ? "—"
+        : (string.IsNullOrWhiteSpace(displayNickname) ? displayAgentId.Trim() : displayAgentId.Trim() + " / " + displayNickname.Trim());
+    int sidebarLevelClass = agentLevel < 0 ? 0 : (agentLevel > 6 ? 6 : agentLevel);
+
+    var path = (Request.Path ?? "").TrimStart('/').ToLowerInvariant();
+    string signageActiveMenu = "";
+    if (path.StartsWith("signage/dashboard", StringComparison.OrdinalIgnoreCase)) { signageActiveMenu = "dashboard"; }
+    else if (path.StartsWith("signage/devicelist", StringComparison.OrdinalIgnoreCase)) { signageActiveMenu = "device"; }
+    else if (path.StartsWith("signage/templatelist", StringComparison.OrdinalIgnoreCase)) { signageActiveMenu = "template"; }
+    else if (path.StartsWith("signage/templateedit", StringComparison.OrdinalIgnoreCase)) { signageActiveMenu = "template"; }
+    else if (path.StartsWith("signage/filelist", StringComparison.OrdinalIgnoreCase)) { signageActiveMenu = "files"; }
+    else if (path.StartsWith("signage/schedulelist", StringComparison.OrdinalIgnoreCase)) { signageActiveMenu = "schedule"; }
+    else if (path.StartsWith("signage/noticelist", StringComparison.OrdinalIgnoreCase)) { signageActiveMenu = "notice"; }
+    else if (path.StartsWith("signage/emergencylist", StringComparison.OrdinalIgnoreCase)) { signageActiveMenu = "emergency"; }
+    else if (path.StartsWith("signage/playerguide", StringComparison.OrdinalIgnoreCase)) { signageActiveMenu = "player"; }
+    else if (path.StartsWith("signage/productlist", StringComparison.OrdinalIgnoreCase) || path.StartsWith("signage/productedit", StringComparison.OrdinalIgnoreCase)) { signageActiveMenu = "product"; }
+    else if (path.StartsWith("signage/contactinquirylist", StringComparison.OrdinalIgnoreCase)) { signageActiveMenu = "contact"; }
+    ViewBag.SignageActiveMenu = signageActiveMenu;
+
+    string pageTitleDisplay = (ViewBag.pageTitle as string) ?? (ViewBag.Title as string) ?? "대시보드";
+    string adminBrandSiteName = "디지털 사이니지 소프트웨어";
+    string adminBrandLogoUrl = Url.Content("~/assets/img/xsign-app-icon.png");
+    string adminBrandFaviconUrl = Url.Content("~/assets/img/xsign-app-icon.png");
+    string adminDocumentTitle = pageTitleDisplay + " · " + adminBrandSiteName + " | 관리자";
+
+    string adminPortalSkinClass = "";
+    if (HttpContext.Current.Session["portal_user_id"] != null)
+    {
+        adminPortalSkinClass = "admin-skin-member";
+    }
+    else if (HttpContext.Current.Session["superagentid"] != null)
+    {
+        int skinLv = -1;
+        if (HttpContext.Current.Session["superlevel"] != null)
+        {
+            skinLv = Convert.ToInt32(HttpContext.Current.Session["superlevel"]);
+        }
+        else if (HttpContext.Current.Session["login_partner_level"] != null)
+        {
+            skinLv = Convert.ToInt32(HttpContext.Current.Session["login_partner_level"]);
+        }
+        if (skinLv == 1) { adminPortalSkinClass = "admin-skin-company"; }
+        else if (skinLv >= 2 && skinLv <= 5) { adminPortalSkinClass = "admin-skin-partner"; }
+    }
+}
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,user-scalable=1">
+    <title>@adminDocumentTitle</title>
+    <link rel="icon" type="image/png" href="@adminBrandFaviconUrl" />
+    <link rel="shortcut icon" href="@adminBrandFaviconUrl" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin="anonymous" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link href="~/assets/swalAlert2/sweetalert2.css" rel="stylesheet" />
+    <script src="~/assets/js/jquery3.5.1.min.js"></script>
+    <script src="~/assets/plugins/bootstrap/js/bootstrap.min.js"></script>
+    <script src="~/assets/swalAlert2/sweetalert2.js"></script>
+    <link href="~/assets/plugins/jquery-ui/themes/base/minified/jquery-ui.min.css" rel="stylesheet">
+    <link href="~/assets/plugins/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="~/assets/css/all.min.css" rel="stylesheet">
+    <link href="~/assets/css/app.css" rel="stylesheet">
+    <link href="~/assets/css/admin.css" rel="stylesheet">
+    <link href="~/assets/css/signage-design-tokens.css" rel="stylesheet">
+    <link href="~/assets/css/signage-themes.css" rel="stylesheet">
+    <link href="~/assets/css/signage.css" rel="stylesheet">
+    <link href="~/assets/css/signage-admin-theme.css" rel="stylesheet">
+    @RenderSection("styles", required: false)
+    <script type="text/javascript" src="~/assets/js/app.js"></script>
+    <script src="~/assets/js/admin.js"></script>
+    <script src="~/assets/js/custom.js"></script>
+</head>
+<body class="@adminPortalSkinClass">
+    <div class="header d-flex align-items-center justify-content-between">
+        <div class="header-left d-flex align-items-center">
+            <h1 class="text-white font_14b mb-0 px-2 d-flex align-items-center">
+                <a href="@Url.Action("Dashboard", "Signage")" class="header-brand d-flex align-items-center text-white text-decoration-none" title="대시보드">
+                    <img src="@adminBrandLogoUrl" alt="@adminBrandSiteName" class="adm-header-brand-logo" width="276" height="96" />
+                </a>
+            </h1>
+            <div id="toggle-sidebar" class="header-toggle-sidebar">
+                <button type="button" class="btn btn_sidebar fw-bold" aria-label="사이드바 열기"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+        <div class="d-flex align-items-center p-3 header-admin-wrap">
+            <div class="header-admin-strip d-flex align-items-center flex-nowrap gap-2 gap-md-3 me-2">
+                <div class="header-admin-identity d-flex align-items-center text-white">
+                    <a href="#" class="header-admin-link">메뉴얼</a>
+                </div>
+                <div class="header-admin-actions d-flex align-items-center gap-2 gap-md-3">
+                    <a href="@Url.Action("ChangePassword", "Auth")" class="header-admin-link">정보수정</a>
+                    <a href="#" class="header-admin-link header-admin-logout">로그아웃</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="page-wrapper ice-theme sidebar-bg bg2 toggled">
+        <div class="page-content bg-light">
+            <div class="container-fluid bg-white px-3 px-lg-5 py-3">
+                <div class="d-flex align-items-center">
+                    <h1 class="font_16b mb-0">@pageTitleDisplay</h1>
+                </div>
+            </div>
+            <nav id="sidebar" class="sidebar-wrapper">
+                <div class="sidebar-content hover-scroll-overlay-y">
+                    <div class="sidebar-login-strip text-white px-3 py-2 border-bottom sidebar-login-strip--lvl@(sidebarLevelClass)" title="@sidebarIdNickLine">
+                        <div class="sidebar-login-strip-head d-flex align-items-start justify-content-between gap-2">
+                            <div class="sidebar-login-identity text-truncate flex-grow-1 min-w-0">
+                                @if (string.IsNullOrWhiteSpace(displayAgentId))
+                                {
+                                    <span class="sidebar-login-id">—</span>
+                                }
+                                else if (!string.IsNullOrWhiteSpace(displayNickname))
+                                {
+                                    <span class="sidebar-login-id">@displayAgentId.Trim()</span><span class="sidebar-login-sep">/</span><span class="sidebar-login-nick">@displayNickname.Trim()</span>
+                                }
+                                else
+                                {
+                                    <span class="sidebar-login-id">@displayAgentId.Trim()</span>
+                                }
+                            </div>
+                            <span class="sidebar-login-role">사이니지 관리</span>
+                        </div>
+                    </div>
+                    <div class="sidebar-item sidebar-menu">
+                        @Html.Partial("_SignageSidebar")
+                    </div>
+                </div>
+            </nav>
+            <div id="overlay" class="overlay"></div>
+            <div class="py-2 py-lg-3">
+                @Html.AntiForgeryToken()
+                @RenderBody()
+            </div>
+            @Html.Partial("_SiteFooter")
+        </div>
+    </div>
+
+    @RenderSection("scripts", required: false)
+    <script>
+        $(document).on('click', '.header-admin-logout', function (e) {
+            if (typeof adminLogOutClick === 'function') adminLogOutClick(e);
+            return false;
+        });
+    </script>
+</body>
+</html>

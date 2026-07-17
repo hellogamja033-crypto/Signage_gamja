@@ -1,0 +1,64 @@
+@using System.Web.Mvc
+@using GF_Admin.Services
+@{
+    var title = ViewBag.PortalTitle as string ?? "허브";
+    var pageRole = ViewBag.PageRole as string ?? "";
+    var phSkinClass = pageRole == "company" ? "ph-skin-company" : (pageRole == "partner" ? "ph-skin-partner" : "");
+    int? phAgentId = null;
+    if (Session["superagentid"] != null) { try { phAgentId = Convert.ToInt32(Session["superagentid"]); } catch { phAgentId = null; } }
+    var phBr = AdminBrandingViewHelper.ResolveForAdminContext(Request, phAgentId);
+    var phSite = "GF Admin";
+    var phFav = Url.Content("~/assets/img/gf.png");
+    if (phBr != null)
+    {
+        if (!string.IsNullOrWhiteSpace(phBr.page_title)) { phSite = phBr.page_title.Trim(); }
+        if (!string.IsNullOrWhiteSpace(phBr.favicon_image_url)) { phFav = phBr.favicon_image_url.Trim(); }
+        else if (!string.IsNullOrWhiteSpace(phBr.logo_image_url)) { phFav = phBr.logo_image_url.Trim(); }
+        if (!string.IsNullOrWhiteSpace(phBr.cache_bust))
+        {
+            phFav = AdminBrandingViewHelper.AppendCacheBust(phFav, phBr.cache_bust);
+        }
+    }
+    if (!string.IsNullOrWhiteSpace(phFav) && phFav.Trim().StartsWith("~/", StringComparison.Ordinal)) { phFav = Url.Content(phFav.Trim()); }
+}
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@title · @phSite</title>
+    <link rel="icon" type="image/png" href="@phFav">
+    <link href="@Url.Content("~/assets/css/app.css")" rel="stylesheet">
+    <link href="@Url.Content("~/assets/css/admin.css")" rel="stylesheet">
+    <style>
+        body { margin:0; font-family: "Segoe UI", "Malgun Gothic", sans-serif; background:#0b0b10; color:#e8e8f0; min-height:100vh; }
+        .ph-wrap { max-width: 960px; margin: 0 auto; padding: 28px 20px 48px; }
+        .ph-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:28px; padding-bottom:18px; border-bottom:1px solid rgba(129,140,248,.25); }
+        .ph-head h1 { margin:0; font-size:1.35rem; font-weight:600; }
+        .ph-meta { font-size:.9rem; opacity:.85; }
+        .ph-grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap:14px; }
+        .ph-card { display:block; padding:18px 16px; border-radius:14px; text-decoration:none; color:inherit;
+            background:linear-gradient(155deg, rgba(28,28,38,.95), rgba(18,18,26,.9));
+            border:1px solid rgba(129,140,248,.2); box-shadow:0 8px 24px rgba(0,0,0,.35); transition: transform .15s, border-color .15s; }
+        .ph-card:hover { transform: translateY(-2px); border-color: rgba(129,140,248,.45); }
+        .ph-card strong { display:block; font-size:1rem; margin-bottom:6px; }
+        .ph-card span { font-size:.82rem; opacity:.75; line-height:1.35; }
+        .ph-back { color:#a5b4fc; text-decoration:none; font-size:.9rem; }
+        .ph-back:hover { text-decoration:underline; }
+    </style>
+</head>
+<body class="@phSkinClass">
+    <div class="ph-wrap">
+        <div class="ph-head">
+            <div>
+                <h1>@title</h1>
+                <div class="ph-meta">@RenderSection("PortalSub", required: false)</div>
+            </div>
+            <div class="ph-meta">
+                <a class="ph-back" href="@Url.Action("DashboardInfo", "Dashboard")">← 대시보드로</a>
+            </div>
+        </div>
+        @RenderBody()
+    </div>
+</body>
+</html>

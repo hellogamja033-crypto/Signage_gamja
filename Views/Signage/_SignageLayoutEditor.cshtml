@@ -1,0 +1,157 @@
+@model dynamic
+@using GF_Admin.ViewModels
+@{
+    var editVm = Model as SignageTemplateEditViewModel;
+    var scheduleVm = Model as SignageScheduleListViewModel;
+    string editorMode = editVm != null ? "template" : "schedule";
+    string templateName = editVm != null ? (editVm.TemplateName ?? "") : "";
+    SignageLayoutConfigModel layout = editVm != null ? editVm.Layout : (scheduleVm != null ? scheduleVm.Layout : new SignageLayoutConfigModel());
+    if (layout == null) { layout = new SignageLayoutConfigModel(); }
+    int? templateSelectId = scheduleVm != null ? scheduleVm.TemplateId : null;
+    var templateOptions = scheduleVm != null ? scheduleVm.TemplateOptions : null;
+}
+<div class="sg-layout-editor card border-0 shadow-sm" data-editor-mode="@editorMode">
+    <div class="card-body">
+        @if (editorMode == "template")
+        {
+            <div class="row sg-le-two-col g-4">
+                <div class="col-lg-6 sg-le-col-left">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">템플릿명</label>
+                        <input type="text" class="form-control" id="sg_le_template_name" maxlength="200" value="@templateName" />
+                    </div>
+                    @Html.Partial("_SignageLayoutAiPanel")
+
+                    <div class="sg-le-section-title mb-2 fw-bold">화면구성</div>
+                    @Html.Partial("_SignageLayoutThemePicker")
+                    <div class="row g-3 mb-3">
+                        <div class="col-6">
+                            <label class="form-label small text-muted">배치선택</label>
+                            <select class="form-control form-control-sm" id="sg_le_placement">
+                                <option value="가로모드">가로모드</option>
+                                <option value="세로모드">세로모드</option>
+                            </select>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label small text-muted">분할선택</label>
+                            <select class="form-control form-control-sm" id="sg_le_split">
+                                <option value="1x1">1단</option>
+                                <option value="2x2">2단</option>
+                                <option value="3col">3단</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="sg-le-preview-frame sg-le-preview-frame--landscape sg-theme-gov-welcome" id="sg_le_preview_frame">
+                        <div class="sg-le-preview-grid mb-0" id="sg_le_preview_grid"></div>
+                        <div class="sg-le-character-slot sg-le-character-slot--bl" id="sg_le_character_slot">
+                            <span class="sg-le-character-placeholder">🐤</span>
+                        </div>
+                    </div>
+
+                    @Html.Partial("_SignageLayoutOverlayOptions")
+                </div>
+
+                <div class="col-lg-6 sg-le-col-right">
+                    @Html.Partial("_SignageLayoutPlaylistPanel")
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="mb-3">
+                <label class="form-label fw-semibold">템플릿선택</label>
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                    <select class="form-control flex-grow-1" id="sg_le_template_select">
+                        <option value="">[선택안함]</option>
+                        @if (templateOptions != null)
+                        {
+                            foreach (var t in templateOptions)
+                            {
+                                <option value="@t.Id" @(templateSelectId == t.Id ? "selected" : "")>@t.TemplateName</option>
+                            }
+                        }
+                    </select>
+                    <button type="button" class="btn btn-outline-primary text-nowrap" id="sg_le_template_apply">템플릿 적용</button>
+                </div>
+            </div>
+            @Html.Partial("_SignageLayoutAiPanel")
+
+            <div class="row sg-le-two-col g-4">
+                <div class="col-lg-6 sg-le-col-left">
+                    <div class="sg-le-section-title mb-2 fw-bold">화면구성</div>
+                    @Html.Partial("_SignageLayoutThemePicker")
+                    <div class="row g-3 mb-3">
+                        <div class="col-6">
+                            <label class="form-label small text-muted">배치선택</label>
+                            <select class="form-control form-control-sm" id="sg_le_placement">
+                                <option value="가로모드">가로모드</option>
+                                <option value="세로모드">세로모드</option>
+                            </select>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label small text-muted">분할선택</label>
+                            <select class="form-control form-control-sm" id="sg_le_split">
+                                <option value="1x1">1단</option>
+                                <option value="2x2">2단</option>
+                                <option value="3col">3단</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="sg-le-preview-frame sg-le-preview-frame--landscape sg-theme-gov-welcome" id="sg_le_preview_frame">
+                        <div class="sg-le-preview-grid mb-0" id="sg_le_preview_grid"></div>
+                        <div class="sg-le-character-slot sg-le-character-slot--bl" id="sg_le_character_slot">
+                            <span class="sg-le-character-placeholder">🐤</span>
+                        </div>
+                    </div>
+
+                    @Html.Partial("_SignageLayoutOverlayOptions")
+                </div>
+
+                <div class="col-lg-6 sg-le-col-right">
+                    @Html.Partial("_SignageLayoutPlaylistPanel")
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@Html.Partial("_SignageMediaPickerModal")
+
+<script type="text/template" id="sg_le_playlist_item_tpl">
+    <div class="sg-le-playlist-item border rounded mb-2" data-item-no="{{itemNo}}">
+        <div class="sg-le-playlist-item-inner">
+            <div class="sg-le-playlist-item-main">
+                <div class="sg-le-playlist-row sg-le-playlist-row-top">
+                    <select class="form-control form-control-sm sg-le-content-type">
+                        <option value="image">이미지</option>
+                        <option value="video">영상</option>
+                        <option value="youtube">유튜브</option>
+                        <option value="weather">날씨</option>
+                    </select>
+                    <div class="sg-le-media-wrap flex-grow-1">
+                        <div class="input-group input-group-sm">
+                            <input type="hidden" class="sg-le-media-id" value="" />
+                            <input type="text" class="form-control sg-le-media-display" readonly="readonly" placeholder="파일을 선택하세요" />
+                            <button type="button" class="btn btn-outline-secondary sg-le-media-pick">파일보관함</button>
+                            <button type="button" class="btn btn-outline-danger sg-le-media-clear d-none" title="선택 해제" aria-label="선택 해제">&times;</button>
+                        </div>
+                    </div>
+                    <div class="sg-le-youtube-wrap flex-grow-1 d-none">
+                        <input type="text" class="form-control form-control-sm sg-le-youtube-id" placeholder="11자리 ID 또는 YouTube URL" maxlength="200" />
+                    </div>
+                    <div class="sg-le-weather-wrap flex-grow-1 d-none">
+                        <input type="text" class="form-control form-control-sm sg-le-weather-region" placeholder="지역선택" />
+                    </div>
+                </div>
+                <div class="sg-le-playlist-row sg-le-playlist-row-bottom">
+                    <span class="small text-muted text-nowrap">재생시간 :</span>
+                    <input type="text" class="form-control form-control-sm sg-le-duration" value="00:30:00" placeholder="00:30:00" />
+                </div>
+            </div>
+            <button type="button" class="sg-le-playlist-remove btn btn-link text-secondary" title="삭제" aria-label="삭제">&times;</button>
+        </div>
+        <div class="sg-le-playlist-progress" aria-hidden="true">
+            <div class="sg-le-playlist-progress-fill"></div>
+        </div>
+    </div>
+</script>

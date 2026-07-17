@@ -1,0 +1,129 @@
+@model GF_Admin.Controllers.SignageEmergencyListViewModel
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var active = Model.Active;
+}
+@section styles {
+    <link href="~/assets/css/signage.css" rel="stylesheet" />
+}
+@{
+    ViewBag.SgPageHeaderTitle = "긴급방송";
+    ViewBag.SgPageDesc = "제목과 내용을 입력하고 발령하면 모든 단말 플레이어 화면을 즉시 덮어씁니다.";
+    ViewBag.SgPageSteps = "내용 작성 → 긴급방송 발령 → 해제";
+}
+<div class="sg-page" data-page-mode="emergency">
+    @Html.Partial("_SignagePageHeader")
+    <div class="row g-3">
+        <div class="col-lg-5">
+            <div class="sg-panel">
+                <div class="sg-panel-head">
+                    <h2 class="sg-panel-title">긴급방송 발령</h2>
+                </div>
+                <div class="sg-panel-body">
+                    @if (active != null && active.IsActive)
+                    {
+                        <div class="alert alert-danger mb-3">
+                            <strong>방송 중:</strong> @active.Title<br />
+                            <small>@active.StartedAt.ToString("yyyy-MM-dd HH:mm") ~ @(active.EndsAt.HasValue ? active.EndsAt.Value.ToString("HH:mm") : "")</small>
+                        </div>
+                        <button type="button" class="btn btn-danger w-100 mb-3" id="sg_emergency_stop">긴급방송 해제</button>
+                    }
+                    <div class="mb-2">
+                        <label class="form-label fw-semibold">제목</label>
+                        <input type="text" class="form-control" id="sg_emergency_title" maxlength="200" placeholder="예: 기상 특보 안내" />
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label fw-semibold">내용</label>
+                        <textarea class="form-control" id="sg_emergency_message" rows="4" placeholder="전체 단말 화면에 표시됩니다"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">표시 시간 (분)</label>
+                        <input type="number" class="form-control" id="sg_emergency_duration" value="30" min="5" max="1440" />
+                    </div>
+                    <button type="button" class="btn btn-danger w-100" id="sg_emergency_start">
+                        <i class="fas fa-broadcast-tower me-1"></i> 긴급방송 발령
+                    </button>
+                    <p class="form-text mt-2 mb-0">모든 단말 플레이어 화면을 즉시 덮어씁니다.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-7">
+            <div class="sg-panel">
+                <div class="sg-panel-head">
+                    <h2 class="sg-panel-title">발령 이력</h2>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover sg-table mb-0">
+                        <thead>
+                            <tr>
+                                <th>상태</th>
+                                <th>제목</th>
+                                <th>발령</th>
+                                <th>종료</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model.Broadcasts == null || Model.Broadcasts.Count == 0)
+                            {
+                                <tr><td colspan="4" class="text-center text-muted py-4">이력 없음</td></tr>
+                            }
+                            else
+                            {
+                                foreach (var b in Model.Broadcasts)
+                                {
+                                    <tr>
+                                        <td>
+                                            @if (b.IsActive)
+                                            {
+                                                <span class="badge bg-danger">방송중</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge bg-secondary">종료</span>
+                                            }
+                                        </td>
+                                        <td>@b.Title</td>
+                                        <td class="small">@b.StartedAt.ToString("MM-dd HH:mm")</td>
+                                        <td class="small">@(b.EndsAt.HasValue ? b.EndsAt.Value.ToString("MM-dd HH:mm") : "—")</td>
+                                    </tr>
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script src="~/assets/js/signage.js"></script>
+    <script>
+        $(function () {
+            function token() {
+                return $('input[name="__RequestVerificationToken"]').val();
+            }
+            $("#sg_emergency_start").on("click", function () {
+                $.post("@Url.Action("StartEmergency", "Signage")", {
+                    title: $("#sg_emergency_title").val(),
+                    message: $("#sg_emergency_message").val(),
+                    durationMin: parseInt($("#sg_emergency_duration").val(), 10) || 30,
+                    __RequestVerificationToken: token()
+                }, function (res) {
+                    if (res && res.success) {
+                        if (typeof Swal !== "undefined") Swal.fire({ icon: "success", title: res.message, timer: 1200, showConfirmButton: false })
+                            .then(function () { window.location.reload(); });
+                        else window.location.reload();
+                    } else if (typeof Swal !== "undefined") Swal.fire("오류", (res && res.message) || "실패", "error");
+                });
+            });
+            $("#sg_emergency_stop").on("click", function () {
+                $.post("@Url.Action("StopEmergency", "Signage")", {
+                    __RequestVerificationToken: token()
+                }, function (res) {
+                    if (res && res.success) window.location.reload();
+                });
+            });
+        });
+    </script>
+}

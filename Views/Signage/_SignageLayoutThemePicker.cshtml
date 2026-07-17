@@ -1,0 +1,52 @@
+@* 디자인 테마 + 캐릭터 슬롯 선택 *@
+<div class="sg-le-theme-section mb-3">
+    <div class="sg-le-section-title mb-2 fw-bold">디자인 테마</div>
+    <input type="hidden" id="sg_le_theme_id" value="gov-welcome" />
+    <div class="sg-theme-picker" id="sg_le_theme_picker">
+        <button type="button" class="sg-theme-card is-active" data-theme-id="gov-welcome">
+            <div class="sg-theme-card-preview sg-theme-card-preview--gov-welcome"></div>
+            <div class="sg-theme-card-label">행정안내</div>
+        </button>
+        <button type="button" class="sg-theme-card" data-theme-id="festival">
+            <div class="sg-theme-card-preview sg-theme-card-preview--festival"></div>
+            <div class="sg-theme-card-label">축제·행사</div>
+        </button>
+        <button type="button" class="sg-theme-card" data-theme-id="traffic">
+            <div class="sg-theme-card-preview sg-theme-card-preview--traffic"></div>
+            <div class="sg-theme-card-label">교통·주차</div>
+        </button>
+        <button type="button" class="sg-theme-card" data-theme-id="weather-alert">
+            <div class="sg-theme-card-preview sg-theme-card-preview--weather-alert"></div>
+            <div class="sg-theme-card-label">날씨·재난</div>
+        </button>
+        <button type="button" class="sg-theme-card" data-theme-id="tourism">
+            <div class="sg-theme-card-preview sg-theme-card-preview--tourism"></div>
+            <div class="sg-theme-card-label">관광·QR</div>
+        </button>
+        <button type="button" class="sg-theme-card" data-theme-id="cafe-store">
+            <div class="sg-theme-card-preview sg-theme-card-preview--cafe-store"></div>
+            <div class="sg-theme-card-label">카페·매장</div>
+        </button>
+    </div>
+</div>
+
+<div class="sg-le-character-section mb-3">
+    <div class="sg-le-section-title mb-2 fw-bold">캐릭터 슬롯</div>
+    <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+        <label class="form-check-label mb-0">
+            <input type="checkbox" id="sg_le_character_enabled" class="form-check-input me-1" /> 마스코트 표시
+        </label>
+        <select class="form-control form-control-sm" id="sg_le_character_position" style="max-width:120px;">
+            <option value="bl">좌하단</option>
+            <option value="br">우하단</option>
+            <option value="tl">좌상단</option>
+        </select>
+    </div>
+    <div class="input-group input-group-sm">
+        <input type="hidden" id="sg_le_character_media_id" value="" />
+        <input type="text" class="form-control" id="sg_le_character_media_display" readonly="readonly" placeholder="캐릭터 이미지 (PNG/SVG)" />
+        <button type="button" class="btn btn-outline-secondary" id="sg_le_character_pick">파일선택</button>
+        <button type="button" class="btn btn-outline-danger d-none" id="sg_le_character_clear" title="선택 해제">&times;</button>
+    </div>
+    <div class="form-text">관공서·상업용 친근한 마스코트 이미지를 배치합니다.</div>
+</div>

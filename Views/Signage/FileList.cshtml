@@ -1,0 +1,81 @@
+@model GF_Admin.ViewModels.SignageFileListViewModel
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.CurrentFolderId = Model.CurrentFolderId;
+}
+<div class="sg-page" data-page-mode="files" data-folder-id="@(Model.CurrentFolderId ?? 0)">
+    <div class="sg-toolbar d-flex flex-wrap align-items-center gap-2 mb-3">
+        <span class="fw-bold text-secondary">@Model.CurrentFolderName</span>
+        <div class="flex-grow-1"></div>
+        <button type="button" class="btn btn-outline-secondary btn-sm" id="sg_btn_folder_new">폴더생성</button>
+        <button type="button" class="btn btn-outline-secondary btn-sm" id="sg_btn_folder_edit">폴더수정</button>
+        <button type="button" class="btn btn-outline-secondary btn-sm" id="sg_btn_folder_move">폴더이동</button>
+        <label class="btn btn-success btn-sm mb-0">
+            파일추가
+            <input type="file" id="sg_file_upload" class="d-none" accept="image/*,video/*,.pdf" multiple />
+        </label>
+        <button type="button" class="btn btn-outline-danger btn-sm" id="sg_btn_delete">삭제</button>
+    </div>
+
+    <div class="sg-file-layout row g-3">
+        <div class="col-md-3">
+            <div class="sg-panel">
+                <div class="sg-panel-head"><h3 class="sg-panel-title mb-0">폴더</h3></div>
+                <div class="list-group list-group-flush sg-folder-tree" id="sg_folder_tree">
+                    <a href="@Url.Action("FileList", "Signage")" class="list-group-item list-group-item-action @(Model.CurrentFolderId == null ? "active" : "")">루트</a>
+                    @foreach (var f in Model.Folders ?? new List<GF_Admin.ViewModels.SignageFolderRow>())
+                    {
+                        var pad = new string(' ', f.Depth * 2);
+                        <a href="@Url.Action("FileList", "Signage", new { folderId = f.Id })" class="list-group-item list-group-item-action @(Model.CurrentFolderId == f.Id ? "active" : "")" data-folder-id="@f.Id">@pad@f.FolderName</a>
+                    }
+                </div>
+            </div>
+        </div>
+        <div class="col-md-9">
+            <div class="sg-panel">
+                <div class="table-responsive">
+                    <table class="table table-hover sg-table mb-0" id="sg_list_table">
+                        <thead>
+                            <tr>
+                                <th class="sg-col-check"><input type="checkbox" id="sg_check_all" /></th>
+                                <th>파일명</th>
+                                <th>유형</th>
+                                <th>크기</th>
+                                <th>등록일</th>
+                                <th class="sg-col-action">삭제</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model.Files.Count == 0)
+                            {
+                                <tr><td colspan="6" class="text-center text-muted py-4">파일이 없습니다.</td></tr>
+                            }
+                            else
+                            {
+                                foreach (var f in Model.Files)
+                                {
+                                    var sizeKb = f.FileSize / 1024.0;
+                                    <tr data-id="@f.Id">
+                                        <td><input type="checkbox" class="sg-row-check" value="@f.Id" /></td>
+                                        <td>@f.OriginalName</td>
+                                        <td>@(f.MediaType == "image" ? "이미지" : f.MediaType == "video" ? "영상" : f.MediaType)</td>
+                                        <td>@(sizeKb >= 1024 ? (sizeKb / 1024).ToString("0.#") + " MB" : sizeKb.ToString("0.#") + " KB")</td>
+                                        <td>@f.CreatedAt.ToString("yyyy.MM.dd")</td>
+                                        <td class="sg-col-action"><button type="button" class="btn btn-xs btn-outline-danger sg-btn-row-delete" data-id="@f.Id">삭제</button></td>
+                                    </tr>
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                <div class="sg-panel-foot d-flex justify-content-end">
+                    @Html.Partial("_SignagePager", Model)
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script src="~/assets/js/signage.js"></script>
+}

@@ -1,0 +1,79 @@
+@model GF_Admin.ViewModels.SignageNoticeListViewModel
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var cat = Model.CategoryFilter ?? "";
+    ViewBag.CategoryFilter = cat;
+    var rowOffset = (Model.Page - 1) * Model.PageSize;
+}
+<div class="sg-page" data-page-mode="notice">
+    <ul class="nav nav-tabs sg-notice-tabs mb-3">
+        <li class="nav-item"><a class="nav-link @(string.IsNullOrEmpty(cat) ? "active" : "")" href="@Url.Action("NoticeList", "Signage", new { keyword = Model.Keyword })">전체</a></li>
+        <li class="nav-item"><a class="nav-link @(cat == "장애" ? "active" : "")" href="@Url.Action("NoticeList", "Signage", new { category = "장애", keyword = Model.Keyword })">장애</a></li>
+        <li class="nav-item"><a class="nav-link @(cat == "공지" ? "active" : "")" href="@Url.Action("NoticeList", "Signage", new { category = "공지", keyword = Model.Keyword })">공지</a></li>
+    </ul>
+
+    <div class="sg-toolbar d-flex flex-wrap align-items-center gap-2 mb-3">
+        <form method="get" action="@Url.Action("NoticeList", "Signage")" class="d-flex flex-wrap align-items-center gap-2 flex-grow-1">
+            <input type="hidden" name="category" value="@cat" />
+            <div class="input-group sg-search-group">
+                <input type="text" name="keyword" class="form-control" placeholder="제목 검색" value="@Model.Keyword" />
+                <button type="submit" class="btn btn-primary">검색</button>
+            </div>
+        </form>
+        <button type="button" class="btn btn-success" id="sg_btn_new_notice">등록</button>
+        <button type="button" class="btn btn-outline-danger" id="sg_btn_delete">삭제</button>
+    </div>
+
+    <div class="sg-panel">
+        <div class="table-responsive">
+            <table class="table table-hover sg-table mb-0" id="sg_list_table">
+                <thead>
+                    <tr>
+                        <th class="sg-col-check"><input type="checkbox" id="sg_check_all" /></th>
+                        <th class="sg-col-no">No</th>
+                        <th>제목</th>
+                        <th>분류</th>
+                        <th>상태</th>
+                        <th>등록일</th>
+                        <th class="sg-col-action">수정</th>
+                        <th class="sg-col-action">삭제</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.Notices.Count == 0)
+                    {
+                        <tr><td colspan="8" class="text-center text-muted py-4">등록된 공지가 없습니다.</td></tr>
+                    }
+                    else
+                    {
+                        var rowIndex = 0;
+                        foreach (var n in Model.Notices)
+                        {
+                            rowIndex++;
+                            var rowNo = rowOffset + rowIndex;
+                            <tr data-id="@n.Id">
+                                <td><input type="checkbox" class="sg-row-check" value="@n.Id" /></td>
+                                <td class="sg-col-no text-center text-muted">@rowNo</td>
+                                <td>@n.Title</td>
+                                <td>@(string.IsNullOrWhiteSpace(n.Category) ? "공지" : n.Category)</td>
+                                <td>@(string.IsNullOrWhiteSpace(n.DisplayStatus) ? "-" : n.DisplayStatus)</td>
+                                <td>@n.CreatedAt.ToString("yyyy.MM.dd")</td>
+                                <td class="sg-col-action"><button type="button" class="btn btn-xs btn-primary-outline sg-btn-edit" data-id="@n.Id">수정</button></td>
+                                <td class="sg-col-action"><button type="button" class="btn btn-xs btn-outline-danger sg-btn-row-delete" data-id="@n.Id">삭제</button></td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="sg-panel-foot d-flex justify-content-end">
+            @Html.Partial("_SignagePager", Model)
+        </div>
+    </div>
+</div>
+
+@Html.Partial("_SignageNoticeFormModal")
+
+@section scripts {
+    <script src="~/assets/js/signage.js"></script>
+}

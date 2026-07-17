@@ -1,0 +1,40 @@
+<div class="modal fade sg-signage-modal" id="sgMediaPickerModal" tabindex="-1" role="dialog" aria-labelledby="sgMediaPickerModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="sgMediaPickerModalTitle">파일보관함에서 선택</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="닫기"><span>&times;</span></button>
+            </div>
+            <div class="modal-body">
+                <div class="sg-media-picker-toolbar d-flex flex-wrap align-items-center gap-2 mb-3">
+                    <div class="btn-group btn-group-sm sg-media-picker-filter" role="group" aria-label="파일 유형">
+                        <button type="button" class="btn btn-outline-secondary active" data-filter="">전체</button>
+                        <button type="button" class="btn btn-outline-secondary" data-filter="image">이미지</button>
+                        <button type="button" class="btn btn-outline-secondary" data-filter="video">영상</button>
+                    </div>
+                    <div class="input-group input-group-sm sg-media-picker-search flex-grow-1">
+                        <input type="text" class="form-control" id="sg_media_picker_keyword" placeholder="파일명 검색" />
+                        <button type="button" class="btn btn-primary" id="sg_media_picker_search">검색</button>
+                    </div>
+                    <a href="@Url.Action("FileList", "Signage")" class="btn btn-sm btn-outline-success" target="_blank" rel="noopener">파일 업로드</a>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" id="sg_media_picker_refresh" title="목록 새로고침">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                </div>
+                <div id="sg_media_picker_empty" class="sg-media-picker-empty text-center text-muted py-5 d-none">
+                    <i class="fas fa-folder-open fa-2x mb-2 d-block opacity-50"></i>
+                    <p class="mb-2">표시할 파일이 없습니다.</p>
+                    <p class="small mb-0">파일보관함에서 이미지·영상을 업로드한 뒤 <strong>새로고침</strong>을 눌러 주세요.</p>
+                </div>
+                <div id="sg_media_picker_loading" class="sg-media-picker-loading text-center text-muted py-5 d-none">
+                    <i class="fas fa-spinner fa-spin fa-2x mb-2"></i>
+                    <p class="mb-0">파일 목록 불러오는 중…</p>
+                </div>
+                <div id="sg_media_picker_grid" class="sg-media-picker-grid"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-danger" data-dismiss="modal">닫기</button>
+            </div>
+        </div>
+    </div>
+</div>

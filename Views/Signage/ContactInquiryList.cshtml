@@ -1,0 +1,111 @@
+@model GF_Admin.Controllers.SignageContactInquiryListViewModel
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.SgPageHeaderTitle = "문의관리";
+    ViewBag.SgPageDesc = "홈페이지 견적·상담 문의를 확인하고 처리 상태를 관리합니다.";
+    ViewBag.SgPageSteps = "신규 문의 확인 → 연락 후 상태 변경 → 처리완료";
+}
+@section styles {
+    <link href="~/assets/css/signage.css" rel="stylesheet" />
+}
+<div class="sg-page" data-page-mode="contact">
+    @Html.Partial("_SignagePageHeader")
+
+    <div class="sg-toolbar d-flex flex-wrap align-items-center gap-2 mb-3">
+        <div class="sg-filter-chips">
+            <a href="@Url.Action("ContactInquiryList", "Signage")" class="sg-filter-chip @(string.IsNullOrEmpty(Model.StatusFilter) ? "active" : "")">전체</a>
+            <a href="@Url.Action("ContactInquiryList", "Signage", new { status = "new" })" class="sg-filter-chip @(Model.StatusFilter == "new" ? "active" : "")">신규</a>
+            <a href="@Url.Action("ContactInquiryList", "Signage", new { status = "read" })" class="sg-filter-chip @(Model.StatusFilter == "read" ? "active" : "")">확인</a>
+            <a href="@Url.Action("ContactInquiryList", "Signage", new { status = "done" })" class="sg-filter-chip @(Model.StatusFilter == "done" ? "active" : "")">처리완료</a>
+        </div>
+        <span class="text-muted small ms-auto">총 @(Model.TotalCount)건</span>
+    </div>
+
+    <div class="sg-panel">
+        <div class="table-responsive">
+            <table class="table table-hover sg-table mb-0">
+                <thead>
+                    <tr>
+                        <th>상태</th>
+                        <th>이름</th>
+                        <th>연락처</th>
+                        <th>이메일</th>
+                        <th>문의 내용</th>
+                        <th>접수일</th>
+                        <th class="sg-col-action">처리</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.Items.Count == 0)
+                    {
+                        <tr><td colspan="7" class="text-center text-muted py-4">접수된 문의가 없습니다.</td></tr>
+                    }
+                    else
+                    {
+                        foreach (var item in Model.Items)
+                        {
+                            var statusClass = item.Status == "done" ? "secondary" : (item.Status == "read" ? "info" : "warning");
+                            <tr>
+                                <td><span class="badge bg-@statusClass">@item.StatusLabel</span></td>
+                                <td class="fw-semibold">@item.Name</td>
+                                <td>@(string.IsNullOrWhiteSpace(item.Phone) ? "—" : item.Phone)</td>
+                                <td>@(string.IsNullOrWhiteSpace(item.Email) ? "—" : item.Email)</td>
+                                <td class="sg-inquiry-message">@item.Message</td>
+                                <td class="text-nowrap small">@item.CreatedAt.ToString("yyyy-MM-dd HH:mm")</td>
+                                <td class="sg-col-action">
+                                    <select class="form-select form-select-sm sg-inquiry-status" data-id="@item.Id">
+                                        <option value="new" @(item.Status == "new" ? "selected" : "")>신규</option>
+                                        <option value="read" @(item.Status == "read" ? "selected" : "")>확인</option>
+                                        <option value="done" @(item.Status == "done" ? "selected" : "")>처리완료</option>
+                                    </select>
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+        @if (Model.TotalPages > 1)
+        {
+            <div class="sg-panel-foot d-flex justify-content-end">
+                <nav>
+                    <ul class="pagination pagination-sm mb-0">
+                        @for (var p = 1; p <= Model.TotalPages; p++)
+                        {
+                            <li class="page-item @(p == Model.Page ? "active" : "")">
+                                <a class="page-link" href="@Url.Action("ContactInquiryList", "Signage", new { status = Model.StatusFilter, page = p })">@p</a>
+                            </li>
+                        }
+                    </ul>
+                </nav>
+            </div>
+        }
+    </div>
+</div>
+
+@Html.AntiForgeryToken()
+
+@section scripts {
+    <script src="~/assets/js/signage.js"></script>
+    <script>
+        $(function () {
+            function token() { return $('input[name="__RequestVerificationToken"]').val(); }
+            $(".sg-inquiry-status").on("change", function () {
+                var $sel = $(this);
+                var id = $sel.data("id");
+                var status = $sel.val();
+                $.post("@Url.Action("UpdateContactInquiryStatus", "Signage")", {
+                    id: id,
+                    status: status,
+                    __RequestVerificationToken: token()
+                }, function (res) {
+                    if (res && res.success) {
+                        if (typeof Swal !== "undefined") Swal.fire({ icon: "success", title: res.message, timer: 900, showConfirmButton: false });
+                    } else if (typeof Swal !== "undefined") {
+                        Swal.fire("오류", (res && res.message) || "변경 실패", "error");
+                    }
+                });
+            });
+        });
+    </script>
+}

@@ -1,0 +1,270 @@
+@using System.Web.Mvc
+@using GF_Admin.Services
+@{
+    Layout = null;
+    var afterLogin = Url.Action(SignageAgentScopeService.DefaultDashboardAction(), SignageAgentScopeService.DefaultDashboardController());
+    var loginBr = AdminBrandingViewHelper.ResolveForAdminContext(Request, null);
+    var loginBrandTitle = "사이니지 통합관리 로그인";
+    var loginBrandSite = "사이니지 통합관리";
+    var loginBrandLogo = Url.Content("~/assets/img/signage-logo.svg");
+    var loginBrandFavicon = Url.Content("~/assets/img/signage-icon.svg");
+    Func<string, string> loginAbs = u =>
+    {
+        if (string.IsNullOrWhiteSpace(u)) { return ""; }
+        var x = u.Trim();
+        return x.StartsWith("~/", StringComparison.Ordinal) ? Url.Content(x) : x;
+    };
+    loginBrandFavicon = loginAbs(loginBrandFavicon);
+    if (!string.IsNullOrWhiteSpace(loginBrandLogo)) { loginBrandLogo = loginAbs(loginBrandLogo); }
+}
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>@loginBrandTitle</title>
+    <link rel="icon" type="image/png" href="@loginBrandFavicon">
+    <link href="@Url.Content("~/assets/css/app.css")" rel="stylesheet">
+    <link href="@Url.Content("~/assets/css/admin.css")" rel="stylesheet">
+    <link href="@Url.Content("~/assets/css/all.min.css")" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <script src="@Url.Content("~/assets/js/app.js")"></script>
+    <script src="@Url.Content("~/assets/js/admin.js")"></script>
+    <script src="@Url.Content("~/assets/js/loadingoverlay.js")"></script>
+    <script src="@Url.Content("~/assets/js/custom.js")"></script>
+    <style>
+        * { box-sizing: border-box; }
+        html, body { margin: 0; min-height: 100%; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+            background: #353535;
+            color: #24292f;
+        }
+        .lc-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 16px;
+        }
+        .lc-card {
+            width: 100%;
+            max-width: 340px;
+            padding: 22px 20px 18px;
+            border: 1px solid #d0d7de;
+            border-radius: 6px;
+            background: #ffffff;
+            box-shadow: 0 1px 0 rgba(27, 31, 36, 0.04);
+        }
+        .lc-badge {
+            display: block;
+            text-align: center;
+            margin-bottom: 8px;
+            font-size: 13px;
+            color: #57606a;
+            letter-spacing: 0.02em;
+        }
+        .lc-brand-logo-wrap { text-align: center; margin-bottom: 10px; }
+        .lc-brand-logo-wrap img { max-width: 100%; max-height: 56px; object-fit: contain; }
+        .lc-card h1 {
+            margin: 0 0 4px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: 300;
+            color: #1f2328;
+        }
+        .lc-card .lc-sub {
+            margin: 0 0 18px;
+            text-align: center;
+            font-size: 12px;
+            color: #57606a;
+        }
+        .lc-field { margin-bottom: 14px; }
+        .lc-field label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #1f2328;
+        }
+        .lc-input-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid #d0d7de;
+            border-radius: 6px;
+            background: #ffffff;
+            padding: 8px 10px;
+            transition: border-color .2s, box-shadow .2s;
+        }
+        .lc-input-wrap:focus-within {
+            border-color: #0969da;
+            box-shadow: 0 0 0 3px rgba(9, 105, 218, 0.2);
+        }
+        .lc-input-wrap i { color: #57606a; font-size: 14px; }
+        .lc-input-wrap input {
+            flex: 1;
+            border: none;
+            outline: none;
+            background: transparent;
+            color: #1f2328;
+            font-size: 14px;
+        }
+        .lc-input-wrap input::placeholder { color: #8c959f; }
+        .lc-captcha-row {
+            display: grid;
+            grid-template-columns: 1fr auto 88px;
+            gap: 8px;
+            align-items: center;
+        }
+        .lc-captcha-row input[type=text] {
+            border: 1px solid #d0d7de;
+            border-radius: 6px;
+            padding: 8px 10px;
+            font-size: 14px;
+            background: #ffffff;
+            color: #1f2328;
+        }
+        .lc-captcha-row input[type=text]:focus {
+            border-color: #0969da;
+            box-shadow: 0 0 0 3px rgba(9, 105, 218, 0.2);
+            outline: none;
+        }
+        .lc-btn {
+            width: 100%;
+            margin-top: 8px;
+            padding: 9px 16px;
+            border-radius: 6px;
+            border: 1px solid rgba(27, 31, 36, 0.15);
+            background: #1f883d;
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 20px;
+            cursor: pointer;
+            transition: background-color .2s;
+        }
+        .lc-btn:hover { background: #1a7f37; }
+        .lc-btn:active { background: #176f2c; }
+        .lc-foot {
+            margin-top: 14px;
+            text-align: center;
+            font-size: 12px;
+            color: #57606a;
+        }
+        .lc-foot a {
+            color: #0969da;
+            text-decoration: none;
+            margin: 0 4px;
+        }
+        .lc-foot a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="lc-page">
+        <div class="lc-card">
+            @if (!string.IsNullOrWhiteSpace(loginBrandLogo))
+            {
+                <div class="lc-brand-logo-wrap"><img src="@loginBrandLogo" alt="@loginBrandSite" /></div>
+            }
+            else
+            {
+                <span class="lc-badge">@loginBrandSite</span>
+            }
+            <h1>@loginBrandTitle</h1>
+            <form autocomplete="off">
+                <div class="lc-field">
+                    <label for="username">아이디</label>
+                    <div class="lc-input-wrap">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="username" placeholder="아이디" required autofocus autocomplete="off" />
+                    </div>
+                </div>
+                <div class="lc-field">
+                    <label for="password">비밀번호</label>
+                    <div class="lc-input-wrap">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" placeholder="비밀번호" required autocomplete="off" />
+                    </div>
+                </div>
+                <div class="lc-field">
+                    <label for="captcha">보안 확인</label>
+                    <div class="lc-captcha-row">
+                        <input type="text" id="captcha_question" readonly style="flex:1; min-width:120px;" tabindex="-1" />
+                        <button type="button" class="lc-btn" style="width:auto; padding:8px 14px; margin:0;" onclick="getCaptcha()" title="새 문제"><i class="fas fa-sync-alt"></i></button>
+                        <input type="text" id="captcha" placeholder="정답" maxlength="3" style="width:80px;" required autocomplete="off" />
+                    </div>
+                </div>
+                <button type="button" class="lc-btn" onclick="Login();">로그인</button>
+            </form>
+        </div>
+    </div>
+    <script>
+        window.__adminLoginUrls = {
+            getCaptcha: @Html.Raw(System.Web.Helpers.Json.Encode(Url.Action("GetCaptcha", "Auth"))),
+            loginFunc: @Html.Raw(System.Web.Helpers.Json.Encode(Url.Action("LoginFunc", "Auth"))),
+            dashboard: @Html.Raw(System.Web.Helpers.Json.Encode(afterLogin))
+        };
+        window.onload = function () { getCaptcha(); };
+        function getCaptcha() {
+            $.get(window.__adminLoginUrls.getCaptcha, function (data) {
+                if (data && data.question) {
+                    var q = data.question; var idx = q.indexOf("=");
+                    if (idx >= 0) q = q.substring(0, idx + 1);
+                    $("#captcha_question").val(q);
+                } else $("#captcha_question").val("? + ? =");
+            }).fail(function () { $("#captcha_question").val("? + ? ="); });
+            $("#captcha").val("");
+        }
+        var loginReq = false;
+        $(document).ready(function () {
+            $("input").keydown(function (e) {
+                if (e.which == 13) { e.preventDefault(); Login(); }
+            });
+        });
+        function Login() {
+            if (loginReq) return;
+            if (typeof window.primeAdminAudioFromLogin === "function") {
+                window.primeAdminAudioFromLogin();
+            }
+            var userid = $('#username').val(), userpwd = $('#password').val(), captchaAnswer = $('#captcha').val();
+            if (!userid || !userpwd) {
+                Swal.fire({ title: "로그인 실패", html: '<p>ID와 비밀번호를 입력해 주세요.</p>', icon: "error" });
+                return;
+            }
+            if (!$.trim(captchaAnswer)) {
+                Swal.fire({ title: "로그인 실패", html: '<p>보안문자 답을 입력해 주세요.</p>', icon: "error" });
+                return;
+            }
+            $.LoadingOverlay("show");
+            loginReq = true;
+            $.ajax({
+                type: "POST",
+                url: window.__adminLoginUrls.loginFunc,
+                contentType: "application/x-www-form-urlencoded; charset=utf-8",
+                data: { userid: userid, userpwd: userpwd, captchaAnswer: $.trim(captchaAnswer), loginPortal: "company" },
+                success: function (response) {
+                    loginReq = false;
+                    if (response == "success") {
+                        if (typeof window.primeAdminAudioFromLogin === "function") {
+                            window.primeAdminAudioFromLogin();
+                        }
+                        window.location.href = window.__adminLoginUrls.dashboard;
+                        return;
+                    }
+                    $.LoadingOverlay("hide");
+                    if (response == "IpBlocked") Swal.fire({ title: "접속 차단", icon: "error" });
+                    else if (response == "ErrorCapture") { Swal.fire({ title: "보안입력 오류", icon: "error" }); getCaptcha(); }
+                    else if (String(response).indexOf("NoAgent") === 0) Swal.fire({ title: "로그인 실패", text: "아이디를 확인해 주세요.", icon: "error" });
+                    else if (response == "Blocked") Swal.fire({ title: "차단된 계정", icon: "error" });
+                    else if (response == "Deleted") Swal.fire({ title: "삭제된 계정", icon: "error" });
+                    else if (response == "Lowlevel") Swal.fire({ title: "권한 없음", text: "본사 로그인은 agent_level 1 계정만 가능합니다.", icon: "error" });
+                    else if (response == "WrongPortal") Swal.fire({ title: "로그인 실패", html: "<p>본사 전용 로그인입니다.</p><p>본인 레벨에 맞는 로그인 페이지를 이용해 주세요.</p>", icon: "error" });
+                    else Swal.fire({ title: "로그인 실패", icon: "error" });
+                },
+                error: function () { loginReq = false; $.LoadingOverlay("hide"); Swal.fire({ title: "오류", icon: "error" }); }
+            });
+        }
+    </script>
+</body>
+</html>

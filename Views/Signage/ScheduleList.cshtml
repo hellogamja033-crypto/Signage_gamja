@@ -1,0 +1,190 @@
+@model GF_Admin.ViewModels.SignageScheduleListViewModel
+
+@using GF_Admin.ViewModels
+
+@{
+
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var sel = Model.SelectedDevice;
+
+    ViewBag.SelectedDeviceId = sel != null ? (int?)sel.Id : null;
+
+    var layoutJson = Newtonsoft.Json.JsonConvert.SerializeObject(Model.Layout ?? new SignageLayoutConfigModel());
+
+    var mediaJson = Newtonsoft.Json.JsonConvert.SerializeObject(Model.MediaOptions ?? new List<SignageMediaFileRow>());
+
+}
+
+@section styles {
+
+    <link href="~/assets/css/signage.css" rel="stylesheet" />
+
+}
+
+<div class="sg-page sg-schedule-page" data-page-mode="schedule" data-device-id="@(sel != null ? sel.Id : 0)" data-schedule-id="@(Model.ScheduleId ?? 0)">
+
+    @{
+        ViewBag.SgPageHeaderTitle = "재생편성표";
+        ViewBag.SgPageDesc = "단말을 선택하고 템플릿·재생 목록을 편집한 뒤 저장하면 단말에 적용됩니다.";
+        ViewBag.SgPageSteps = "단말 선택 → 템플릿 적용 → 편집 → 저장 → 재생 시작";
+    }
+    @Html.Partial("_SignagePageHeader")
+
+    <div class="row sg-schedule-split g-3">
+
+        <div class="col-lg-4 sg-schedule-col-list">
+
+            <div class="sg-panel h-100 d-flex flex-column">
+
+                <div class="sg-panel-head p-3 border-bottom">
+
+                    <form method="get" action="@Url.Action("ScheduleList", "Signage")" class="d-flex flex-wrap align-items-center gap-2">
+
+                        @if (sel != null)
+
+                        {
+
+                            <input type="hidden" name="selectedDeviceId" value="@sel.Id" />
+
+                        }
+
+                        <div class="input-group sg-search-group flex-grow-1">
+
+                            <input type="text" name="keyword" class="form-control" placeholder="단말기검색" value="@Model.Keyword" />
+
+                            <button type="submit" class="btn btn-primary">검색</button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+                <div class="table-responsive flex-grow-1">
+
+                    <table class="table table-hover sg-table mb-0" id="sg_device_pick_table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>단말기명</th>
+
+                                <th>설치지역</th>
+
+                                <th>화면</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            @if (Model.Devices.Count == 0)
+
+                            {
+
+                                <tr><td colspan="3" class="text-center text-muted py-4">등록된 단말기가 없습니다.</td></tr>
+
+                            }
+
+                            else
+
+                            {
+
+                                foreach (var d in Model.Devices)
+
+                                {
+
+                                    <tr class="sg-schedule-device-row @(sel != null && sel.Id == d.Id ? "sg-row-selected" : "")" data-id="@d.Id">
+
+                                        <td>@d.DeviceName</td>
+
+                                        <td>@(string.IsNullOrWhiteSpace(d.InstallRegion) ? "—" : d.InstallRegion)</td>
+
+                                        <td>@d.ScreenMode</td>
+
+                                    </tr>
+
+                                }
+
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="sg-panel-foot d-flex justify-content-end p-2 border-top mt-auto">
+
+                    @Html.Partial("_SignagePager", Model)
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="col-lg-8 sg-schedule-col-detail">
+
+            @if (sel != null)
+
+            {
+
+                <div class="sg-schedule-editor h-100 d-flex flex-column">
+
+                    <div class="sg-schedule-editor-head d-flex justify-content-end mb-3">
+
+                        <button type="button" class="btn btn-primary" id="sg_schedule_save">저장</button>
+
+                    </div>
+
+                    <div class="sg-schedule-editor-body flex-grow-1">
+
+                        @Html.Partial("_SignageLayoutEditor", Model)
+
+                    </div>
+
+                </div>
+
+            }
+
+            else
+
+            {
+
+                <div class="sg-panel h-100 d-flex align-items-center justify-content-center">
+
+                    <div class="text-center text-muted py-5">편성할 단말기를 선택하세요.</div>
+
+                </div>
+
+            }
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<script type="application/json" id="sg_layout_initial">@Html.Raw(layoutJson)</script>
+
+<script type="application/json" id="sg_media_options">@Html.Raw(mediaJson)</script>
+<script type="application/json" id="sg_media_list_url">@Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(Url.Action("ListMediaFiles", "Signage")))</script>
+
+
+
+@section scripts {
+
+    <script src="~/assets/js/signage-layout.js"></script>
+
+    <script src="~/assets/js/signage.js"></script>
+
+}
+

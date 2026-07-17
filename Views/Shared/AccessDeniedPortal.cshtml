@@ -1,0 +1,24 @@
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>접근 제한</title>
+    <link href="~/assets/swalAlert2/sweetalert2.css" rel="stylesheet" />
+</head>
+<body>
+    <script src="~/assets/swalAlert2/sweetalert2.js"></script>
+    <script>
+        Swal.fire({
+            title: "접근 권한이 없습니다.",
+            icon: "error",
+            confirmButtonText: "확인"
+        }).then(function () {
+            if (window.history.length > 1) window.history.back();
+        });
+    </script>
+</body>
+</html>

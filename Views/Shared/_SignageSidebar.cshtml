@@ -1,0 +1,73 @@
+<ul class="sg-sidebar-nav">
+    <li class="sg-sidebar-section">사이트</li>
+    <li class="sidebar-item" id="menu_signage_home">
+        <a href="@Url.Action("Index", "Home")" target="_blank" rel="noopener">
+            <i class="fas fa-home me-2"></i>
+            <span class="menu-text">홈페이지</span>
+        </a>
+    </li>
+    <li class="sidebar-item @(string.Equals((string)ViewBag.SignageActiveMenu, "contact", StringComparison.OrdinalIgnoreCase) ? "active" : "")" id="menu_signage_contact">
+        <a href="@Url.Action("ContactInquiryList", "Signage")">
+            <i class="fas fa-envelope me-2"></i>
+            <span class="menu-text">문의관리</span>
+        </a>
+    </li>
+
+    <li class="sg-sidebar-section">운영 · 제어</li>
+    <li class="sidebar-item @(string.Equals((string)ViewBag.SignageActiveMenu, "dashboard", StringComparison.OrdinalIgnoreCase) ? "active" : "")" id="menu_signage_dashboard">
+        <a href="@Url.Action("Dashboard", "Signage")">
+            <i class="fas fa-tachometer-alt me-2"></i>
+            <span class="menu-text">대시보드</span>
+        </a>
+    </li>
+    <li class="sidebar-item @(string.Equals((string)ViewBag.SignageActiveMenu, "device", StringComparison.OrdinalIgnoreCase) ? "active" : "")" id="menu_signage_device">
+        <a href="@Url.Action("DeviceList", "Signage")">
+            <i class="fas fa-tv me-2"></i>
+            <span class="menu-text">단말기관리</span>
+        </a>
+    </li>
+    <li class="sidebar-item @(string.Equals((string)ViewBag.SignageActiveMenu, "emergency", StringComparison.OrdinalIgnoreCase) ? "active" : "")" id="menu_signage_emergency">
+        <a href="@Url.Action("EmergencyList", "Signage")">
+            <i class="fas fa-broadcast-tower me-2"></i>
+            <span class="menu-text">긴급방송</span>
+        </a>
+    </li>
+    <li class="sidebar-item @(string.Equals((string)ViewBag.SignageActiveMenu, "player", StringComparison.OrdinalIgnoreCase) ? "active" : "")" id="menu_signage_player">
+        <a href="@Url.Action("PlayerGuide", "Signage")">
+            <i class="fas fa-play-circle me-2"></i>
+            <span class="menu-text">플레이어</span>
+        </a>
+    </li>
+
+    <li class="sg-sidebar-section">콘텐츠 · 편집</li>
+    <li class="sidebar-item @(string.Equals((string)ViewBag.SignageActiveMenu, "product", StringComparison.OrdinalIgnoreCase) ? "active" : "")" id="menu_signage_product">
+        <a href="@Url.Action("ProductList", "Signage")">
+            <i class="fas fa-box-open me-2"></i>
+            <span class="menu-text">제품관리</span>
+        </a>
+    </li>
+    <li class="sidebar-item @(string.Equals((string)ViewBag.SignageActiveMenu, "template", StringComparison.OrdinalIgnoreCase) ? "active" : "")" id="menu_signage_template">
+        <a href="@Url.Action("TemplateList", "Signage")">
+            <i class="fas fa-th-large me-2"></i>
+            <span class="menu-text">템플릿관리</span>
+        </a>
+    </li>
+    <li class="sidebar-item @(string.Equals((string)ViewBag.SignageActiveMenu, "files", StringComparison.OrdinalIgnoreCase) ? "active" : "")" id="menu_signage_files">
+        <a href="@Url.Action("FileList", "Signage")">
+            <i class="fas fa-folder-open me-2"></i>
+            <span class="menu-text">파일보관함</span>
+        </a>
+    </li>
+    <li class="sidebar-item @(string.Equals((string)ViewBag.SignageActiveMenu, "schedule", StringComparison.OrdinalIgnoreCase) ? "active" : "")" id="menu_signage_schedule">
+        <a href="@Url.Action("ScheduleList", "Signage")">
+            <i class="fas fa-calendar-alt me-2"></i>
+            <span class="menu-text">재생편성표</span>
+        </a>
+    </li>
+    <li class="sidebar-item @(string.Equals((string)ViewBag.SignageActiveMenu, "notice", StringComparison.OrdinalIgnoreCase) ? "active" : "")" id="menu_signage_notice">
+        <a href="@Url.Action("NoticeList", "Signage")">
+            <i class="fas fa-bullhorn me-2"></i>
+            <span class="menu-text">공지사항</span>
+        </a>
+    </li>
+</ul>

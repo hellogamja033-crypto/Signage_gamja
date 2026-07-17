@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="Sinage">
+  <defs>
+    <linearGradient id="sgMarkScreen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#eff6ff"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="7" width="36" height="26" rx="5" fill="#ffffff"/>
+  <rect x="9" y="10" width="30" height="20" rx="3" fill="#1e3a8a"/>
+  <rect x="10.5" y="11.5" width="12" height="17" rx="1.5" fill="url(#sgMarkScreen)"/>
+  <rect x="24.5" y="11.5" width="13" height="17" rx="1.5" fill="#0f172a"/>
+  <path d="M27.5 16.5v9.5l7.5-4.75z" fill="#fbbf24"/>
+  <rect x="10" y="27" width="28" height="2.5" rx="1.25" fill="#14b8a6"/>
+  <rect x="21" y="33" width="6" height="5" rx="1.5" fill="#ffffff"/>
+  <rect x="14" y="38" width="20" height="4.5" rx="2.25" fill="#ffffff"/>
+</svg>

@@ -1,0 +1,41 @@
+@model GF_Admin.ViewModels.SignageDeviceRow
+<div class="sg-detail-info">
+    <dl class="sg-info-list">
+        <div class="sg-info-row"><dt>단말기번호</dt><dd id="sg_f_device_no">@Model.DeviceNo</dd></div>
+        <div class="sg-info-row"><dt>단말기명</dt><dd id="sg_f_device_name">@Model.DeviceName</dd></div>
+        <div class="sg-info-row"><dt>설치지역</dt><dd id="sg_f_install_region">@(string.IsNullOrWhiteSpace(Model.InstallRegion) ? "—" : Model.InstallRegion)</dd></div>
+        <div class="sg-info-row"><dt>화면모드</dt><dd id="sg_f_screen_mode">@Model.ScreenMode</dd></div>
+        <div class="sg-info-row"><dt>등록일</dt><dd id="sg_f_registered_at">@Model.RegisteredAt.ToString("yyyy-MM-dd")</dd></div>
+        <div class="sg-info-row"><dt>만료일</dt><dd id="sg_f_expires_at">@(Model.ExpiresAt.HasValue ? Model.ExpiresAt.Value.ToString("yyyy-MM-dd") : "—")</dd></div>
+        <div class="sg-info-row"><dt>재생편성표</dt><dd id="sg_f_schedule">@(string.IsNullOrWhiteSpace(Model.ScheduleName) ? "—" : Model.ScheduleName)</dd></div>
+        <div class="sg-info-row"><dt>연결상태</dt><dd id="sg_f_connection"><span class="sg-status sg-status-@(Model.ConnectionStatus == "연결" ? "on" : "off")">@Model.ConnectionStatus</span></dd></div>
+        <div class="sg-info-row"><dt>재생상태</dt><dd id="sg_f_playback">@Model.PlaybackStatus</dd></div>
+        @if (!string.IsNullOrWhiteSpace(Model.LastCommand))
+        {
+            <div class="sg-info-row"><dt>최근명령</dt><dd id="sg_f_last_cmd">@Model.LastCommand @(Model.LastCommandAt.HasValue ? "(" + Model.LastCommandAt.Value.ToString("MM-dd HH:mm") + ")" : "")</dd></div>
+        }
+    </dl>
+
+    <div class="sg-control-group">
+        <div class="sg-control-group-head">재생 제어</div>
+        <div class="sg-control-bar">
+            <button type="button" class="btn btn-sm btn-success sg-cmd" data-cmd="play_start">
+                <i class="fas fa-play me-1"></i>재생 시작
+            </button>
+            <button type="button" class="btn btn-sm btn-secondary sg-cmd" data-cmd="play_stop">
+                <i class="fas fa-stop me-1"></i>재생 중지
+            </button>
+        </div>
+    </div>
+    <div class="sg-control-group">
+        <div class="sg-control-group-head">단말 제어</div>
+        <div class="sg-control-bar">
+            <button type="button" class="btn btn-sm btn-outline-secondary sg-cmd" data-cmd="power_on">
+                <i class="fas fa-power-off me-1"></i>전원 관리
+            </button>
+            <button type="button" class="btn btn-sm btn-outline-secondary sg-cmd" data-cmd="reboot">
+                <i class="fas fa-sync-alt me-1"></i>재부팅
+            </button>
+        </div>
+    </div>
+</div>

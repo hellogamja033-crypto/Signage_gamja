@@ -1,0 +1,158 @@
+/* Template theme packs — preview frame skins */
+.sg-le-preview-frame {
+    position: relative;
+    overflow: hidden;
+}
+
+.sg-le-preview-frame::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    border-radius: inherit;
+    opacity: 0.35;
+}
+
+.sg-le-preview-frame .sg-le-preview-grid,
+.sg-le-preview-frame .sg-le-character-slot {
+    position: relative;
+    z-index: 1;
+}
+
+/* Theme: 행정안내 */
+.sg-theme-gov-welcome {
+    --sg-theme-bg: linear-gradient(160deg, #dbeafe 0%, #ecfdf5 55%, #fef9c3 100%);
+    --sg-theme-accent: #2563eb;
+}
+.sg-theme-gov-welcome::before { background: var(--sg-theme-bg); }
+.sg-theme-gov-welcome .sg-le-preview-grid { background: rgba(255, 255, 255, 0.55); }
+.sg-theme-gov-welcome .sg-le-preview-cell { background: rgba(255, 255, 255, 0.85); color: #1e40af; border: 2px solid rgba(37, 99, 235, 0.15); }
+
+/* Theme: 축제행사 */
+.sg-theme-festival {
+    --sg-theme-bg: linear-gradient(160deg, #fce7f3 0%, #fed7aa 50%, #fef08a 100%);
+    --sg-theme-accent: #ea580c;
+}
+.sg-theme-festival::before { background: var(--sg-theme-bg); }
+.sg-theme-festival .sg-le-preview-grid { background: rgba(255, 255, 255, 0.45); }
+.sg-theme-festival .sg-le-preview-cell { background: rgba(255, 255, 255, 0.9); color: #c2410c; border: 2px solid rgba(234, 88, 12, 0.2); }
+
+/* Theme: 교통주차 */
+.sg-theme-traffic {
+    --sg-theme-bg: linear-gradient(160deg, #e0f2fe 0%, #f1f5f9 100%);
+    --sg-theme-accent: #0284c7;
+}
+.sg-theme-traffic::before { background: var(--sg-theme-bg); }
+.sg-theme-traffic .sg-le-preview-grid { background: rgba(15, 23, 42, 0.04); }
+.sg-theme-traffic .sg-le-preview-cell { background: #fff; color: #0369a1; border: 2px solid rgba(2, 132, 199, 0.2); }
+
+/* Theme: 날씨재난 */
+.sg-theme-weather-alert {
+    --sg-theme-bg: linear-gradient(160deg, #ccfbf1 0%, #fef3c7 100%);
+    --sg-theme-accent: #0d9488;
+}
+.sg-theme-weather-alert::before { background: var(--sg-theme-bg); }
+.sg-theme-weather-alert .sg-le-preview-grid { background: rgba(255, 255, 255, 0.5); }
+.sg-theme-weather-alert .sg-le-preview-cell { background: rgba(255, 255, 255, 0.92); color: #0f766e; border: 2px solid rgba(13, 148, 136, 0.2); }
+
+/* Theme: 관광QR */
+.sg-theme-tourism {
+    --sg-theme-bg: linear-gradient(160deg, #d1fae5 0%, #ecfccb 100%);
+    --sg-theme-accent: #16a34a;
+}
+.sg-theme-tourism::before { background: var(--sg-theme-bg); }
+.sg-theme-tourism .sg-le-preview-grid { background: rgba(255, 255, 255, 0.45); }
+.sg-theme-tourism .sg-le-preview-cell { background: rgba(255, 255, 255, 0.9); color: #15803d; border: 2px solid rgba(22, 163, 74, 0.2); }
+
+/* Theme: 카페매장 */
+.sg-theme-cafe-store {
+    --sg-theme-bg: linear-gradient(160deg, #fef3c7 0%, #fde68a 40%, #fed7aa 100%);
+    --sg-theme-accent: #b45309;
+}
+.sg-theme-cafe-store::before { background: var(--sg-theme-bg); }
+.sg-theme-cafe-store .sg-le-preview-grid { background: rgba(120, 53, 15, 0.06); }
+.sg-theme-cafe-store .sg-le-preview-cell { background: rgba(255, 251, 235, 0.95); color: #92400e; border: 2px solid rgba(180, 83, 9, 0.2); }
+
+/* Character mascot slot */
+.sg-le-character-slot {
+    position: absolute;
+    z-index: 5;
+    pointer-events: none;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+.sg-le-character-slot.is-visible {
+    display: flex;
+}
+
+.sg-le-character-slot--bl { bottom: 8px; left: 8px; width: 64px; height: 72px; }
+.sg-le-character-slot--br { bottom: 8px; right: 8px; width: 64px; height: 72px; }
+.sg-le-character-slot--tl { top: 8px; left: 8px; width: 56px; height: 64px; }
+
+.sg-le-character-slot img,
+.sg-le-character-slot .sg-le-character-placeholder {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.15));
+}
+
+.sg-le-character-placeholder {
+    font-size: 2.5rem;
+    line-height: 1;
+}
+
+/* Theme picker cards */
+.sg-theme-picker {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+
+@media (max-width: 575px) {
+    .sg-theme-picker {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.sg-theme-card {
+    border: 2px solid var(--sg-border);
+    border-radius: var(--sg-radius-md);
+    padding: 0.5rem;
+    cursor: pointer;
+    background: #fff;
+    text-align: center;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.sg-theme-card:hover {
+    border-color: rgba(59, 130, 246, 0.4);
+}
+
+.sg-theme-card.is-active {
+    border-color: var(--sg-brand-primary);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.sg-theme-card-preview {
+    height: 36px;
+    border-radius: 6px;
+    margin-bottom: 0.35rem;
+}
+
+.sg-theme-card-preview--gov-welcome { background: linear-gradient(135deg, #dbeafe, #ecfdf5); }
+.sg-theme-card-preview--festival { background: linear-gradient(135deg, #fce7f3, #fed7aa); }
+.sg-theme-card-preview--traffic { background: linear-gradient(135deg, #e0f2fe, #f1f5f9); }
+.sg-theme-card-preview--weather-alert { background: linear-gradient(135deg, #ccfbf1, #fef3c7); }
+.sg-theme-card-preview--tourism { background: linear-gradient(135deg, #d1fae5, #ecfccb); }
+.sg-theme-card-preview--cafe-store { background: linear-gradient(135deg, #fef3c7, #fed7aa); }
+
+.sg-theme-card-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--sg-text-secondary);
+}

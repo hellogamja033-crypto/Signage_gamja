@@ -1,0 +1,23 @@
+{
+  "compilerOptions": {
+    "noEmit": true,
+    "skipLibCheck": true,
+    "allowJs": true,
+    "checkJs": false,
+    "types": []
+  },
+  "files": [],
+  "include": [
+    "assets/js/signage.js",
+    "assets/js/signage-layout.js",
+    "assets/js/signage-player.js"
+  ],
+  "exclude": [
+    "node_modules",
+    "bin",
+    "obj",
+    "packages",
+    "assets/plugins",
+    "Upload"
+  ]
+}

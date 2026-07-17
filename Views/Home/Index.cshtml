@@ -1,0 +1,488 @@
+@{
+    Layout = "~/Views/Shared/_LayoutHome.cshtml";
+    var bq = "https://image.benq.com/is/image/benqco/";
+    var bqP = bq + "{0}?$ResponsivePreset$";
+    var bqIcon = bq + "{0}?$ResponsivePreset$&fmt=png-alpha";
+    var appIconUrl = Url.Content("~/assets/img/xsign-app-icon.png");
+    var cmsTrialUrl = Url.Action("Login", "Auth", new { returnUrl = Url.Action("Dashboard", "Signage") });
+    var homeProducts = ViewBag.HomeProducts as IList<GF_Admin.ViewModels.SignageHomeProductCard> ?? new List<GF_Admin.ViewModels.SignageHomeProductCard>();
+}
+<div class="sg-home">
+    <header class="sg-home-header">
+        <div class="sg-home-header-inner">
+            <a href="@Url.Action("Index", "Home")" class="sg-home-brand">
+                <img src="@appIconUrl" alt="디지털 사이니지 소프트웨어" class="sg-home-brand-logo" width="276" height="96" />
+                <span class="sg-home-brand-tag">
+                    <span class="sg-home-brand-tag-line">여성기업 수의계약(최대 5천만 원) 및 나라장터 등록으로</span>
+                    <span class="sg-home-brand-tag-line">입증된 정선 맞춤형 스마트 솔루션</span>
+                </span>
+            </a>
+            <nav class="sg-home-nav">
+                <a href="#overview" class="sg-home-nav-link">개요</a>
+                <a href="#solution" class="sg-home-nav-link">솔루션</a>
+                <div class="sg-home-nav-dropdown" data-sg-dropdown>
+                    <button type="button" class="sg-home-nav-link sg-home-nav-dropdown-toggle" aria-expanded="false" aria-haspopup="true">
+                        제품 <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                    </button>
+                    <div class="sg-home-nav-dropdown-menu" role="menu">
+                        <a href="#products" class="sg-home-nav-dropdown-item" role="menuitem" data-product-cat="투명OLED">투명OLED</a>
+                        <a href="#products" class="sg-home-nav-dropdown-item" role="menuitem" data-product-cat="비디오월">비디오월</a>
+                        <a href="#products" class="sg-home-nav-dropdown-item" role="menuitem" data-product-cat="옥외용">옥외용</a>
+                        <a href="#products" class="sg-home-nav-dropdown-item" role="menuitem" data-product-cat="키오스크">키오스크</a>
+                        <a href="#products" class="sg-home-nav-dropdown-item" role="menuitem" data-product-cat="모니터">모니터</a>
+                        <a href="#products" class="sg-home-nav-dropdown-item" role="menuitem" data-product-cat="LED전광판">LED전광판</a>
+                    </div>
+                </div>
+                <a href="#contact" class="sg-home-nav-link">대여문의</a>
+                <a href="#contact" class="sg-home-nav-link">샘플보기</a>
+                <a href="@Url.Content("~/Auth/Login")" class="sg-home-btn sg-home-btn--outline">관리자 로그인</a>
+                <a href="@cmsTrialUrl" class="sg-home-btn sg-home-btn--primary">CMS 체험</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="sg-home-kv" id="overview">
+        <div class="sg-home-wrap sg-home-kv-frame">
+            <picture class="sg-home-kv-bg">
+                <source srcset="@string.Format(bqP, "0-xsign-kv-m-v1")" media="(max-width: 1220px)" />
+                <img src="@string.Format(bqP, "0-xsign-kv-v1")" alt="디지털 사이니지 콘텐츠 원격 전송 및 예약" />
+            </picture>
+            <div class="sg-home-kv-panel">
+                <div class="sg-home-kv-heading">
+                    <img class="sg-home-kv-logo" src="@appIconUrl" alt="" width="276" height="96" />
+                    <h1 class="sg-home-kv-title">디지털 사이니지 소프트웨어</h1>
+                </div>
+                <p class="sg-home-kv-desc">정선군 어르신들의 밝은 내일 위해<br />노인복지 및 마을 앰프 전문 사이니지</p>
+                <p class="sg-home-kv-desc sg-home-kv-desc--sub">클릭 한번으로 끝나는 원스톱으로 간편하게 스마트한 행정국</p>
+                <div class="sg-home-kv-actions">
+                    <a href="@cmsTrialUrl" class="sg-home-btn sg-home-btn--primary sg-home-btn--lg">무료로 시작</a>
+                    <a href="#solution" class="sg-home-btn sg-home-btn--hollow sg-home-btn--lg">기능 살펴보기</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="sg-home-block sg-home-block--white" id="solution">
+        @* 임시 숨김: 엔드투엔드 콘텐츠 전달 간소화
+        <div class="sg-home-wrap sg-home-text-center">
+            <h2 class="sg-home-h2">엔드투엔드 콘텐츠 전달 간소화</h2>
+            <p class="sg-home-lead">Sinage CMS는 모든 디지털 사이니지 장치에 대해 참여형 콘텐츠를 생성, 관리 및 표시하는 포괄적이면서도 간단한 방법을 제공합니다.</p>
+        </div>
+        *@
+        <div class="sg-home-wrap sg-home-cards-3">
+            <article class="sg-home-card">
+                <div class="sg-home-card-img sg-home-card-img--round">
+                    <img src="@string.Format(bqP, "1-1-effortless-creation")" alt="일기예보" loading="lazy" />
+                </div>
+                <h3 class="sg-home-h3">일기예보</h3>
+                <div class="sg-wx" aria-label="정선 날씨">
+                    <div class="sg-wx-main">
+                        <div class="sg-wx-loc"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> 정선</div>
+                        <div class="sg-wx-now">
+                            <i class="fas fa-sun sg-wx-icon sg-wx-icon--sun" aria-hidden="true"></i>
+                            <div class="sg-wx-now-text">
+                                <span class="sg-wx-temp">18<span>℃</span></span>
+                                <span class="sg-wx-cond">맑음</span>
+                            </div>
+                        </div>
+                        <div class="sg-wx-meta">오늘 · 체감 17℃ · 습도 42%</div>
+                    </div>
+                    <div class="sg-wx-days">
+                        <div class="sg-wx-day is-today">
+                            <span class="sg-wx-day-label">오늘</span>
+                            <i class="fas fa-sun" aria-hidden="true"></i>
+                            <span class="sg-wx-day-temp">18°</span>
+                        </div>
+                        <div class="sg-wx-day">
+                            <span class="sg-wx-day-label">내일</span>
+                            <i class="fas fa-cloud-sun" aria-hidden="true"></i>
+                            <span class="sg-wx-day-temp">15°</span>
+                        </div>
+                        <div class="sg-wx-day">
+                            <span class="sg-wx-day-label">모레</span>
+                            <i class="fas fa-cloud" aria-hidden="true"></i>
+                            <span class="sg-wx-day-temp">14°</span>
+                        </div>
+                        <div class="sg-wx-day">
+                            <span class="sg-wx-day-label">주간</span>
+                            <i class="fas fa-calendar-alt" aria-hidden="true"></i>
+                            <span class="sg-wx-day-temp">한눈에</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+            <article class="sg-home-card">
+                <div class="sg-home-card-img sg-home-card-img--round">
+                    <img src="@string.Format(bqP, "1-2-streamlined-management")" alt="건강 및 보건소, 소방소" loading="lazy" />
+                </div>
+                <h3 class="sg-home-h3">건강 및 보건소, 소방소</h3>
+                <ul class="sg-info-list" aria-label="보건·안전 안내">
+                    <li class="sg-info-item">
+                        <span class="sg-info-icon sg-info-icon--clinic"><i class="fas fa-clinic-medical" aria-hidden="true"></i></span>
+                        <span class="sg-info-copy">
+                            <strong>보건소 진료안내</strong>
+                            <small>평일 09:00–18:00 · 당일 접수</small>
+                        </span>
+                    </li>
+                    <li class="sg-info-item">
+                        <span class="sg-info-icon sg-info-icon--vaccine"><i class="fas fa-syringe" aria-hidden="true"></i></span>
+                        <span class="sg-info-copy">
+                            <strong>예방접종 일정</strong>
+                            <small>이번 주 화·목 접종</small>
+                        </span>
+                    </li>
+                    <li class="sg-info-item">
+                        <span class="sg-info-icon sg-info-icon--fire"><i class="fas fa-fire-extinguisher" aria-hidden="true"></i></span>
+                        <span class="sg-info-copy">
+                            <strong>소방서 안전수칙</strong>
+                            <small>화재·대피 요령 안내</small>
+                        </span>
+                    </li>
+                    <li class="sg-info-item">
+                        <span class="sg-info-icon sg-info-icon--phone"><i class="fas fa-phone-alt" aria-hidden="true"></i></span>
+                        <span class="sg-info-copy">
+                            <strong>긴급연락처</strong>
+                            <small>119 · 보건소 대표번호</small>
+                        </span>
+                    </li>
+                </ul>
+            </article>
+            <article class="sg-home-card">
+                <div class="sg-home-card-img sg-home-card-img--round">
+                    <img src="@string.Format(bqP, "1-3-effective-delivery")" alt="일자리 및 알림공고" loading="lazy" />
+                </div>
+                <h3 class="sg-home-h3">일자리 및 알림공고</h3>
+                <div class="sg-feed" aria-label="일자리 및 알림공고">
+                    <div class="sg-feed-head">
+                        <span class="sg-feed-live"><i class="fas fa-circle" aria-hidden="true"></i> LIVE</span>
+                        <span class="sg-feed-title">정선군 축제 · 일자리 API</span>
+                        <span class="sg-feed-time">방금 갱신</span>
+                    </div>
+                    <ul class="sg-feed-list">
+                        <li class="sg-feed-item">
+                            <span class="sg-feed-badge sg-feed-badge--fest">축제</span>
+                            <span class="sg-feed-copy">
+                                <strong>정선아리랑제</strong>
+                                <small>10.10–10.13 · 아리랑시장 일대</small>
+                            </span>
+                            <span class="sg-feed-status">진행예정</span>
+                        </li>
+                        <li class="sg-feed-item">
+                            <span class="sg-feed-badge sg-feed-badge--job">일자리</span>
+                            <span class="sg-feed-copy">
+                                <strong>공공일자리 모집</strong>
+                                <small>어르신 적합 · 맞춤형 큰글씨</small>
+                            </span>
+                            <span class="sg-feed-status is-open">모집중</span>
+                        </li>
+                        <li class="sg-feed-item">
+                            <span class="sg-feed-badge sg-feed-badge--notice">알림</span>
+                            <span class="sg-feed-copy">
+                                <strong>행사 교통·안전 안내</strong>
+                                <small>전 단말 동시 송출</small>
+                            </span>
+                            <span class="sg-feed-status">송출중</span>
+                        </li>
+                    </ul>
+                    <div class="sg-feed-foot">정선군 축제 행사의 격을 높이다</div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section class="sg-home-block sg-home-block--gray">
+        <div class="sg-home-wrap sg-home-text-center">
+            <h2 class="sg-home-h2">정선 전체를 아우른 관리</h2>
+            <p class="sg-home-lead">행정지구 모든 위치에 중요한 소스 전환</p>
+        </div>
+        <div class="sg-home-wrap sg-home-campus-map">
+            <img src="@Url.Content("~/assets/img/home-jeongseon-map.svg")" alt="정선 전체를 아우른 관리 · 행정지구 사이니지 네트워크" loading="lazy" />
+        </div>
+        <div class="sg-home-wrap sg-home-scenarios">
+            <article class="sg-home-scenario sg-home-scenario--left">
+                <div class="sg-home-scenario-text">
+                    <img class="sg-home-scenario-icon" src="@string.Format(bqIcon, "2-2-event-promotions-icon")" alt="" width="96" height="96" />
+                    <h3 class="sg-home-h3-sm">정선 어르신의 든든한 내일 취업정보</h3>
+                    <p class="sg-home-body">정선의 안전을 넓히고 복지활성화 활력을 더하는 건강한 일자리 정보<br />행복한 노후를 위한 활기찬 일자리 정보<br />맞춤형 큰글씨</p>
+                </div>
+                <div class="sg-home-scenario-media">
+                    <img src="@string.Format(bqP, "2-2-event-promotions")" alt="정선 어르신 취업정보" loading="lazy" />
+                </div>
+            </article>
+            <article class="sg-home-scenario sg-home-scenario--right">
+                <div class="sg-home-scenario-text">
+                    <img class="sg-home-scenario-icon" src="@string.Format(bqIcon, "2-3-maps-and-directories-icon")" alt="" width="96" height="96" />
+                    <h3 class="sg-home-h3-sm">행정국 알림 공고 및 행사</h3>
+                    <p class="sg-home-body">소통이 살아나는 행정/정선군 전용 알림 솔루션<br />행정 소식부터 위급 상황전파까지</p>
+                </div>
+                <div class="sg-home-scenario-media">
+                    <img src="@string.Format(bqP, "2-3-maps-and-directories-v1")" alt="행정국 알림 공고 및 행사" loading="lazy" />
+                </div>
+            </article>
+            <article class="sg-home-scenario sg-home-scenario--left">
+                <div class="sg-home-scenario-text">
+                    <img class="sg-home-scenario-icon" src="@string.Format(bqIcon, "2-4-real-time-scoreboard-icon")" alt="" width="96" height="96" />
+                    <h3 class="sg-home-h3-sm">지역 알림 및 위험 알림/간호 및 보건소 소식</h3>
+                    <p class="sg-home-body">보건·안전·생활을 하나로! 정선군 밀착형 어르신 원스톱 알림 서비스<br />보건소부터 소방서까지 실시간 연계!<br />어르신의 24시간을 안전하게 연결</p>
+                </div>
+                <div class="sg-home-scenario-media">
+                    <img src="@string.Format(bqP, "2-4-real-time-scoreboard")" alt="지역 알림 및 보건소 소식" loading="lazy" />
+                </div>
+            </article>
+            <article class="sg-home-scenario sg-home-scenario--right">
+                <div class="sg-home-scenario-text">
+                    <img class="sg-home-scenario-icon" src="@string.Format(bqIcon, "2-5-bulletin-board-icon")" alt="" width="96" height="96" />
+                    <h3 class="sg-home-h3-sm">날씨</h3>
+                    <p class="sg-home-body">정선 하·동절기 취약계층 안전사고 예방 폭우알림</p>
+                </div>
+                <div class="sg-home-scenario-media sg-home-scenario-media--weather">
+                    <div class="sg-wx-board" aria-label="정선 날씨 안내">
+                        <div class="sg-wx-board-sky" aria-hidden="true">
+                            <span class="sg-wx-board-sun"></span>
+                            <span class="sg-wx-board-cloud sg-wx-board-cloud--1"></span>
+                            <span class="sg-wx-board-cloud sg-wx-board-cloud--2"></span>
+                        </div>
+                        <div class="sg-wx-board-panel">
+                            <div class="sg-wx-board-top">
+                                <div>
+                                    <div class="sg-wx-board-loc"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> 정선 · 실시간 날씨</div>
+                                    <div class="sg-wx-board-alert"><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> 하·동절기 취약계층 안전사고 예방 · 폭우알림</div>
+                                </div>
+                                <div class="sg-wx-board-live"><i class="fas fa-circle" aria-hidden="true"></i> LIVE</div>
+                            </div>
+                            <div class="sg-wx-board-main">
+                                <i class="fas fa-sun sg-wx-board-icon" aria-hidden="true"></i>
+                                <div class="sg-wx-board-temp">18<span>℃</span></div>
+                                <div class="sg-wx-board-cond">
+                                    <strong>맑음</strong>
+                                    <span>체감 17℃ · 습도 42% · 풍속 2m/s</span>
+                                </div>
+                            </div>
+                            <div class="sg-wx-board-days">
+                                <div class="sg-wx-board-day is-today">
+                                    <span>오늘</span>
+                                    <i class="fas fa-sun" aria-hidden="true"></i>
+                                    <strong>맑음 18°</strong>
+                                </div>
+                                <div class="sg-wx-board-day">
+                                    <span>내일</span>
+                                    <i class="fas fa-cloud-sun" aria-hidden="true"></i>
+                                    <strong>구름 15°</strong>
+                                </div>
+                                <div class="sg-wx-board-day">
+                                    <span>모레</span>
+                                    <i class="fas fa-cloud" aria-hidden="true"></i>
+                                    <strong>흐림 14°</strong>
+                                </div>
+                                <div class="sg-wx-board-day is-warn">
+                                    <span>주의</span>
+                                    <i class="fas fa-cloud-showers-heavy" aria-hidden="true"></i>
+                                    <strong>폭우알림</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+            @* 임시 숨김: 학생 미술 전시회 / 디지털 카페테리아 메뉴
+            <article class="sg-home-scenario sg-home-scenario--left">
+                <div class="sg-home-scenario-text">
+                    <img class="sg-home-scenario-icon" src="@string.Format(bqIcon, "2-6-student-art-exhibition-icon")" alt="" width="96" height="96" />
+                    <h3 class="sg-home-h3-sm">학생 미술 전시회</h3>
+                    <p class="sg-home-body">학생들의 작품을 전시하여 어떤 공간이든 디지털 아트 갤러리로 바꿔 보세요. QR 코드를 추가하여 관람자에게 각 작품에 대해 자세히 알아보고 좋아하는 작품에 투표할 수 있는 옵션을 제공할 수 있습니다.</p>
+                </div>
+                <div class="sg-home-scenario-media">
+                    <img src="@string.Format(bqP, "2-6-student-art-exhibition-v1")" alt="학생 미술 전시회" loading="lazy" />
+                </div>
+            </article>
+            <article class="sg-home-scenario sg-home-scenario--right">
+                <div class="sg-home-scenario-text">
+                    <img class="sg-home-scenario-icon" src="@string.Format(bqIcon, "2-7-digital-cafeteria-menu-icon")" alt="" width="96" height="96" />
+                    <h3 class="sg-home-h3-sm">디지털 카페테리아 메뉴</h3>
+                    <p class="sg-home-body">카페테리아에 일일 메뉴와 프로모션을 전시하거나, 터치스크린을 위한 인터랙티브 메뉴를 만들거나, 건강한 식습관을 장려하는 공간으로 사용할 수 있습니다.</p>
+                </div>
+                <div class="sg-home-scenario-media">
+                    <img src="@string.Format(bqP, "2-7-digital-cafeteria-menu")" alt="디지털 카페테리아 메뉴" loading="lazy" />
+                </div>
+            </article>
+            *@
+        </div>
+    </section>
+
+    <section class="sg-home-block sg-home-block--white">
+        <div class="sg-home-wrap sg-home-text-center">
+            <h2 class="sg-home-h2">쉬운 디자인 정선군 안전 파트너</h2>
+            <p class="sg-home-lead">업무는 가볍고 소통은 확실하게 원클릭 송출</p>
+        </div>
+        <div class="sg-home-wrap sg-home-tabs" data-sg-tabs>
+            <div class="sg-home-tab-list" role="tablist">
+                <button type="button" class="sg-home-tab is-active" role="tab" aria-selected="true" data-tab="create-0">사전 제작된 템플릿 사용</button>
+                <button type="button" class="sg-home-tab" role="tab" aria-selected="false" data-tab="create-1">더 많은 참여 유도</button>
+                <button type="button" class="sg-home-tab" role="tab" aria-selected="false" data-tab="create-2">실시간 정보 표시</button>
+                <button type="button" class="sg-home-tab" role="tab" aria-selected="false" data-tab="create-3">인터랙티브 콘텐츠 만들기</button>
+            </div>
+            <div class="sg-home-tab-panels">
+                <div class="sg-home-tab-panel is-active" id="create-0" role="tabpanel">
+                    <img src="@string.Format(bqP, "3-1-use-premade-templates")" alt="사전 제작된 템플릿" loading="lazy" />
+                    <p class="sg-home-body">이동식·렌탈 사이니지 배치부터 철수, 콘텐츠 원격제어까지 알아서 관리</p>
+                </div>
+                <div class="sg-home-tab-panel" id="create-1" role="tabpanel">
+                    <img src="@string.Format(bqP, "3-2-drive-more-engagement")" alt="더 많은 참여 유도" loading="lazy" />
+                    <p class="sg-home-body">QR 코드, YouTube 비디오, RSS 피드 등을 추가하여 학생과 직원들을 실행 가능한 콘텐츠에 참여시킬 수 있습니다.</p>
+                </div>
+                <div class="sg-home-tab-panel" id="create-2" role="tabpanel">
+                    <img src="@string.Format(bqP, "3-3-show-real-time-information")" alt="실시간 정보 표시" loading="lazy" />
+                    <p class="sg-home-body">API 지원을 통해 카페테리아 메뉴와 게임 스코어보드에 대한 실시간 데이터로 만든 콘텐츠를 자동으로 업데이트할 수 있습니다.</p>
+                </div>
+                <div class="sg-home-tab-panel" id="create-3" role="tabpanel">
+                    <img src="@string.Format(bqP, "3-4-make-content-interactive")" alt="인터랙티브 콘텐츠" loading="lazy" />
+                    <p class="sg-home-body">길찾기 지도, 디렉터리, 메뉴 및 기타 인터랙티브 콘텐츠를 쉽게 만들어 방문객이 필요한 정보를 찾을 수 있도록 지원합니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="sg-home-block sg-home-block--white">
+        <div class="sg-home-wrap sg-home-text-center">
+            <h2 class="sg-home-h2">간편한 콘텐츠 관리</h2>
+            <p class="sg-home-lead">클라우드에서 콘텐츠를 쉽게 생성, 예약 및 푸시하여 사용자가 어디에 있든 최신 상태로 유지할 수 있습니다.</p>
+        </div>
+        <div class="sg-home-wrap sg-home-manage-grid">
+            <article class="sg-home-manage-card">
+                <img src="@string.Format(bqP, "4-1-manage-content-remotely-v1")" alt="담당자의 원격 관리" loading="lazy" />
+                <h3 class="sg-home-h3-sm">담당자의 원격 관리</h3>
+                <p class="sg-home-body">행정국 담당자의 고품질 안내 메시지 제작 및 송출</p>
+            </article>
+            <article class="sg-home-manage-card">
+                <img src="@string.Format(bqP, "4-2-use-existing-devices")" alt="정보 취약층도" loading="lazy" />
+                <h3 class="sg-home-h3-sm">정보 취약층도</h3>
+                <p class="sg-home-body">쉽게 알아볼 수 있는 행정 메시지</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="sg-home-block sg-home-block--white">
+        <div class="sg-home-wrap sg-home-text-center">
+            <h2 class="sg-home-h2">정선 디지털 사이니지 소프트웨어 솔루션</h2>
+            <p class="sg-home-lead">Sinage CMS는 프로세스의 모든 단계를 간소화하도록 설계되어 단 몇 분 만에 전달할 콘텐츠를 생성합니다.</p>
+            <a href="@cmsTrialUrl" class="sg-home-btn sg-home-btn--hollow sg-home-btn--lg">무료로 시작</a>
+        </div>
+        <div class="sg-home-wrap sg-home-tabs sg-home-tabs--e2e" data-sg-tabs>
+            <div class="sg-home-tab-list sg-home-tab-list--e2e" role="tablist">
+                <button type="button" class="sg-home-tab is-active" role="tab" data-tab="e2e-0">Sinage 디자이너</button>
+                <button type="button" class="sg-home-tab" role="tab" data-tab="e2e-1">Sinage 관리자</button>
+                <button type="button" class="sg-home-tab" role="tab" data-tab="e2e-2">Sinage 플레이어</button>
+            </div>
+            <div class="sg-home-tab-panels">
+                <div class="sg-home-tab-panel is-active" id="e2e-0" role="tabpanel">
+                    <img src="@string.Format(bqP, "5-1-xsign-designer-v1jpg")" alt="Sinage 디자이너" loading="lazy" />
+                    <p class="sg-home-body sg-home-caption">콘텐츠 제작자 및 편집자</p>
+                </div>
+                <div class="sg-home-tab-panel" id="e2e-1" role="tabpanel">
+                    <img src="@string.Format(bqP, "5-2-xsign-manager-v1jpg")" alt="Sinage 관리자" loading="lazy" />
+                    <p class="sg-home-body sg-home-caption">중앙 집중식 콘텐츠 관리</p>
+                </div>
+                <div class="sg-home-tab-panel" id="e2e-2" role="tabpanel">
+                    <img src="@string.Format(bqP, "5-3-xsign-player-v1")" alt="Sinage 플레이어" loading="lazy" />
+                    <p class="sg-home-body sg-home-caption">플랫폼간 미디어 플레이어</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="sg-home-block sg-home-block--gray sg-home-products-section" id="products">
+        <div class="sg-home-wrap sg-home-text-center">
+            <h2 class="sg-home-h2">관련 제품</h2>
+            <p class="sg-home-lead">스펙부터 견적까지 — 한눈에 확인하고 바로 문의하세요</p>
+        </div>
+        @if (homeProducts.Count == 0)
+        {
+            <div class="sg-home-wrap sg-home-products-empty">
+                <p>등록된 제품이 곧 공개됩니다.</p>
+                <p class="sg-home-body">CMS <strong>제품관리</strong>에서 등록 후 「홈페이지 노출」을 켜 주세요.</p>
+            </div>
+        }
+        else
+        {
+            <div class="sg-home-wrap sg-home-products-grid">
+                @foreach (var p in homeProducts)
+                {
+                    <article class="sg-home-product-card">
+                        <div class="sg-home-product-card-media">
+                            @if (!string.IsNullOrWhiteSpace(p.DrawingPath) && !p.DrawingPath.ToLower().Contains(".pdf"))
+                            {
+                                <img src="@p.DrawingPath" alt="@p.ProductName" />
+                            }
+                            else
+                            {
+                                <div class="sg-home-product-card-placeholder"><i class="fas fa-tv"></i></div>
+                            }
+                            @if (!string.IsNullOrWhiteSpace(p.Category))
+                            {
+                                <span class="sg-home-product-badge">@p.Category</span>
+                            }
+                        </div>
+                        <div class="sg-home-product-card-body">
+                            <span class="sg-home-product-code">@p.ProductCode</span>
+                            <h3>@p.ProductName</h3>
+                            @if (!string.IsNullOrWhiteSpace(p.Summary))
+                            {
+                                <p class="sg-home-product-summary">@p.Summary</p>
+                            }
+                            <ul class="sg-home-product-specs">
+                                @if (!string.IsNullOrWhiteSpace(p.Manufacturer)) { <li><span>제조사</span><strong>@p.Manufacturer</strong></li> }
+                                @if (!string.IsNullOrWhiteSpace(p.Chip)) { <li><span>칩</span><strong>@p.Chip</strong></li> }
+                                @if (!string.IsNullOrWhiteSpace(p.PowerConsumption)) { <li><span>소비전력</span><strong>@p.PowerConsumption</strong></li> }
+                                @if (!string.IsNullOrWhiteSpace(p.AsPeriod)) { <li><span>AS</span><strong>@p.AsPeriod</strong></li> }
+                            </ul>
+                            <div class="sg-home-product-foot">
+                                <div class="sg-home-product-price">
+                                    <span>최종견적</span>
+                                    <strong>@p.FinalEstimatePrice.ToString("N0")<small>원~</small></strong>
+                                </div>
+                                <a href="#contact" class="sg-home-btn sg-home-btn--primary sg-home-btn--sm sg-home-product-inquiry" data-product="@p.ProductCode">견적 문의</a>
+                            </div>
+                        </div>
+                    </article>
+                }
+            </div>
+        }
+    </section>
+
+    <section class="sg-home-block sg-home-block--white sg-home-contact-section" id="contact">
+        <div class="sg-home-wrap sg-home-text-center">
+            <h2 class="sg-home-h2">전문가와 상담하기</h2>
+            <p class="sg-home-lead">아래에 질문을 남겨주세요. 저희가 바로 연락드리겠습니다.</p>
+        </div>
+        <form class="sg-home-wrap sg-home-contact-form" id="sg_home_contact_form">
+            @Html.AntiForgeryToken()
+            <div class="sg-home-contact-grid">
+                <div class="sg-home-field">
+                    <label class="sg-home-label" for="sg_contact_name">이름 <span class="sg-home-required">*</span></label>
+                    <input type="text" class="sg-home-input" name="name" id="sg_contact_name" required maxlength="100" placeholder="담당자명" />
+                </div>
+                <div class="sg-home-field">
+                    <label class="sg-home-label" for="sg_contact_phone">연락처</label>
+                    <input type="text" class="sg-home-input" name="phone" id="sg_contact_phone" maxlength="50" placeholder="010-0000-0000" />
+                </div>
+                <div class="sg-home-field">
+                    <label class="sg-home-label" for="sg_contact_email">이메일</label>
+                    <input type="email" class="sg-home-input" name="email" id="sg_contact_email" maxlength="200" placeholder="name@company.com" />
+                </div>
+                <div class="sg-home-field sg-home-field--full">
+                    <label class="sg-home-label" for="sg_contact_message">무엇을 도와드릴까요? <span class="sg-home-required">*</span></label>
+                    <textarea class="sg-home-textarea" name="message" id="sg_contact_message" rows="5" required maxlength="2000" placeholder="설치 장소, 화면 수, 가로/세로, 희망 기능 등"></textarea>
+                </div>
+                <div class="sg-home-field sg-home-field--full sg-home-field--submit">
+                    <button type="submit" class="sg-home-btn sg-home-btn--primary sg-home-btn--lg">
+                        문의 보내기
+                    </button>
+                </div>
+            </div>
+        </form>
+    </section>
+
+    <footer class="sg-home-footer">
+        <p>&copy; @DateTime.Now.Year Sinage Smart Space Solution. All rights reserved.</p>
+    </footer>
+</div>

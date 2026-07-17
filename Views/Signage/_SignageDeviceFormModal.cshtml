@@ -1,0 +1,67 @@
+@model GF_Admin.Controllers.SignageDeviceListViewModel
+<div class="modal fade sg-signage-modal" id="sgDeviceModal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="sgDeviceModalTitle">단말기 등록</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="닫기"><span>&times;</span></button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="sg_form_id" value="0" />
+                <div class="form-group">
+                    <label>단말기명 <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="sg_form_name" maxlength="200" />
+                </div>
+                <div class="form-group">
+                    <label>설치지역</label>
+                    <input type="text" class="form-control" id="sg_form_region" maxlength="500" />
+                </div>
+                <div class="form-group">
+                    <label>화면</label>
+                    <select class="form-control" id="sg_form_screen">
+                        <option value="가로모드">가로모드</option>
+                        <option value="세로모드">세로모드</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>그룹</label>
+                    <select class="form-control" id="sg_form_group">
+                        <option value="">(선택안함)</option>
+                        @if (Model.Groups != null)
+                        {
+                            foreach (var g in Model.Groups)
+                            {
+                                <option value="@g.id">@g.group_name</option>
+                            }
+                        }
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>재생편성표</label>
+                    <select class="form-control" id="sg_form_schedule">
+                        <option value="">(선택안함)</option>
+                        @if (Model.Schedules != null)
+                        {
+                            foreach (var s in Model.Schedules)
+                            {
+                                <option value="@s.Id">@s.ScheduleName</option>
+                            }
+                        }
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>연결제어</label>
+                    <input type="text" class="form-control" id="sg_form_conn_ctrl" maxlength="50" />
+                </div>
+                <div class="form-group">
+                    <label>만료일</label>
+                    <input type="date" class="form-control" id="sg_form_expires" />
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-success" id="sg_form_save">저장</button>
+                <button type="button" class="btn btn-danger" data-dismiss="modal">취소</button>
+            </div>
+        </div>
+    </div>
+</div>

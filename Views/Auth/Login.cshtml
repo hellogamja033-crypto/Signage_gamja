@@ -1,0 +1,436 @@
+@using System.Web.Mvc
+@using GF_Admin.Services
+@{
+    Layout = null;
+    var suBr = AdminBrandingViewHelper.ResolveForAdminContext(Request, null);
+    var suBrandName = "디지털 사이니지 소프트웨어";
+    var suTitle = "관리자 로그인 · Sinage CMS";
+    var suLogo = Url.Content("~/assets/img/xsign-app-icon.png");
+    var suFav = Url.Content("~/assets/img/xsign-app-icon.png");
+    if (SignageAgentScopeService.IsSignageMode())
+    {
+        // signage fixed branding (BenQ X-Sign visual)
+    }
+    else if (suBr != null)
+    {
+        if (!string.IsNullOrWhiteSpace(suBr.page_title)) { suBrandName = suBr.page_title.Trim(); suTitle = suBrandName + " 관리자 로그인"; }
+        if (!string.IsNullOrWhiteSpace(suBr.logo_image_url)) { suLogo = suBr.logo_image_url.Trim(); }
+        if (!string.IsNullOrWhiteSpace(suBr.favicon_image_url)) { suFav = suBr.favicon_image_url.Trim(); }
+        else if (!string.IsNullOrWhiteSpace(suBr.logo_image_url)) { suFav = suBr.logo_image_url.Trim(); }
+        if (!string.IsNullOrWhiteSpace(suBr.cache_bust))
+        {
+            if (!string.IsNullOrWhiteSpace(suLogo))
+            {
+                suLogo = AdminBrandingViewHelper.AppendCacheBust(suLogo, suBr.cache_bust);
+            }
+            suFav = AdminBrandingViewHelper.AppendCacheBust(suFav, suBr.cache_bust);
+        }
+    }
+    Func<string, string> suAbs = u =>
+    {
+        if (string.IsNullOrWhiteSpace(u)) { return ""; }
+        var x = u.Trim();
+        return x.StartsWith("~/", StringComparison.Ordinal) ? Url.Content(x) : x;
+    };
+    suFav = suAbs(suFav);
+    var defaultAfterLogin = Url.Action(SignageAgentScopeService.DefaultDashboardAction(), SignageAgentScopeService.DefaultDashboardController());
+    var afterLoginUrl = ViewBag.ReturnUrl as string;
+    if (string.IsNullOrWhiteSpace(afterLoginUrl))
+    {
+        afterLoginUrl = defaultAfterLogin;
+    }
+    if (!string.IsNullOrWhiteSpace(suLogo)) { suLogo = suAbs(suLogo); }
+}
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,user-scalable=1">
+    <title>@suTitle</title>
+    <link rel="icon" type="image/png" href="@suFav">
+    <link rel="shortcut icon" href="@suFav">
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin="anonymous" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link href="@Url.Content("~/assets/css/app.css")" rel="stylesheet">
+    <link href="@Url.Content("~/assets/css/admin.css")" rel="stylesheet">
+    <link href="@Url.Content("~/assets/css/signage-design-tokens.css")" rel="stylesheet">
+    <link href="@Url.Content("~/assets/css/signage-admin-theme.css")" rel="stylesheet">
+    <link href="@Url.Content("~/assets/css/all.min.css")" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" integrity="sha512-1ycn6IcaQQ40/MKBW2W4Rhis/DbILU74C1vSrLJxCq57o941Ym01SwNsOMqvEBFlcgUa6xLiPY/NS5R+E6ztJQ==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <script type="text/javascript" src="@Url.Content("~/assets/js/app.js")"></script>
+    <script src="@Url.Content("~/assets/js/admin.js")"></script>
+    <script src="@Url.Content("~/assets/js/loadingoverlay.js")"></script>
+    <script src="@Url.Content("~/assets/js/custom.js")"></script>
+</head>
+<body>
+    <div id="app" class="adm-login-page">
+        <div class="adm-login-card">
+            <div class="adm-login-brand">
+                <div class="adm-login-brand-inner">
+                @if (!string.IsNullOrWhiteSpace(suLogo))
+                {
+                    <img src="@suLogo" alt="@suBrandName" class="adm-login-brand-logo" decoding="async" />
+                }
+                else
+                {
+                    <img src="@Url.Content("~/assets/img/gf-logo.svg")" alt="GF Live Admin" width="232" height="52" class="login-brand-logo" decoding="async" hidden>
+                }
+                <p>Admin Console</p>
+                </div>
+            </div>
+            <form autocomplete="off" id="login_step_credentials" class="adm-login-step is-active">
+                <div class="adm-field">
+                    <label for="username">아이디</label>
+                    <div class="adm-input-wrap">
+                        <i class="fas fa-user"></i>
+                        <input class="form-control form-control-lg form-control-solid" type="text" name="user_id" id="username" placeholder="아이디를 입력하세요" value="" required autofocus autocomplete="username" tabindex="1">
+                    </div>
+                </div>
+                <div class="adm-field">
+                    <label for="password">비밀번호</label>
+                    <div class="adm-input-wrap">
+                        <i class="fas fa-lock"></i>
+                        <input class="form-control form-control-lg form-control-solid" type="password" name="password" id="password" placeholder="비밀번호" value="" required tabindex="2" autocomplete="current-password">
+                    </div>
+                </div>
+                <div class="adm-captcha-block">
+                    <label for="captcha">보안 확인</label>
+                    <div class="captcha-row">
+                        <input type="text" id="captcha_question" class="form-control form-control-lg captcha-question-input" readonly tabindex="-1" aria-label="보안문자 식" placeholder=" - ">
+                        <button type="button" class="btn captcha-refresh-btn" onclick="getCaptcha()" title="새 문제">
+                            <i class="fas fa-sync-alt"></i>
+                        </button>
+                        <input class="form-control form-control-lg form-control-solid captcha-answer-input" type="text" name="captcha" id="captcha" placeholder="정답 입력" required maxlength="3" tabindex="3" autocomplete="off">
+                    </div>
+                </div>
+                <button type="button" class="btn btn-lg btn_loading btn_prevent adm-login-submit" onclick="Login();">로그인</button>
+            </form>
+
+            <form autocomplete="one-time-code" id="login_step_otp" class="adm-login-step">
+                <p class="adm-otp-lead">Google Authenticator 또는 Chrome에 저장된<br>6자리 인증 코드를 입력하세요.</p>
+                <div class="adm-field">
+                    <label for="otp_code">인증 코드 (OTP)</label>
+                    <div class="adm-input-wrap">
+                        <i class="fas fa-shield-alt"></i>
+                        <input class="form-control form-control-lg form-control-solid adm-otp-input"
+                               type="text"
+                               id="otp_code"
+                               name="one-time-code"
+                               inputmode="numeric"
+                               pattern="[0-9]*"
+                               autocomplete="one-time-code"
+                               maxlength="6"
+                               placeholder="000000"
+                               tabindex="1"
+                               aria-label="6자리 인증 코드" />
+                    </div>
+                </div>
+                <p class="adm-otp-hint">Chrome에서 OTP 자동 입력을 지원합니다.</p>
+                <button type="button" class="btn btn-lg btn_loading btn_prevent adm-login-submit" onclick="VerifyOtp();">인증하기</button>
+                <button type="button" class="adm-otp-back" onclick="BackToLogin();">← 로그인으로 돌아가기</button>
+            </form>
+            <p class="adm-login-foot">승인된 관계자만 접속할 수 있습니다.</p>
+        </div>
+    </div>
+
+    <script>
+        window.__adminLoginUrls = {
+            getCaptcha: @Html.Raw(System.Web.Helpers.Json.Encode(Url.Action("GetCaptcha", "Auth"))),
+            loginFunc: @Html.Raw(System.Web.Helpers.Json.Encode(Url.Action("LoginFunc", "Auth"))),
+            verifyOtp: @Html.Raw(System.Web.Helpers.Json.Encode(Url.Action("VerifyLoginOtp", "Auth"))),
+            afterLogin: @Html.Raw(System.Web.Helpers.Json.Encode(afterLoginUrl))
+        };
+        window.onload = function () {
+            getCaptcha();
+        }
+        function getCaptcha() {
+            $.get(window.__adminLoginUrls.getCaptcha, function (data) {
+                if (data && data.question) {
+                    var q = data.question;
+                    var idx = q.indexOf("=");
+                    if (idx >= 0) {
+                        q = q.substring(0, idx + 1);
+                    }
+                    $("#captcha_question").val(q);
+                } else {
+                    $("#captcha_question").val("? + ? =");
+                }
+            }).fail(function () {
+                $("#captcha_question").val("? + ? =");
+            });
+            $("#captcha").val("");
+        }
+        function getMerchantName(MERCHANT_CLASS, merchant_class) {
+            let color;
+            switch (merchant_class) {
+                case 0:
+                    color = 'text-danger';
+                    break;
+                case 1:
+                    color = 'text-primary';
+                    break;
+                case 2:
+                    color = 'text-info';
+                    break;
+                case 3:
+                    color = 'text-success';
+                    break;
+                default:
+                    color = 'text-dark';
+                    break;
+            }
+            return `<span class="${color}">[${MERCHANT_CLASS[merchant_class]}]</span>`
+        }
+    </script>
+    <script>
+        var loginReq = false;
+        var otpReq = false;
+
+        function ShowOtpStep() {
+            $("#login_step_credentials").removeClass("is-active");
+            $("#login_step_otp").addClass("is-active");
+            $("#otp_code").val("").focus();
+        }
+
+        function BackToLogin() {
+            $("#login_step_otp").removeClass("is-active");
+            $("#login_step_credentials").addClass("is-active");
+            $("#otp_code").val("");
+            $("#username").focus();
+        }
+
+        function VerifyOtp() {
+            if (otpReq) return;
+            var code = $.trim($("#otp_code").val()).replace(/\D/g, "");
+            if (code.length !== 6) {
+                Swal.fire({
+                    title: "인증 실패",
+                    html: '<p class="login-swal-line1">6자리 OTP 코드를 입력해 주세요.</p>',
+                    icon: "error",
+                    customClass: { confirmButton: 'login-swal-confirm-btn' }
+                });
+                return;
+            }
+            otpReq = true;
+            $.LoadingOverlay("show");
+            $.ajax({
+                type: "POST",
+                url: window.__adminLoginUrls.verifyOtp,
+                data: { otpCode: code },
+                success: function (response) {
+                    otpReq = false;
+                    if (response === "success") {
+                        window.location.href = window.__adminLoginUrls.afterLogin;
+                        return;
+                    }
+                    $.LoadingOverlay("hide");
+                    if (response === "InvalidOtp") {
+                        Swal.fire({
+                            title: "인증 실패",
+                            html: '<p class="login-swal-line1">인증 코드가 올바르지 않습니다.</p><p class="login-swal-line2">Google Authenticator 또는 Chrome OTP를 확인해 주세요.</p>',
+                            icon: "error",
+                            customClass: { confirmButton: 'login-swal-confirm-btn' }
+                        });
+                        $("#otp_code").val("").focus();
+                    } else if (response === "Expired" || response === "NoPending") {
+                        Swal.fire({
+                            title: "세션 만료",
+                            html: '<p class="login-swal-line1">인증 시간이 만료되었습니다.</p><p class="login-swal-line2">다시 로그인해 주세요.</p>',
+                            icon: "warning",
+                            customClass: { confirmButton: 'login-swal-confirm-btn' }
+                        });
+                        BackToLogin();
+                    } else {
+                        Swal.fire({
+                            title: "인증 실패",
+                            html: '<p class="login-swal-line1">OTP 인증에 실패했습니다.</p>',
+                            icon: "error",
+                            customClass: { confirmButton: 'login-swal-confirm-btn' }
+                        });
+                    }
+                },
+                error: function () {
+                    otpReq = false;
+                    $.LoadingOverlay("hide");
+                }
+            });
+        }
+
+        $(document).ready(function () {
+            localStorage.setItem("choosedNavID", 0);
+            localStorage.setItem("choosedNavStrID", '#nav_0');
+        });
+        $("input").keydown(function (e) {
+            var key = e.which;
+            if (key == 13) {
+                e.preventDefault();
+                if ($("#login_step_otp").hasClass("is-active")) {
+                    VerifyOtp();
+                    return;
+                }
+                if ($.trim($("#username").val()).length <= 0 && $.trim($("#password").val()).length <= 0) {
+                    $("#username").focus();
+                    return;
+                }
+                if ($.trim($("#username").val()).length > 0 && $.trim($("#password").val()).length <= 0) {
+                    $("#password").focus();
+                    return;
+                }
+                if ($.trim($("#username").val()).length <= 0 && $.trim($("#password").val()).length > 0) {
+                    $("#username").focus();
+                    return;
+                }
+                Login();
+            }
+        });
+
+        function Login() {
+            if (loginReq)
+                return;
+
+            if (typeof window.primeAdminAudioFromLogin === "function") {
+                window.primeAdminAudioFromLogin();
+            }
+
+            var userid = $('#username').val();
+            var userpwd = $('#password').val();
+            var captchaAnswer = $('#captcha').val();
+            if (userid == "" || userpwd == "") {
+                Swal.fire({
+                    title: "로그인 실패",
+                    html: '<p class="login-swal-line1">ID와 비밀번호를 입력해 주세요.</p><p class="login-swal-line2">필수 입력란을 확인해 주세요.</p>',
+                    icon: "error",
+                    customClass: { confirmButton: 'login-swal-confirm-btn' }
+                });
+                return;
+            }
+            if (!captchaAnswer || $.trim(captchaAnswer) === "") {
+                Swal.fire({
+                    title: "로그인 실패",
+                    html: '<p class="login-swal-line1">보안입력(캡차)을 입력해 주세요.</p><p class="login-swal-line2">보안문자 식의 답을 입력란에 입력해 주세요.</p>',
+                    icon: "error",
+                    customClass: { confirmButton: 'login-swal-confirm-btn' }
+                });
+                return;
+            }
+            var data = {
+                userid: userid,
+                userpwd: userpwd,
+                captchaAnswer: $.trim(captchaAnswer),
+                loginPortal: "super"
+            };
+            $.LoadingOverlay("show");
+
+            loginReq = true;
+            $.ajax({
+                type: "POST",
+                url: window.__adminLoginUrls.loginFunc,
+                contentType: "application/x-www-form-urlencoded; charset=utf-8",
+                data: data,
+                success: function (response) {
+                    loginReq = false;
+                    if (response == "success") {
+                        if (typeof window.primeAdminAudioFromLogin === "function") {
+                            window.primeAdminAudioFromLogin();
+                        }
+                        window.location.href = window.__adminLoginUrls.afterLogin;
+                        return;
+                    }
+                    else if (response == "NeedOtp") {
+                        $.LoadingOverlay("hide");
+                        ShowOtpStep();
+                    }
+                    else if (response == "IpBlocked") {
+                        $.LoadingOverlay("hide");
+                        Swal.fire({
+                            title: "접속 차단",
+                            html: '<p class="login-swal-line1">해당 IP는 로그인 시도 제한으로 차단되었습니다.</p><p class="login-swal-line2">운영자에게 문의해 주세요.</p>',
+                            icon: "error",
+                            customClass: { confirmButton: 'login-swal-confirm-btn' }
+                        });
+                    }
+                    else if (response == "ErrorCapture") {
+                        $.LoadingOverlay("hide");
+                        Swal.fire({
+                            title: "로그인 실패",
+                            html: '<p class="login-swal-line1">보안입력이 틀렸습니다.</p><p class="login-swal-line2">새로고침 후 다시 입력해 주세요.</p>',
+                            icon: "error",
+                            customClass: { confirmButton: 'login-swal-confirm-btn' }
+                        });
+                        getCaptcha();
+                    }
+                    else if (String(response).indexOf("NoAgent") === 0) {
+                        $.LoadingOverlay("hide");
+                        var line2 = (response.indexOf("|") > 0) ? response : "등록된 계정인지 확인해 주세요.";
+                        Swal.fire({
+                            title: "로그인 실패",
+                            html: '<p class="login-swal-line1">아이디를 찾을 수 없습니다.</p><p class="login-swal-line2">' + line2 + '</p>',
+                            icon: "error",
+                            customClass: { confirmButton: 'login-swal-confirm-btn' }
+                        });
+                    }
+                    else if (response == "Blocked") {
+                        $.LoadingOverlay("hide");
+                        Swal.fire({
+                            title: "로그인 실패",
+                            html: '<p class="login-swal-line1">ID가 차단되였습니다.</p><p class="login-swal-line2">운영자에게 문의해 주세요.</p>',
+                            icon: "error",
+                            customClass: { confirmButton: 'login-swal-confirm-btn' }
+                        });
+                    }
+                    else if (response == "Deleted") {
+                        $.LoadingOverlay("hide");
+                        Swal.fire({
+                            title: "로그인 실패",
+                            html: '<p class="login-swal-line1">삭제된 회원 입니다.</p><p class="login-swal-line2">운영자에게 문의해 주세요.</p>',
+                            icon: "error",
+                            customClass: { confirmButton: 'login-swal-confirm-btn' }
+                        });
+                    }
+                    else if (response == "Lowlevel") {
+                        $.LoadingOverlay("hide");
+                        Swal.fire({
+                            title: "로그인 실패",
+                            html: '<p class="login-swal-line1">접근 권한이 없습니다.</p><p class="login-swal-line2">운영자에게 문의해 주세요.</p>',
+                            icon: "error",
+                            customClass: { confirmButton: 'login-swal-confirm-btn' }
+                        });
+                    }
+                    else if (response == "WrongPortal") {
+                        $.LoadingOverlay("hide");
+                        Swal.fire({
+                            title: "로그인 실패",
+                            html: '<p class="login-swal-line1">슈퍼 전용 로그인입니다.</p><p class="login-swal-line2">본인 레벨에 맞는 로그인 페이지를 이용해 주세요.</p>',
+                            icon: "error",
+                            customClass: { confirmButton: 'login-swal-confirm-btn' }
+                        });
+                    }
+                    else {
+                        $.LoadingOverlay("hide");
+                        Swal.fire({
+                            title: "로그인 실패",
+                            html: '<p class="login-swal-line1">아이디/비번이 틀렸습니다.</p><p class="login-swal-line2">다시 입력해 주세요.</p>',
+                            icon: "error",
+                            customClass: { confirmButton: 'login-swal-confirm-btn' }
+                        });
+                    }
+
+                },
+                error: function (xhr) {
+                    loginReq = false;
+                    $.LoadingOverlay("hide");
+                    if (xhr.status === 401) {
+                        Swal.fire({
+                            title: "로그인 실패",
+                            html: '<p class="login-swal-line1">아이디나 비밀번호가 바르지 않습니다.</p><p class="login-swal-line2">다시 입력해 주세요.</p>',
+                            icon: "error",
+                            customClass: { confirmButton: 'login-swal-confirm-btn' }
+                        });
+                        return;
+                    }
+                },
+            });
+        }
+    </script>
+</body>
+</html>

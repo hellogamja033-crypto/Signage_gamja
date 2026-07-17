@@ -1,0 +1,422 @@
+/* Admin + login — BenQ X-Sign visual system (matches signage-home.css) */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500;700;900&display=swap');
+
+/* —— CMS typography —— */
+body {
+    font-family: var(--sg-font-body, 'Roboto', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif) !important;
+    color: var(--sg-text-primary, #333);
+}
+
+h1, h2, h3, h4, h5, h6,
+.font_16b, .font_14b, .font_15b, .font_18b, .font_20b,
+.sg-panel-title, .sg-page-header-title, .sg-le-section-title {
+    font-family: var(--sg-font-title, 'Poppins', sans-serif);
+}
+
+a {
+    color: var(--sg-brand-primary, #00626b);
+}
+
+a:hover {
+    color: var(--sg-brand-secondary, #00707a);
+}
+
+/* —— Header —— */
+.header .header-admin-link {
+    color: rgba(255, 255, 255, 0.92) !important;
+    font-family: var(--sg-font-body, 'Roboto', sans-serif);
+    font-weight: 500;
+}
+
+.header .header-admin-link:hover,
+.header .header-admin-link:focus {
+    color: #fff !important;
+    text-decoration: underline;
+}
+
+.header .header-brand {
+    display: flex;
+    align-items: center;
+    line-height: 1;
+    padding: 0;
+}
+
+.header .adm-header-brand-logo {
+    display: block;
+    height: 28px;
+    max-height: 28px;
+    width: auto;
+    max-width: 100px;
+    object-fit: contain;
+    object-position: left center;
+    filter: none;
+}
+
+.header .header-brand:hover .adm-header-brand-logo {
+    filter: none;
+    opacity: 0.92;
+}
+
+/* —— Bootstrap primary —— */
+.btn-primary,
+.btn.btn-primary {
+    background-color: var(--sg-brand-primary, #00626b) !important;
+    border-color: var(--sg-brand-primary, #00626b) !important;
+    color: #fff !important;
+    font-family: var(--sg-font-title, 'Poppins', sans-serif);
+    font-weight: 600;
+    border-radius: 0;
+}
+
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active,
+.btn.btn-primary:hover,
+.btn.btn-primary:focus,
+.btn.btn-primary:active {
+    background-color: var(--sg-brand-secondary, #00707a) !important;
+    border-color: var(--sg-brand-secondary, #00707a) !important;
+    color: #fff !important;
+}
+
+.btn-outline-primary {
+    color: var(--sg-brand-primary, #00626b) !important;
+    border-color: var(--sg-brand-primary, #00626b) !important;
+    border-radius: 0;
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--sg-brand-primary, #00626b) !important;
+    color: #fff !important;
+}
+
+.page-wrapper.ice-theme .sidebar-wrapper .sidebar-item.active > a,
+.page-wrapper.ice-theme .sidebar-wrapper .sidebar-item > a:hover {
+    background: rgba(0, 98, 107, 0.35) !important;
+    color: #fff !important;
+}
+
+.sg-panel-head {
+    font-family: var(--sg-font-title, 'Poppins', sans-serif);
+}
+
+.container-fluid.bg-white .font_16b {
+    font-family: var(--sg-font-title, 'Poppins', sans-serif);
+    font-weight: 600;
+    color: var(--sg-text-primary, #333);
+}
+
+/* —— Login page —— */
+.adm-login-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px 32px;
+    position: relative;
+    font-family: var(--sg-font-body, 'Roboto', 'Malgun Gothic', sans-serif);
+    background: var(--sg-bg-page, #f5f5f7);
+    color: var(--sg-text-primary, #333);
+}
+
+.adm-login-page::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(ellipse 80% 50% at 0% 0%, rgba(0, 98, 107, 0.08), transparent 55%),
+        radial-gradient(ellipse 60% 40% at 100% 100%, rgba(0, 112, 122, 0.06), transparent 50%);
+    pointer-events: none;
+}
+
+.adm-login-page::after {
+    display: none;
+}
+
+.adm-login-card {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    padding: 40px 36px 44px;
+    border-radius: 0;
+    background: #fff;
+    border: 1px solid #e5e5e5;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+    font-size: 1rem;
+}
+
+.adm-login-page .adm-login-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.adm-login-page .adm-login-brand-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 320px;
+    margin: 0 auto;
+}
+
+.adm-login-page .adm-login-brand-logo,
+.adm-login-page .adm-login-brand img.login-brand-logo {
+    display: block;
+    margin: 0 auto 16px;
+    width: auto;
+    height: 48px;
+    max-width: 100%;
+    object-fit: contain;
+    filter: none;
+}
+
+.adm-login-page .adm-login-brand h1 {
+    margin: 0 0 8px;
+    font-family: var(--sg-font-title, 'Poppins', sans-serif);
+    font-size: 2.4rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #000;
+    background: none;
+    -webkit-text-fill-color: unset;
+}
+
+.adm-login-page .adm-login-brand p {
+    margin: 0;
+    font-family: var(--sg-font-body, 'Roboto', sans-serif);
+    font-size: 1.3rem;
+    color: var(--sg-text-secondary, #757575);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.adm-field {
+    margin-bottom: 18px;
+}
+
+.adm-field label {
+    display: block;
+    font-family: var(--sg-font-body, 'Roboto', sans-serif);
+    font-size: 1.3rem;
+    font-weight: 500;
+    color: var(--sg-text-primary, #333);
+    margin-bottom: 8px;
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+.adm-input-wrap {
+    position: relative;
+}
+
+.adm-input-wrap i {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--sg-brand-primary, #00626b);
+    font-size: 0.95rem;
+    pointer-events: none;
+}
+
+.adm-input-wrap .form-control-lg {
+    padding-left: 42px;
+    border-radius: 0 !important;
+    font-size: 1.05rem !important;
+    font-family: var(--sg-font-body, 'Roboto', sans-serif);
+    border: 1px solid #ccc !important;
+    background: #fff !important;
+    color: var(--sg-text-primary, #333) !important;
+    transition: border-color 0.2s;
+}
+
+.adm-input-wrap .form-control-lg::placeholder {
+    color: #aaa;
+}
+
+.adm-input-wrap .form-control-lg:focus {
+    border-color: var(--sg-brand-primary, #00626b) !important;
+    box-shadow: none !important;
+    background: #fff !important;
+}
+
+.adm-captcha-block {
+    margin-bottom: 26px;
+}
+
+.adm-captcha-block > label {
+    display: block;
+    font-size: 1.3rem;
+    font-weight: 500;
+    color: var(--sg-text-primary, #333);
+    margin-bottom: 8px;
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+.captcha-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: nowrap;
+}
+
+.captcha-question-input {
+    border-radius: 0 !important;
+    color: var(--sg-brand-primary, #00626b) !important;
+    font-size: 1.45rem !important;
+    font-weight: 700;
+    text-align: center;
+    cursor: default;
+    border: 1px solid rgba(0, 98, 107, 0.35) !important;
+    background: #f5f5f7 !important;
+    text-shadow: none;
+    max-width: 9rem;
+    flex: 0 0 auto;
+}
+
+.captcha-question-input:focus {
+    box-shadow: none !important;
+}
+
+.captcha-row .form-control-lg {
+    height: calc(1.5em + 0.75rem * 2 + 2px);
+}
+
+.captcha-refresh-btn {
+    width: calc(1.5em + 0.75rem * 2 + 2px);
+    height: calc(1.5em + 0.75rem * 2 + 2px);
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 0 !important;
+    border: 1px solid var(--sg-brand-primary, #00626b) !important;
+    background: #fff !important;
+    color: var(--sg-brand-primary, #00626b) !important;
+    transition: background 0.2s, color 0.2s;
+}
+
+.captcha-refresh-btn:hover {
+    background: var(--sg-brand-primary, #00626b) !important;
+    color: #fff !important;
+}
+
+.captcha-answer-input {
+    flex: 1 1 auto;
+    min-width: 5.5rem;
+    border-radius: 0 !important;
+}
+
+.adm-login-submit {
+    width: 100%;
+    margin-top: 6px;
+    padding: 14px 20px !important;
+    border: 2px solid var(--sg-brand-primary, #00626b) !important;
+    border-radius: 0 !important;
+    font-family: var(--sg-font-title, 'Poppins', sans-serif) !important;
+    font-size: 1.6rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0;
+    background: var(--sg-brand-primary, #00626b) !important;
+    color: #fff !important;
+    box-shadow: none;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.adm-login-submit:hover {
+    background: var(--sg-brand-secondary, #00707a) !important;
+    border-color: var(--sg-brand-secondary, #00707a) !important;
+    color: #fff !important;
+    filter: none;
+    box-shadow: none;
+}
+
+.adm-login-submit:active {
+    transform: translateY(1px);
+}
+
+.adm-login-foot {
+    margin-top: 22px;
+    text-align: center;
+    font-size: 1.3rem;
+    color: var(--sg-text-secondary, #757575);
+}
+
+.adm-login-step { display: none; }
+.adm-login-step.is-active { display: block; }
+
+.adm-otp-lead {
+    margin: 0 0 16px;
+    font-size: 1.4rem;
+    line-height: 1.55;
+    color: var(--sg-text-secondary, #757575);
+    text-align: center;
+}
+
+.adm-otp-input {
+    text-align: center;
+    letter-spacing: 0.35em;
+    font-size: 1.5rem !important;
+    font-weight: 700;
+    padding-left: 0.75rem !important;
+    padding-right: 0.75rem !important;
+}
+
+.adm-otp-hint {
+    margin: 10px 0 0;
+    font-size: 1.2rem;
+    color: var(--sg-text-secondary, #757575);
+    text-align: center;
+}
+
+.adm-otp-back {
+    display: block;
+    width: 100%;
+    margin-top: 12px;
+    padding: 10px;
+    border: 0;
+    background: transparent;
+    color: var(--sg-text-secondary, #757575);
+    font-size: 1.3rem;
+    cursor: pointer;
+}
+
+.adm-otp-back:hover {
+    color: var(--sg-brand-primary, #00626b);
+}
+
+.login-swal-confirm-btn {
+    padding: 0.6em 2rem !important;
+    font-size: 1.05rem !important;
+    min-width: 100px;
+}
+
+.login-swal-line1 {
+    font-size: 18px;
+    margin: 0 0 0.35em;
+    font-weight: 600;
+}
+
+.login-swal-line2 {
+    font-size: 15px;
+    margin: 0;
+    color: #757575;
+}
+
+@media (max-width: 480px) {
+    .adm-login-card {
+        padding: 28px 22px 32px;
+    }
+
+    .adm-login-page .adm-login-brand h1 {
+        font-size: 2rem;
+    }
+}

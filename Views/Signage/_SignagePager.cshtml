@@ -1,0 +1,49 @@
+@model GF_Admin.ViewModels.ISignagePagedList
+@{
+    var totalPages = Model.TotalPages;
+    var page = Model.Page;
+    var actionMap = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase) {
+        { "dashboard", "Dashboard" },
+        { "device", "DeviceList" },
+        { "template", "TemplateList" },
+        { "files", "FileList" },
+        { "schedule", "ScheduleList" },
+        { "notice", "NoticeList" },
+        { "product", "ProductList" }
+    };
+    var actionName = actionMap.ContainsKey(Model.PageMode ?? "") ? actionMap[Model.PageMode] : "DeviceList";
+}
+@if (totalPages > 1)
+{
+    <nav class="sg-pager" aria-label="페이지">
+        <ul class="pagination pagination-sm mb-0">
+            @for (var p = 1; p <= totalPages; p++)
+            {
+                object rv;
+                if (Model.PageMode == "dashboard" && ViewBag.SelectedDeviceId != null)
+                {
+                    rv = new { keyword = Model.Keyword, page = p, selectedId = ViewBag.SelectedDeviceId };
+                }
+                else if (Model.PageMode == "schedule" && ViewBag.SelectedDeviceId != null)
+                {
+                    rv = new { keyword = Model.Keyword, page = p, selectedDeviceId = ViewBag.SelectedDeviceId };
+                }
+                else if (Model.PageMode == "files" && ViewBag.CurrentFolderId != null)
+                {
+                    rv = new { keyword = Model.Keyword, page = p, folderId = ViewBag.CurrentFolderId };
+                }
+                else if (Model.PageMode == "notice" && ViewBag.CategoryFilter != null)
+                {
+                    rv = new { keyword = Model.Keyword, page = p, category = ViewBag.CategoryFilter };
+                }
+                else
+                {
+                    rv = new { keyword = Model.Keyword, page = p };
+                }
+                <li class="page-item @(p == page ? "active" : "")">
+                    <a class="page-link" href="@Url.Action(actionName, "Signage", rv)">@p</a>
+                </li>
+            }
+        </ul>
+    </nav>
+}

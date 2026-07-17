@@ -1,0 +1,184 @@
+@model GF_Admin.Controllers.SignageDeviceListViewModel
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var rowOffset = (Model.Page - 1) * Model.PageSize;
+}
+@functions {
+    private int GetExpiryRemainingDays(DateTime? expiresAt)
+    {
+        if (!expiresAt.HasValue) return int.MinValue;
+        return (expiresAt.Value.Date - DateTime.Today).Days;
+    }
+
+    private int GetExpiryProgressPct(DateTime registeredAt, DateTime? expiresAt)
+    {
+        if (!expiresAt.HasValue) return 0;
+        var totalDays = (expiresAt.Value.Date - registeredAt.Date).Days;
+        if (totalDays <= 0) totalDays = 1;
+        var remainingDays = (expiresAt.Value.Date - DateTime.Today).Days;
+        if (remainingDays <= 0) return 0;
+        return Math.Min(100, (int)Math.Round(remainingDays * 100.0 / totalDays));
+    }
+
+    private string GetExpiryBarClass(int remainingDays)
+    {
+        if (remainingDays == int.MinValue) return "";
+        if (remainingDays < 0) return "sg-expiry-bar--expired";
+        if (remainingDays <= 7) return "sg-expiry-bar--danger";
+        if (remainingDays <= 30) return "sg-expiry-bar--warn";
+        return "sg-expiry-bar--ok";
+    }
+
+    private string GetExpiryStatusLabel(int remainingDays)
+    {
+        if (remainingDays == int.MinValue) return "";
+        if (remainingDays < 0) return "만료 " + Math.Abs(remainingDays) + "일 경과";
+        if (remainingDays == 0) return "오늘 만료";
+        return remainingDays + "일 남음";
+    }
+
+    private bool IsDeviceExpired(DateTime? expiresAt)
+    {
+        if (!expiresAt.HasValue) return false;
+        return expiresAt.Value.Date < DateTime.Today;
+    }
+}
+@section styles {
+    <link href="~/assets/css/signage.css" rel="stylesheet" />
+}
+@{
+    ViewBag.SgPageHeaderTitle = "단말기관리";
+    ViewBag.SgPageDesc = "단말을 등록·수정하고, 목록에서 바로 재생·중지·플레이어 URL을 실행합니다.";
+    ViewBag.SgPageSteps = "단말 등록 → 플레이어 URL 설치 → 편성표 연결 → 재생";
+}
+<div class="sg-page" data-page-mode="device">
+    @Html.Partial("_SignagePageHeader")
+    <div class="sg-toolbar d-flex flex-wrap align-items-center gap-2 mb-3">
+        <form method="get" action="@Url.Action("DeviceList", "Signage")" class="d-flex flex-wrap align-items-center gap-2 flex-grow-1">
+            <div class="input-group sg-search-group">
+                <input type="text" name="keyword" class="form-control" placeholder="단말기검색" value="@Model.Keyword" />
+                <button type="submit" class="btn btn-primary">검색</button>
+            </div>
+        </form>
+        <button type="button" class="btn btn-success" id="sg_btn_new_device">단말기 등록</button>
+        <button type="button" class="btn btn-outline-danger" id="sg_btn_delete">삭제</button>
+    </div>
+
+    <div class="sg-panel">
+        <div class="table-responsive">
+            <table class="table table-hover sg-table mb-0" id="sg_device_table">
+                <thead>
+                    <tr>
+                        <th class="sg-col-check"><input type="checkbox" id="sg_check_all" /></th>
+                        <th class="sg-col-no">No</th>
+                        <th>단말기번호</th>
+                        <th>단말기명</th>
+                        <th>설치지역</th>
+                        <th>화면</th>
+                        <th>등록일</th>
+                        <th>만료일</th>
+                        @if (Model.AgentLevel == 0)
+                        {
+                            <th>에이전트</th>
+                        }
+                        <th>전원상태</th>
+                        <th>온라인상태</th>
+                        <th>재생상태</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.Devices.Count == 0)
+                    {
+                        <tr><td colspan="@(Model.AgentLevel == 0 ? 13 : 12)" class="text-center text-muted py-4">등록된 단말기가 없습니다.</td></tr>
+                    }
+                    else
+                    {
+                        var rowIndex = 0;
+                        foreach (var d in Model.Devices)
+                        {
+                            rowIndex++;
+                            var rowNo = rowOffset + rowIndex;
+                            var isExpired = IsDeviceExpired(d.ExpiresAt);
+                            var isPowerOn = string.Equals(d.PowerStatus, "ON", StringComparison.OrdinalIgnoreCase);
+                            var isPlaying = d.PlaybackStatus == "재생중";
+                            <tr class="sg-device-row" data-id="@d.Id" data-expired="@(isExpired ? "1" : "0")">
+                                <td><input type="checkbox" class="sg-row-check" value="@d.Id" /></td>
+                                <td class="sg-col-no text-center text-muted">@rowNo</td>
+                                <td class="sg-mono">@d.DeviceNo</td>
+                                <td>@d.DeviceName</td>
+                                <td>@(string.IsNullOrWhiteSpace(d.InstallRegion) ? "—" : d.InstallRegion)</td>
+                                <td>@d.ScreenMode</td>
+                                <td>@d.RegisteredAt.ToString("yyyy.MM.dd")</td>
+                                <td class="sg-expiry-cell">
+                                    @if (d.ExpiresAt.HasValue)
+                                    {
+                                        var remainingDays = GetExpiryRemainingDays(d.ExpiresAt);
+                                        var progressPct = GetExpiryProgressPct(d.RegisteredAt, d.ExpiresAt);
+                                        var barClass = GetExpiryBarClass(remainingDays);
+                                        var statusLabel = GetExpiryStatusLabel(remainingDays);
+                                        <div class="sg-expiry-date">@d.ExpiresAt.Value.ToString("yyyy.MM.dd")</div>
+                                        <div class="sg-expiry-track" title="@statusLabel">
+                                            <div class="sg-expiry-fill @barClass" style="width:@(progressPct)%"></div>
+                                        </div>
+                                        <div class="sg-expiry-meta @barClass">@statusLabel</div>
+                                    }
+                                    else
+                                    {
+                                        <div class="sg-expiry-date text-muted">—</div>
+                                    }
+                                </td>
+                                @if (Model.AgentLevel == 0)
+                                {
+                                    <td>@(string.IsNullOrWhiteSpace(d.AgentName) ? "—" : d.AgentName)</td>
+                                }
+                                <td class="sg-col-power">
+                                    <span class="sg-power-status @(isPowerOn ? "sg-power-status--on" : "sg-power-status--off")">
+                                        <span class="sg-power-dot" aria-hidden="true"></span>
+                                        @(isPowerOn ? "전원On" : "전원Off")
+                                    </span>
+                                </td>
+                                <td class="sg-col-online">
+                                    <span class="sg-status sg-status-@(d.ConnectionStatus == "연결" ? "on" : "off")">@d.ConnectionStatus</span>
+                                </td>
+                                <td class="sg-col-playback">
+                                    <div class="sg-playback-cell@(isExpired ? " sg-playback-cell--expired" : "")">
+                                        <div class="sg-playback-action">
+                                            <span class="sg-playback-label sg-playback-label--play@(isPlaying ? " sg-playback-label--active" : "")">@(isPlaying ? "재생중" : "재생")</span>
+                                            <button type="button" class="sg-row-cmd sg-playback-btn sg-playback-btn--play"
+                                                    data-cmd="play_start" title="재생"
+                                                    @(isPlaying || isExpired ? "disabled=\"disabled\"" : "")>
+                                                <i class="fas fa-play" aria-hidden="true"></i>
+                                            </button>
+                                        </div>
+                                        <div class="sg-playback-action">
+                                            <span class="sg-playback-label sg-playback-label--stop">중지</span>
+                                            <button type="button" class="sg-row-cmd sg-playback-btn sg-playback-btn--stop"
+                                                    data-cmd="play_stop" title="중지"
+                                                    @(!isPlaying || isExpired ? "disabled=\"disabled\"" : "")>
+                                                <i class="fas fa-stop" aria-hidden="true"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <button type="button" class="btn btn-xs btn-primary-outline sg-btn-edit" data-id="@d.Id">수정</button>
+                                    <a href="@Url.Action("Play", "SignagePlayer", new { id = d.DeviceNo })" target="_blank" rel="noopener" class="btn btn-xs btn-outline-secondary" title="웹 플레이어 열기">플레이어</a>
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="sg-panel-foot d-flex justify-content-end">
+            @Html.Partial("_SignagePager", Model)
+        </div>
+    </div>
+</div>
+
+@Html.Partial("_SignageDeviceFormModal", Model)
+
+@section scripts {
+    <script src="~/assets/js/signage.js"></script>
+}

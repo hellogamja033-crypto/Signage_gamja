@@ -1,0 +1,30 @@
+<div class="sg-le-overlay-options mt-2">
+    <div class="mb-2">
+        <label class="form-check-label">
+            <input type="checkbox" id="sg_le_disaster" class="form-check-input me-1" /> 재난팝업
+        </label>
+    </div>
+    <fieldset class="sg-le-ticker-fieldset">
+        <legend class="sg-le-ticker-legend">
+            <label class="form-check-label mb-0">
+                <input type="checkbox" id="sg_le_ticker_enabled" class="form-check-input me-1" /> 실시간 자막표시
+            </label>
+        </legend>
+        <div class="sg-le-ticker-body">
+            <div class="sg-le-ticker-row">
+                <label class="form-check-label sg-le-ticker-mode-label mb-0">
+                    <input type="radio" name="sg_le_ticker_mode" value="news" class="form-check-input me-1" checked="checked" /> 뉴스
+                </label>
+                <select class="form-control form-control-sm" id="sg_le_ticker_region">
+                    <option value="">지역선택</option>
+                </select>
+            </div>
+            <div class="sg-le-ticker-row">
+                <label class="form-check-label sg-le-ticker-mode-label mb-0">
+                    <input type="radio" name="sg_le_ticker_mode" value="manual" class="form-check-input me-1" /> 자막입력
+                </label>
+                <input type="text" class="form-control form-control-sm" id="sg_le_ticker_text" />
+            </div>
+        </div>
+    </fieldset>
+</div>

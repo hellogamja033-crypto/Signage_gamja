@@ -1,0 +1,47 @@
+@{
+    Layout = null;
+    var deviceNo = (ViewBag.DeviceNo as string) ?? "";
+}
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>사이니지 플레이어 · @deviceNo</title>
+    <link href="~/assets/css/signage-design-tokens.css" rel="stylesheet" />
+    <link href="~/assets/css/signage-themes.css" rel="stylesheet" />
+    <link href="~/assets/css/signage-player.css" rel="stylesheet" />
+    <script src="~/assets/js/jquery3.5.1.min.js"></script>
+</head>
+<body class="sg-player-body">
+    <div id="sg_player_app" data-device-no="@deviceNo">
+        <div class="sg-player-idle" id="sg_player_idle">
+            <div class="sg-player-idle-inner">
+                <div class="sg-player-idle-icon">📺</div>
+                <div class="sg-player-idle-title">재생 대기</div>
+                <div class="sg-player-idle-sub" id="sg_player_idle_msg">CMS에서 재생을 시작하세요</div>
+                <div class="sg-player-idle-device">@deviceNo</div>
+            </div>
+        </div>
+        <div class="sg-player-stage d-none" id="sg_player_stage">
+            <div class="sg-le-preview-frame sg-le-preview-frame--landscape sg-theme-gov-welcome" id="sg_player_frame">
+                <div class="sg-le-preview-grid" id="sg_player_grid"></div>
+                <div class="sg-le-character-slot sg-le-character-slot--bl" id="sg_player_character"></div>
+            </div>
+            <div class="sg-player-ticker d-none" id="sg_player_ticker"></div>
+        </div>
+        <div class="sg-player-emergency d-none" id="sg_player_emergency">
+            <div class="sg-player-emergency-inner">
+                <div class="sg-player-emergency-icon">🚨</div>
+                <h1 id="sg_player_emergency_title">긴급 안내</h1>
+                <p id="sg_player_emergency_msg"></p>
+            </div>
+        </div>
+        <div class="sg-player-offline d-none" id="sg_player_offline">
+            <p>단말 연결 오류</p>
+        </div>
+    </div>
+    <script type="application/json" id="sg_player_poll_url">@Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(Url.Action("Poll", "SignagePlayer")))</script>
+    <script src="~/assets/js/signage-player.js"></script>
+</body>
+</html>

@@ -1,0 +1,1414 @@
+﻿               <div class="d-flex align-content-start flex-wrap px-0 mt-1">
+                   <div class="dropdown me-2 topCells">
+                       <a class="btn bg-warning text-dark"  role="button" id="dropdownMenuLink" data-bs-toggle="" aria-expanded="false" style="width: 8rem;">
+                           게임 이름
+                       </a>
+                       <div class="row mx-0 bg-light">
+                           <div class="col border font_10 db_content">
+                               <div class="text-center py-1">현재 베팅</div>
+                               <div class="text-center py-1">총베팅</div>
+                               <div class="text-center py-1">총당첨</div>
+                               <div class="text-center py-1">롤링P</div>
+
+                               <div class="text-center py-1">손익</div>
+                           </div>
+                       </div>
+                   </div>
+                   <div class="dropdown me-2">
+                       <a class="btn bg-warning text-dark" href="/bet/bet_list?trading_group=LCA" role="button" id="dropdownMenuLink" data-bs-toggle="" aria-expanded="false" style="width: 9rem;">
+                           라이브카지노
+                       </a>
+                       <div class="row  mx-0">
+                           <div class="col border font_10 db_content">
+                               <div class="text-end py-1" id="dashboard_LCA_current_bet_amount">0</div>
+                               <div class="text-end py-1" id="dashboard_LCA_bet_amount">0</div>
+                               <div class="text-end py-1" id="dashboard_LCA_result_amount">0</div>
+                               <div class="text-end py-1" id="dashboard_LCA_commission_amount">0</div>
+
+                               <div class="text-end py-1" id="dashboard_LCA_profit_amount">0</div>
+                           </div>
+                       </div>
+
+                       <ul class="dropdown-menu bg-light dropdown-menu-right" aria-labelledby="dropdownMenuLink">
+                           <li class="py-1 border-bottom">
+                               <a class="dropdown-item" >
+                                   <div class="row w600px">
+                                       <div class="col-2">게임</div>
+                                       <div class="col-2 text-end">현재 베팅</div>
+                                       <div class="col-2 text-end">총베팅</div>
+                                       <div class="col-2 text-end">총당첨</div>
+                                       <div class="col-2 text-end">롤링P</div>
+
+                                       <div class="col-2 text-end">손익</div>
+                                   </div>
+                               </a>
+                           </li>
+
+                           <li class="">
+                               <a class="dropdown-item" href="/bet/bet_list?trading_group=LCA&amp;trading_kind=EV">
+                                   <div class="row w600px">
+                                       <div class="col-2">에볼루션</div>
+                                       <div class="col-2 text-end" id="dashboard_LCA_EV_current_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_LCA_EV_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_LCA_EV_result_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_LCA_EV_commission_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_LCA_EV_profit_amount">
+                                           0
+                                       </div>
+                                   </div>
+                               </a>
+                           </li>
+
+                           <li class="">
+                               <a class="dropdown-item" href="/bet/bet_list?trading_group=LCA&amp;trading_kind=PR">
+                                   <div class="row w600px">
+                                       <div class="col-2">프라그마틱</div>
+                                       <div class="col-2 text-end" id="dashboard_LCA_PR_current_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_LCA_PR_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_LCA_PR_result_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_LCA_PR_commission_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_LCA_PR_profit_amount">
+                                           0
+                                       </div>
+                                   </div>
+                               </a>
+                           </li>
+
+                           <li class="">
+                               <a class="dropdown-item" href="/bet/bet_list?trading_group=LCA&amp;trading_kind=DG">
+                                   <div class="row w600px">
+                                       <div class="col-2">드림게이밍</div>
+                                       <div class="col-2 text-end" id="dashboard_LCA_DG_current_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_LCA_DG_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_LCA_DG_result_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_LCA_DG_commission_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_LCA_DG_profit_amount">
+                                           0
+                                       </div>
+                                   </div>
+                               </a>
+                           </li>
+
+                           <li class="">
+                               <a class="dropdown-item" href="/bet/bet_list?trading_group=LCA&amp;trading_kind=AG">
+                                   <div class="row w600px">
+                                       <div class="col-2">아시아게이밍</div>
+                                       <div class="col-2 text-end" id="dashboard_LCA_AG_current_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_LCA_AG_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_LCA_AG_result_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_LCA_AG_commission_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_LCA_AG_profit_amount">
+                                           0
+                                       </div>
+                                   </div>
+                               </a>
+                           </li>
+
+                           <li class="">
+                               <a class="dropdown-item" href="/bet/bet_list?trading_group=LCA&amp;trading_kind=MG">
+                                   <div class="row w600px">
+                                       <div class="col-2">마이크로게이밍</div>
+                                       <div class="col-2 text-end" id="dashboard_LCA_MG_current_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_LCA_MG_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_LCA_MG_result_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_LCA_MG_commission_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_LCA_MG_profit_amount">
+                                           0
+                                       </div>
+                                   </div>
+                               </a>
+                           </li>
+
+                       </ul>
+                   </div>
+
+                   <div class="dropdown me-2">
+                       <a class="btn bg-warning text-dark" href="/bet/bet_list?trading_group=SL" role="button" id="dropdownMenuLink" data-bs-toggle="" aria-expanded="false" style="width: 9rem;">
+                           슬롯게임
+                       </a>
+                       <div class="row  mx-0">
+                           <div class="col border font_10 db_content">
+                               <div class="text-end py-1" id="dashboard_SL_current_bet_amount">0</div>
+                               <div class="text-end py-1" id="dashboard_SL_bet_amount">0</div>
+                               <div class="text-end py-1" id="dashboard_SL_result_amount">0</div>
+                               <div class="text-end py-1" id="dashboard_SL_commission_amount">0</div>
+                               <div class="text-end py-1" id="dashboard_SL_profit_amount">0</div>
+                           </div>
+                       </div>
+
+                       <ul class="dropdown-menu bg-light dropdown-menu-right" aria-labelledby="dropdownMenuLink">
+                           <li class="py-1 border-bottom">
+                               <a class="dropdown-item" >
+                                   <div class="row w600px">
+                                       <div class="col-2">게임</div>
+                                       <div class="col-2 text-end">현재 베팅</div>
+                                       <div class="col-2 text-end">총베팅</div>
+                                       <div class="col-2 text-end">총당첨</div>
+                                       <div class="col-2 text-end">롤링P</div>
+                                       <div class="col-2 text-end">손익</div>
+                                   </div>
+                               </a>
+                           </li>
+
+                           <li class="">
+                               <a class="dropdown-item" href="/bet/bet_list?trading_group=SL&amp;trading_kind=PRAGMATIC_SLOT">
+                                   <div class="row w600px">
+                                       <div class="col-2">프라그마틱</div>
+                                       <div class="col-2 text-end" id="dashboard_SL_PRAGMATIC_SLOT_current_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_PRAGMATIC_SLOT_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_PRAGMATIC_SLOT_result_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_PRAGMATIC_SLOT_commission_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_PRAGMATIC_SLOT_profit_amount">
+                                           0
+                                       </div>
+                                   </div>
+                               </a>
+                           </li>
+
+                           <li class="">
+                               <a class="dropdown-item" href="/bet/bet_list?trading_group=SL&amp;trading_kind=HABANERO_SLOT">
+                                   <div class="row w600px">
+                                       <div class="col-2">하바네로</div>
+                                       <div class="col-2 text-end" id="dashboard_SL_HABANERO_SLOT_current_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_HABANERO_SLOT_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_HABANERO_SLOT_result_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_HABANERO_SLOT_commission_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_HABANERO_SLOT_profit_amount">
+                                           0
+                                       </div>
+                                   </div>
+                               </a>
+                           </li>
+
+                           <li class="">
+                               <a class="dropdown-item" href="/bet/bet_list?trading_group=SL&amp;trading_kind=CQ9_SLOT">
+                                   <div class="row w600px">
+                                       <div class="col-2">CQ9</div>
+                                       <div class="col-2 text-end" id="dashboard_SL_CQ9_SLOT_current_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_CQ9_SLOT_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_CQ9_SLOT_result_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_CQ9_SLOT_commission_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_CQ9_SLOT_profit_amount">
+                                           0
+                                       </div>
+                                   </div>
+                               </a>
+                           </li>
+
+                           <li class="">
+                               <a class="dropdown-item" href="/bet/bet_list?trading_group=SL&amp;trading_kind=BOOONGO_SLOT">
+                                   <div class="row w600px">
+                                       <div class="col-2">부운고</div>
+                                       <div class="col-2 text-end" id="dashboard_SL_BOOONGO_SLOT_current_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_BOOONGO_SLOT_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_BOOONGO_SLOT_result_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_BOOONGO_SLOT_commission_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_BOOONGO_SLOT_profit_amount">
+                                           0
+                                       </div>
+                                   </div>
+                               </a>
+                           </li>
+
+                           <li class="">
+                               <a class="dropdown-item" href="/bet/bet_list?trading_group=SL&amp;trading_kind=MICROGAMING_SLOT">
+                                   <div class="row w600px">
+                                       <div class="col-2">마이크로게이밍</div>
+                                       <div class="col-2 text-end" id="dashboard_SL_MICROGAMING_SLOT_current_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_MICROGAMING_SLOT_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_MICROGAMING_SLOT_result_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_MICROGAMING_SLOT_commission_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_MICROGAMING_SLOT_profit_amount">
+                                           0
+                                       </div>
+                                   </div>
+                               </a>
+                           </li>
+
+                           <li class="">
+                               <a class="dropdown-item" href="/bet/bet_list?trading_group=SL&amp;trading_kind=PLAYSON_SLOT">
+                                   <div class="row w600px">
+                                       <div class="col-2">플레이썬</div>
+                                       <div class="col-2 text-end" id="dashboard_SL_PLAYSON_SLOT_current_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_PLAYSON_SLOT_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_PLAYSON_SLOT_result_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_PLAYSON_SLOT_commission_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_PLAYSON_SLOT_profit_amount">
+                                           0
+                                       </div>
+                                   </div>
+                               </a>
+                           </li>
+
+                           <li class="">
+                               <a class="dropdown-item" href="/bet/bet_list?trading_group=SL&amp;trading_kind=PLAYNGO_SLOT">
+                                   <div class="row w600px">
+                                       <div class="col-2">플레이앤고</div>
+                                       <div class="col-2 text-end" id="dashboard_SL_PLAYNGO_SLOT_current_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_PLAYNGO_SLOT_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_PLAYNGO_SLOT_result_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_PLAYNGO_SLOT_commission_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_PLAYNGO_SLOT_profit_amount">
+                                           0
+                                       </div>
+                                   </div>
+                               </a>
+                           </li>
+
+                           <li class="">
+                               <a class="dropdown-item" href="/bet/bet_list?trading_group=SL&amp;trading_kind=BLUEPRINT_SLOT">
+                                   <div class="row w600px">
+                                       <div class="col-2">블루프린트</div>
+                                       <div class="col-2 text-end" id="dashboard_SL_BLUEPRINT_SLOT_current_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_BLUEPRINT_SLOT_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_BLUEPRINT_SLOT_result_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_BLUEPRINT_SLOT_commission_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_BLUEPRINT_SLOT_profit_amount">
+                                           0
+                                       </div>
+                                   </div>
+                               </a>
+                           </li>
+
+                           <li class="">
+                               <a class="dropdown-item" href="/bet/bet_list?trading_group=SL&amp;trading_kind=HS_SLOT">
+                                   <div class="row w600px">
+                                       <div class="col-2">핵쏘우</div>
+                                       <div class="col-2 text-end" id="dashboard_SL_HS_SLOT_current_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_HS_SLOT_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_HS_SLOT_result_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_HS_SLOT_commission_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_HS_SLOT_profit_amount">
+                                           0
+                                       </div>
+                                   </div>
+                               </a>
+                           </li>
+
+                           <li class="">
+                               <a class="dropdown-item" href="/bet/bet_list?trading_group=SL&amp;trading_kind=NETENT_SLOT">
+                                   <div class="row w600px">
+                                       <div class="col-2">넷엔트</div>
+                                       <div class="col-2 text-end" id="dashboard_SL_NETENT_SLOT_current_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_NETENT_SLOT_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_NETENT_SLOT_result_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_NETENT_SLOT_commission_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_NETENT_SLOT_profit_amount">
+                                           0
+                                       </div>
+                                   </div>
+                               </a>
+                           </li>
+
+                           <li class="">
+                               <a class="dropdown-item" href="/bet/bet_list?trading_group=SL&amp;trading_kind=AUX_SLOT">
+                                   <div class="row w600px">
+                                       <div class="col-2">아바타UX</div>
+                                       <div class="col-2 text-end" id="dashboard_SL_AUX_SLOT_current_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_AUX_SLOT_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_AUX_SLOT_result_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_AUX_SLOT_commission_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_AUX_SLOT_profit_amount">
+                                           0
+                                       </div>
+                                   </div>
+                               </a>
+                           </li>
+
+                           <li class="">
+                               <a class="dropdown-item" href="/bet/bet_list?trading_group=SL&amp;trading_kind=FANTASMA_SLOT">
+                                   <div class="row w600px">
+                                       <div class="col-2">판타스마</div>
+                                       <div class="col-2 text-end" id="dashboard_SL_FANTASMA_SLOT_current_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_FANTASMA_SLOT_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_FANTASMA_SLOT_result_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_FANTASMA_SLOT_commission_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_FANTASMA_SLOT_profit_amount">
+                                           0
+                                       </div>
+                                   </div>
+                               </a>
+                           </li>
+
+                           <li class="">
+                               <a class="dropdown-item" href="/bet/bet_list?trading_group=SL&amp;trading_kind=NETGAMING_SLOT">
+                                   <div class="row w600px">
+                                       <div class="col-2">넷게이밍</div>
+                                       <div class="col-2 text-end" id="dashboard_SL_NETGAMING_SLOT_current_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_NETGAMING_SLOT_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_NETGAMING_SLOT_result_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_NETGAMING_SLOT_commission_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_NETGAMING_SLOT_profit_amount">
+                                           0
+                                       </div>
+                                   </div>
+                               </a>
+                           </li>
+
+                           <li class="">
+                               <a class="dropdown-item" href="/bet/bet_list?trading_group=SL&amp;trading_kind=BGAMING_SLOT">
+                                   <div class="row w600px">
+                                       <div class="col-2">비게이밍</div>
+                                       <div class="col-2 text-end" id="dashboard_SL_BGAMING_SLOT_current_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_BGAMING_SLOT_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_BGAMING_SLOT_result_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_BGAMING_SLOT_commission_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_BGAMING_SLOT_profit_amount">
+                                           0
+                                       </div>
+                                   </div>
+                               </a>
+                           </li>
+
+                           <li class="">
+                               <a class="dropdown-item" href="/bet/bet_list?trading_group=SL&amp;trading_kind=NLC_SLOT">
+                                   <div class="row w600px">
+                                       <div class="col-2">노리밋시티</div>
+                                       <div class="col-2 text-end" id="dashboard_SL_NLC_SLOT_current_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_NLC_SLOT_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_NLC_SLOT_result_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_NLC_SLOT_commission_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_NLC_SLOT_profit_amount">
+                                           0
+                                       </div>
+                                   </div>
+                               </a>
+                           </li>
+
+                           <li class="">
+                               <a class="dropdown-item" href="/bet/bet_list?trading_group=SL&amp;trading_kind=BOOMING_SLOT">
+                                   <div class="row w600px">
+                                       <div class="col-2">부밍</div>
+                                       <div class="col-2 text-end" id="dashboard_SL_BOOMING_SLOT_current_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_BOOMING_SLOT_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_BOOMING_SLOT_result_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_BOOMING_SLOT_commission_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_BOOMING_SLOT_profit_amount">
+                                           0
+                                       </div>
+                                   </div>
+                               </a>
+                           </li>
+
+                           <li class="">
+                               <a class="dropdown-item" href="/bet/bet_list?trading_group=SL&amp;trading_kind=RELAX_SLOT">
+                                   <div class="row w600px">
+                                       <div class="col-2">릴렉스</div>
+                                       <div class="col-2 text-end" id="dashboard_SL_RELAX_SLOT_current_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_RELAX_SLOT_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_RELAX_SLOT_result_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_RELAX_SLOT_commission_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_RELAX_SLOT_profit_amount">
+                                           0
+                                       </div>
+                                   </div>
+                               </a>
+                           </li>
+
+                           <li class="">
+                               <a class="dropdown-item" href="/bet/bet_list?trading_group=SL&amp;trading_kind=EVOLUTION_REDTIGER">
+                                   <div class="row w600px">
+                                       <div class="col-2">레드타이거</div>
+                                       <div class="col-2 text-end" id="dashboard_SL_EVOLUTION_REDTIGER_current_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_EVOLUTION_REDTIGER_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_EVOLUTION_REDTIGER_result_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_EVOLUTION_REDTIGER_commission_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_EVOLUTION_REDTIGER_profit_amount">
+                                           0
+                                       </div>
+                                   </div>
+                               </a>
+                           </li>
+
+                           <li class="">
+                               <a class="dropdown-item" href="/bet/bet_list?trading_group=SL&amp;trading_kind=PGSOFT_SLOT">
+                                   <div class="row w600px">
+                                       <div class="col-2">PG소프트</div>
+                                       <div class="col-2 text-end" id="dashboard_SL_PGSOFT_SLOT_current_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_PGSOFT_SLOT_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_PGSOFT_SLOT_result_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_PGSOFT_SLOT_commission_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_PGSOFT_SLOT_profit_amount">
+                                           0
+                                       </div>
+                                   </div>
+                               </a>
+                           </li>
+
+                           <li class="">
+                               <a class="dropdown-item" href="/bet/bet_list?trading_group=SL&amp;trading_kind=PS_SLOT">
+                                   <div class="row w600px">
+                                       <div class="col-2">플레이스타</div>
+                                       <div class="col-2 text-end" id="dashboard_SL_PS_SLOT_current_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_PS_SLOT_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_PS_SLOT_result_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_PS_SLOT_commission_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_PS_SLOT_profit_amount">
+                                           0
+                                       </div>
+                                   </div>
+                               </a>
+                           </li>
+
+                           <li class="">
+                               <a class="dropdown-item" href="/bet/bet_list?trading_group=SL&amp;trading_kind=AG_SLOT">
+                                   <div class="row w600px">
+                                       <div class="col-2">아시아게이밍</div>
+                                       <div class="col-2 text-end" id="dashboard_SL_AG_SLOT_current_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_AG_SLOT_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_AG_SLOT_result_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_AG_SLOT_commission_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_AG_SLOT_profit_amount">
+                                           0
+                                       </div>
+                                   </div>
+                               </a>
+                           </li>
+
+                           <li class="">
+                               <a class="dropdown-item" href="/bet/bet_list?trading_group=SL&amp;trading_kind=QUICKSPIN_SLOT">
+                                   <div class="row w600px">
+                                       <div class="col-2">퀵스핀</div>
+                                       <div class="col-2 text-end" id="dashboard_SL_QUICKSPIN_SLOT_current_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_QUICKSPIN_SLOT_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_QUICKSPIN_SLOT_result_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_QUICKSPIN_SLOT_commission_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_QUICKSPIN_SLOT_profit_amount">
+                                           0
+                                       </div>
+                                   </div>
+                               </a>
+                           </li>
+
+                           <li class="">
+                               <a class="dropdown-item" href="/bet/bet_list?trading_group=SL&amp;trading_kind=REDRAKE_SLOT">
+                                   <div class="row w600px">
+                                       <div class="col-2">레드레이크</div>
+                                       <div class="col-2 text-end" id="dashboard_SL_REDRAKE_SLOT_current_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_REDRAKE_SLOT_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_REDRAKE_SLOT_result_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_REDRAKE_SLOT_commission_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_REDRAKE_SLOT_profit_amount">
+                                           0
+                                       </div>
+                                   </div>
+                               </a>
+                           </li>
+
+                           <li class="">
+                               <a class="dropdown-item" href="/bet/bet_list?trading_group=SL&amp;trading_kind=GAMEART_SLOT">
+                                   <div class="row w600px">
+                                       <div class="col-2">게임아트</div>
+                                       <div class="col-2 text-end" id="dashboard_SL_GAMEART_SLOT_current_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_GAMEART_SLOT_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_GAMEART_SLOT_result_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_GAMEART_SLOT_commission_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_GAMEART_SLOT_profit_amount">
+                                           0
+                                       </div>
+                                   </div>
+                               </a>
+                           </li>
+
+                           <li class="">
+                               <a class="dropdown-item" href="/bet/bet_list?trading_group=SL&amp;trading_kind=WAZDAN_SLOT">
+                                   <div class="row w600px">
+                                       <div class="col-2">와즈단</div>
+                                       <div class="col-2 text-end" id="dashboard_SL_WAZDAN_SLOT_current_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_WAZDAN_SLOT_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_WAZDAN_SLOT_result_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_WAZDAN_SLOT_commission_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_WAZDAN_SLOT_profit_amount">
+                                           0
+                                       </div>
+                                   </div>
+                               </a>
+                           </li>
+
+                           <li class="">
+                               <a class="dropdown-item" href="/bet/bet_list?trading_group=SL&amp;trading_kind=DRAGOON_SLOT">
+                                   <div class="row w600px">
+                                       <div class="col-2">드라군소프트</div>
+                                       <div class="col-2 text-end" id="dashboard_SL_DRAGOON_SLOT_current_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_DRAGOON_SLOT_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_DRAGOON_SLOT_result_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_DRAGOON_SLOT_commission_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_DRAGOON_SLOT_profit_amount">
+                                           0
+                                       </div>
+                                   </div>
+                               </a>
+                           </li>
+
+                           <li class="">
+                               <a class="dropdown-item" href="/bet/bet_list?trading_group=SL&amp;trading_kind=DREAMTECH_SLOT">
+                                   <div class="row w600px">
+                                       <div class="col-2">드림테크</div>
+                                       <div class="col-2 text-end" id="dashboard_SL_DREAMTECH_SLOT_current_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_DREAMTECH_SLOT_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_DREAMTECH_SLOT_result_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_DREAMTECH_SLOT_commission_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_DREAMTECH_SLOT_profit_amount">
+                                           0
+                                       </div>
+                                   </div>
+                               </a>
+                           </li>
+
+                           <li class="">
+                               <a class="dropdown-item" href="/bet/bet_list?trading_group=SL&amp;trading_kind=INTOUCH_SLOT">
+                                   <div class="row w600px">
+                                       <div class="col-2">인터치게임즈</div>
+                                       <div class="col-2 text-end" id="dashboard_SL_INTOUCH_SLOT_current_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_INTOUCH_SLOT_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_INTOUCH_SLOT_result_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_INTOUCH_SLOT_commission_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_INTOUCH_SLOT_profit_amount">
+                                           0
+                                       </div>
+                                   </div>
+                               </a>
+                           </li>
+
+                           <li class="">
+                               <a class="dropdown-item" href="/bet/bet_list?trading_group=SL&amp;trading_kind=POPOK_SLOT">
+                                   <div class="row w600px">
+                                       <div class="col-2">팝OK</div>
+                                       <div class="col-2 text-end" id="dashboard_SL_POPOK_SLOT_current_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_POPOK_SLOT_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_POPOK_SLOT_result_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_POPOK_SLOT_commission_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_POPOK_SLOT_profit_amount">
+                                           0
+                                       </div>
+                                   </div>
+                               </a>
+                           </li>
+
+                           <li class="">
+                               <a class="dropdown-item" href="/bet/bet_list?trading_group=SL&amp;trading_kind=ONETOUCH_SLOT">
+                                   <div class="row w600px">
+                                       <div class="col-2">원터치</div>
+                                       <div class="col-2 text-end" id="dashboard_SL_ONETOUCH_SLOT_current_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_ONETOUCH_SLOT_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_ONETOUCH_SLOT_result_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_ONETOUCH_SLOT_commission_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_ONETOUCH_SLOT_profit_amount">
+                                           0
+                                       </div>
+                                   </div>
+                               </a>
+                           </li>
+
+                           <li class="">
+                               <a class="dropdown-item" href="/bet/bet_list?trading_group=SL&amp;trading_kind=MOJO_SLOT">
+                                   <div class="row w600px">
+                                       <div class="col-2">세븐모조</div>
+                                       <div class="col-2 text-end" id="dashboard_SL_MOJO_SLOT_current_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_MOJO_SLOT_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_MOJO_SLOT_result_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_MOJO_SLOT_commission_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_MOJO_SLOT_profit_amount">
+                                           0
+                                       </div>
+                                   </div>
+                               </a>
+                           </li>
+
+                           <li class="">
+                               <a class="dropdown-item" href="/bet/bet_list?trading_group=SL&amp;trading_kind=MANCALA_SLOT">
+                                   <div class="row w600px">
+                                       <div class="col-2">MANCALA</div>
+                                       <div class="col-2 text-end" id="dashboard_SL_MANCALA_SLOT_current_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_MANCALA_SLOT_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_MANCALA_SLOT_result_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_MANCALA_SLOT_commission_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_MANCALA_SLOT_profit_amount">
+                                           0
+                                       </div>
+                                   </div>
+                               </a>
+                           </li>
+
+                           <li class="">
+                               <a class="dropdown-item" href="/bet/bet_list?trading_group=SL&amp;trading_kind=SPINO_SLOT">
+                                   <div class="row w600px">
+                                       <div class="col-2">SPINOMENAL</div>
+                                       <div class="col-2 text-end" id="dashboard_SL_SPINO_SLOT_current_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_SPINO_SLOT_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_SPINO_SLOT_result_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_SPINO_SLOT_commission_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_SPINO_SLOT_profit_amount">
+                                           0
+                                       </div>
+                                   </div>
+                               </a>
+                           </li>
+
+                           <li class="">
+                               <a class="dropdown-item" href="/bet/bet_list?trading_group=SL&amp;trading_kind=AMATIC_SLOT">
+                                   <div class="row w600px">
+                                       <div class="col-2">아마틱</div>
+                                       <div class="col-2 text-end" id="dashboard_SL_AMATIC_SLOT_current_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_AMATIC_SLOT_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_AMATIC_SLOT_result_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_AMATIC_SLOT_commission_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_AMATIC_SLOT_profit_amount">
+                                           0
+                                       </div>
+                                   </div>
+                               </a>
+                           </li>
+
+                           <li class="">
+                               <a class="dropdown-item" href="/bet/bet_list?trading_group=SL&amp;trading_kind=KAGAMING_SLOT">
+                                   <div class="row w600px">
+                                       <div class="col-2">KA게이밍</div>
+                                       <div class="col-2 text-end" id="dashboard_SL_KAGAMING_SLOT_current_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_KAGAMING_SLOT_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_KAGAMING_SLOT_result_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_KAGAMING_SLOT_commission_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_KAGAMING_SLOT_profit_amount">
+                                           0
+                                       </div>
+                                   </div>
+                               </a>
+                           </li>
+
+                           <li class="">
+                               <a class="dropdown-item" href="/bet/bet_list?trading_group=SL&amp;trading_kind=REVOLVER_SLOT">
+                                   <div class="row w600px">
+                                       <div class="col-2">리볼버</div>
+                                       <div class="col-2 text-end" id="dashboard_SL_REVOLVER_SLOT_current_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_REVOLVER_SLOT_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_REVOLVER_SLOT_result_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_REVOLVER_SLOT_commission_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_REVOLVER_SLOT_profit_amount">
+                                           0
+                                       </div>
+                                   </div>
+                               </a>
+                           </li>
+
+                           <li class="">
+                               <a class="dropdown-item" href="/bet/bet_list?trading_group=SL&amp;trading_kind=JDB_SLOT">
+                                   <div class="row w600px">
+                                       <div class="col-2">JDB</div>
+                                       <div class="col-2 text-end" id="dashboard_SL_JDB_SLOT_current_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_JDB_SLOT_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_JDB_SLOT_result_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_JDB_SLOT_commission_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_JDB_SLOT_profit_amount">
+                                           0
+                                       </div>
+                                   </div>
+                               </a>
+                           </li>
+
+                           <li class="">
+                               <a class="dropdown-item" href="/bet/bet_list?trading_group=SL&amp;trading_kind=NOVOMATIC_SLOT">
+                                   <div class="row w600px">
+                                       <div class="col-2">노보마틱</div>
+                                       <div class="col-2 text-end" id="dashboard_SL_NOVOMATIC_SLOT_current_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_NOVOMATIC_SLOT_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_NOVOMATIC_SLOT_result_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_NOVOMATIC_SLOT_commission_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_NOVOMATIC_SLOT_profit_amount">
+                                           0
+                                       </div>
+                                   </div>
+                               </a>
+                           </li>
+
+                           <li class="">
+                               <a class="dropdown-item" href="/bet/bet_list?trading_group=SL&amp;trading_kind=FACHAI_SLOT">
+                                   <div class="row w600px">
+                                       <div class="col-2">FC</div>
+                                       <div class="col-2 text-end" id="dashboard_SL_FACHAI_SLOT_current_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_FACHAI_SLOT_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_FACHAI_SLOT_result_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_FACHAI_SLOT_commission_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_FACHAI_SLOT_profit_amount">
+                                           0
+                                       </div>
+                                   </div>
+                               </a>
+                           </li>
+
+                           <li class="">
+                               <a class="dropdown-item" href="/bet/bet_list?trading_group=SL&amp;trading_kind=THUNDERKICK_SLOT">
+                                   <div class="row w600px">
+                                       <div class="col-2">썬더킥</div>
+                                       <div class="col-2 text-end" id="dashboard_SL_THUNDERKICK_SLOT_current_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_THUNDERKICK_SLOT_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_THUNDERKICK_SLOT_result_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_THUNDERKICK_SLOT_commission_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_THUNDERKICK_SLOT_profit_amount">
+                                           0
+                                       </div>
+                                   </div>
+                               </a>
+                           </li>
+
+                           <li class="">
+                               <a class="dropdown-item" href="/bet/bet_list?trading_group=SL&amp;trading_kind=YGG_SLOT">
+                                   <div class="row w600px">
+                                       <div class="col-2">이그드라실</div>
+                                       <div class="col-2 text-end" id="dashboard_SL_YGG_SLOT_current_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_YGG_SLOT_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_YGG_SLOT_result_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_YGG_SLOT_commission_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_YGG_SLOT_profit_amount">
+                                           0
+                                       </div>
+                                   </div>
+                               </a>
+                           </li>
+
+                           <li class="">
+                               <a class="dropdown-item" href="/bet/bet_list?trading_group=SL&amp;trading_kind=YOLTED_SLOT">
+                                   <div class="row w600px">
+                                       <div class="col-2">YOLTED</div>
+                                       <div class="col-2 text-end" id="dashboard_SL_YOLTED_SLOT_current_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_YOLTED_SLOT_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_YOLTED_SLOT_result_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_YOLTED_SLOT_commission_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_YOLTED_SLOT_profit_amount">
+                                           0
+                                       </div>
+                                   </div>
+                               </a>
+                           </li>
+
+                           <li class="">
+                               <a class="dropdown-item" href="/bet/bet_list?trading_group=SL&amp;trading_kind=PETERSONS_SLOT">
+                                   <div class="row w600px">
+                                       <div class="col-2">피터썬즈</div>
+                                       <div class="col-2 text-end" id="dashboard_SL_PETERSONS_SLOT_current_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_PETERSONS_SLOT_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_PETERSONS_SLOT_result_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_PETERSONS_SLOT_commission_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_PETERSONS_SLOT_profit_amount">
+                                           0
+                                       </div>
+                                   </div>
+                               </a>
+                           </li>
+
+                           <li class="">
+                               <a class="dropdown-item" href="/bet/bet_list?trading_group=SL&amp;trading_kind=BFGAMES_SLOT">
+                                   <div class="row w600px">
+                                       <div class="col-2">BF게임즈</div>
+                                       <div class="col-2 text-end" id="dashboard_SL_BFGAMES_SLOT_current_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_BFGAMES_SLOT_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_BFGAMES_SLOT_result_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_BFGAMES_SLOT_commission_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_BFGAMES_SLOT_profit_amount">
+                                           0
+                                       </div>
+                                   </div>
+                               </a>
+                           </li>
+
+                           <li class="">
+                               <a class="dropdown-item" href="/bet/bet_list?trading_group=SL&amp;trading_kind=PLATIPUS_SLOT">
+                                   <div class="row w600px">
+                                       <div class="col-2">PLATIPUS</div>
+                                       <div class="col-2 text-end" id="dashboard_SL_PLATIPUS_SLOT_current_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_PLATIPUS_SLOT_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_PLATIPUS_SLOT_result_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_PLATIPUS_SLOT_commission_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_PLATIPUS_SLOT_profit_amount">
+                                           0
+                                       </div>
+                                   </div>
+                               </a>
+                           </li>
+
+                           <li class="">
+                               <a class="dropdown-item" href="/bet/bet_list?trading_group=SL&amp;trading_kind=RETRO_SLOT">
+                                   <div class="row w600px">
+                                       <div class="col-2">레트로게임즈</div>
+                                       <div class="col-2 text-end" id="dashboard_SL_RETRO_SLOT_current_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_RETRO_SLOT_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_RETRO_SLOT_result_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_RETRO_SLOT_commission_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_RETRO_SLOT_profit_amount">
+                                           0
+                                       </div>
+                                   </div>
+                               </a>
+                           </li>
+
+                           <li class="">
+                               <a class="dropdown-item" href="/bet/bet_list?trading_group=SL&amp;trading_kind=PLANTING_SLOT">
+                                   <div class="row w600px">
+                                       <div class="col-2">플라틴</div>
+                                       <div class="col-2 text-end" id="dashboard_SL_PLANTING_SLOT_current_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_PLANTING_SLOT_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_PLANTING_SLOT_result_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_PLANTING_SLOT_commission_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_PLANTING_SLOT_profit_amount">
+                                           0
+                                       </div>
+                                   </div>
+                               </a>
+                           </li>
+
+                           <li class="">
+                               <a class="dropdown-item" href="/bet/bet_list?trading_group=SL&amp;trading_kind=MACAW_SLOT">
+                                   <div class="row w600px">
+                                       <div class="col-2">마코</div>
+                                       <div class="col-2 text-end" id="dashboard_SL_MACAW_SLOT_current_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_MACAW_SLOT_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_MACAW_SLOT_result_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_MACAW_SLOT_commission_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_MACAW_SLOT_profit_amount">
+                                           0
+                                       </div>
+                                   </div>
+                               </a>
+                           </li>
+
+                           <li class="">
+                               <a class="dropdown-item" href="/bet/bet_list?trading_group=SL&amp;trading_kind=MERKUR_SLOT">
+                                   <div class="row w600px">
+                                       <div class="col-2">MERKUR</div>
+                                       <div class="col-2 text-end" id="dashboard_SL_MERKUR_SLOT_current_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_MERKUR_SLOT_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_MERKUR_SLOT_result_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_MERKUR_SLOT_commission_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_MERKUR_SLOT_profit_amount">
+                                           0
+                                       </div>
+                                   </div>
+                               </a>
+                           </li>
+
+                           <li class="">
+                               <a class="dropdown-item" href="/bet/bet_list?trading_group=SL&amp;trading_kind=KALAMBA_SLOT">
+                                   <div class="row w600px">
+                                       <div class="col-2">칼람바</div>
+                                       <div class="col-2 text-end" id="dashboard_SL_KALAMBA_SLOT_current_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_KALAMBA_SLOT_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_KALAMBA_SLOT_result_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_KALAMBA_SLOT_commission_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_KALAMBA_SLOT_profit_amount">
+                                           0
+                                       </div>
+                                   </div>
+                               </a>
+                           </li>
+
+                           <li class="">
+                               <a class="dropdown-item" href="/bet/bet_list?trading_group=SL&amp;trading_kind=1X2_SLOT">
+                                   <div class="row w600px">
+                                       <div class="col-2">1X2</div>
+                                       <div class="col-2 text-end" id="dashboard_SL_1X2_SLOT_current_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_1X2_SLOT_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_1X2_SLOT_result_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_1X2_SLOT_commission_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_1X2_SLOT_profit_amount">
+                                           0
+                                       </div>
+                                   </div>
+                               </a>
+                           </li>
+
+                           <li class="">
+                               <a class="dropdown-item" href="/bet/bet_list?trading_group=SL&amp;trading_kind=OCTOPLAY_SLOT">
+                                   <div class="row w600px">
+                                       <div class="col-2">옥토플레이</div>
+                                       <div class="col-2 text-end" id="dashboard_SL_OCTOPLAY_SLOT_current_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_OCTOPLAY_SLOT_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_OCTOPLAY_SLOT_result_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_OCTOPLAY_SLOT_commission_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_OCTOPLAY_SLOT_profit_amount">
+                                           0
+                                       </div>
+                                   </div>
+                               </a>
+                           </li>
+
+                           <li class="">
+                               <a class="dropdown-item" href="/bet/bet_list?trading_group=SL&amp;trading_kind=SLOTMILL_SLOT">
+                                   <div class="row w600px">
+                                       <div class="col-2">슬롯밀</div>
+                                       <div class="col-2 text-end" id="dashboard_SL_SLOTMILL_SLOT_current_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_SLOTMILL_SLOT_bet_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_SLOTMILL_SLOT_result_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_SLOTMILL_SLOT_commission_amount">
+                                           0
+                                       </div>
+                                       <div class="col-2 text-end" id="dashboard_SL_SLOTMILL_SLOT_profit_amount">
+                                           0
+                                       </div>
+                                   </div>
+                               </a>
+                           </li>
+
+                       </ul>
+                   </div>
+               </div>

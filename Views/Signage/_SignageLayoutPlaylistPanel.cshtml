@@ -1,0 +1,38 @@
+<div class="sg-le-slot-tabs btn-group mb-3 flex-wrap" id="sg_le_slot_tabs" role="group" aria-label="단 선택"></div>
+
+<div class="sg-le-playlist-head border-bottom pb-2 mb-3">
+    <div class="d-flex align-items-center gap-2">
+        <span class="sg-le-section-title fw-bold mb-0">재생목록</span>
+        <button type="button" class="btn btn-sm btn-outline-dark sg-le-playlist-add px-2 lh-1" id="sg_le_playlist_add" title="항목 추가" aria-label="항목 추가">+</button>
+    </div>
+</div>
+
+<div class="sg-le-section-title mb-2 fw-bold">운영시간</div>
+<div class="row g-2 align-items-center mb-3 sg-le-operating-hours">
+    <div class="col-auto"><input type="date" class="form-control form-control-sm" id="sg_le_op_start_date" /></div>
+    <div class="col-auto"><input type="number" class="form-control form-control-sm sg-le-time" id="sg_le_op_start_h" min="0" max="23" placeholder="시" /></div>
+    <div class="col-auto"><span>시</span></div>
+    <div class="col-auto"><input type="number" class="form-control form-control-sm sg-le-time" id="sg_le_op_start_m" min="0" max="59" placeholder="분" /></div>
+    <div class="col-auto"><span>분</span></div>
+    <div class="col-auto">~</div>
+    <div class="col-auto"><input type="date" class="form-control form-control-sm" id="sg_le_op_end_date" /></div>
+    <div class="col-auto"><input type="number" class="form-control form-control-sm sg-le-time" id="sg_le_op_end_h" min="0" max="23" /></div>
+    <div class="col-auto"><span>시</span></div>
+    <div class="col-auto"><input type="number" class="form-control form-control-sm sg-le-time" id="sg_le_op_end_m" min="0" max="59" /></div>
+    <div class="col-auto"><span>분</span></div>
+    <div class="col-auto"><label class="form-check-label mb-0"><input type="checkbox" id="sg_le_op_repeat" class="form-check-input me-1" /> 반복</label></div>
+</div>
+
+<div id="sg_le_slots_wrap" class="sg-le-playlist-list"></div>
+
+<div class="sg-le-playback-bar d-flex align-items-center flex-wrap gap-2 mt-3 pt-3 border-top">
+    <button type="button" class="btn btn-sm btn-outline-primary d-inline-flex align-items-center gap-1" id="sg_le_playback_toggle">
+        <i class="fas fa-play" aria-hidden="true"></i>
+        <span>선택 단 미리보기</span>
+    </button>
+    <span class="small text-muted" id="sg_le_playback_status"></span>
+    <button type="button" class="btn btn-sm btn-outline-primary d-inline-flex align-items-center gap-1 ms-auto" id="sg_le_playback_all_toggle">
+        <i class="fas fa-play" aria-hidden="true"></i>
+        <span>전체 단 미리보기</span>
+    </button>
+</div>

@@ -1,0 +1,38 @@
+@model GF_Admin.ViewModels.SignageTemplateEditViewModel
+@using GF_Admin.ViewModels
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var layoutJson = Newtonsoft.Json.JsonConvert.SerializeObject(Model.Layout ?? new SignageLayoutConfigModel());
+    var mediaJson = Newtonsoft.Json.JsonConvert.SerializeObject(Model.MediaFiles ?? new List<SignageMediaFileRow>());
+    ViewBag.SgPageHeaderTitle = Model.Id > 0 ? "템플릿 편집" : "새 템플릿";
+    ViewBag.SgPageDesc = "테마·분할·캐릭터·AI로 화면을 구성하고, 재생 목록을 편집한 뒤 저장하세요.";
+    ViewBag.SgPageSteps = "테마 선택 → AI/수동 편집 → 재생 목록 구성 → 저장";
+}
+@section styles {
+    <link href="~/assets/css/signage.css" rel="stylesheet" />
+}
+<div class="sg-page" data-page-mode="template-edit" data-template-id="@Model.Id">
+    @Html.Partial("_SignagePageHeader")
+    <div class="d-flex align-items-center justify-content-end mb-3">
+        <a href="@Url.Action("TemplateList", "Signage")" class="btn btn-outline-secondary btn-sm">목록으로</a>
+    </div>
+
+    @Html.Partial("_SignageLayoutEditor", Model)
+
+    <div class="sg-editor-foot mt-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <span class="text-muted small"><i class="fas fa-info-circle me-1"></i>저장 후 재생편성표에서 이 템플릿을 단말에 연결하세요.</span>
+        <div class="d-flex gap-2">
+            <a href="@Url.Action("TemplateList", "Signage")" class="btn btn-default">취소</a>
+            <button type="button" class="btn btn-primary" id="sg_tpl_full_save"><i class="fas fa-save me-1"></i>템플릿 저장</button>
+        </div>
+    </div>
+</div>
+
+<script type="application/json" id="sg_layout_initial">@Html.Raw(layoutJson)</script>
+<script type="application/json" id="sg_media_options">@Html.Raw(mediaJson)</script>
+<script type="application/json" id="sg_media_list_url">@Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(Url.Action("ListMediaFiles", "Signage")))</script>
+
+@section scripts {
+    <script src="~/assets/js/signage-layout.js"></script>
+    <script src="~/assets/js/signage.js"></script>
+}

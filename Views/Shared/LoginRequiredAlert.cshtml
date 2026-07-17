@@ -1,0 +1,23 @@
+@{
+    Layout = null;
+    var msg = ViewData["AlertMessage"] as string ?? GF_Admin.Common.LoginRequiredPresentation.DefaultMessage;
+}
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>알림</title>
+    <link href="~/assets/swalAlert2/sweetalert2.css" rel="stylesheet" />
+</head>
+<body>
+    <script src="~/assets/swalAlert2/sweetalert2.js"></script>
+    <script>
+        Swal.fire({
+            title: @Html.Raw(System.Web.Helpers.Json.Encode(msg)),
+            icon: "error",
+            confirmButtonText: "확인"
+        });
+    </script>
+</body>
+</html>

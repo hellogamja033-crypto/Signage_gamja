@@ -1,0 +1,24 @@
+@{
+    var title = ViewBag.SgPageHeaderTitle as string ?? ViewBag.pageTitle as string ?? "";
+    var desc = ViewBag.SgPageDesc as string ?? "";
+    var steps = ViewBag.SgPageSteps as string ?? "";
+}
+@if (!string.IsNullOrWhiteSpace(title))
+{
+    <div class="sg-page-header mb-3">
+        <div class="sg-page-header-main">
+            <h2 class="sg-page-header-title">@title</h2>
+            @if (!string.IsNullOrWhiteSpace(desc))
+            {
+                <p class="sg-page-header-desc">@desc</p>
+            }
+        </div>
+        @if (!string.IsNullOrWhiteSpace(steps))
+        {
+            <div class="sg-page-header-steps" role="note">
+                <i class="fas fa-route" aria-hidden="true"></i>
+                <span>@steps</span>
+            </div>
+        }
+    </div>
+}

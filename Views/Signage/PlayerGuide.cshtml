@@ -1,0 +1,80 @@
+@model GF_Admin.Controllers.SignagePlayerGuideViewModel
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var baseUrl = Model.PlayerBaseUrl ?? "";
+}
+@section styles {
+    <link href="~/assets/css/signage.css" rel="stylesheet" />
+}
+@{
+    ViewBag.SgPageHeaderTitle = "웹 플레이어";
+    ViewBag.SgPageDesc = "단말기 브라우저에 아래 URL을 열어 전체화면으로 실행하세요. CMS에서 재생 시작 시 콘텐츠가 표시됩니다.";
+    ViewBag.SgPageSteps = "URL 복사 → TV/PC 브라우저 실행 → CMS에서 재생 시작";
+}
+<div class="sg-page" data-page-mode="player">
+    @Html.Partial("_SignagePageHeader")
+    <div class="sg-panel mb-3">
+        <div class="sg-panel-head"><h2 class="sg-panel-title">플레이어 설치 안내</h2></div>
+        <div class="sg-panel-body">
+            <ol class="mb-0 ps-3">
+                <li class="mb-2">Android TV / Windows PC에 <strong>Chrome</strong> 또는 Edge 브라우저를 실행합니다.</li>
+                <li class="mb-2">아래 URL을 주소창에 입력하고 <strong>전체화면(F11)</strong>으로 실행합니다.</li>
+                <li class="mb-2">CMS에서 단말기 <strong>재생 시작</strong> 시 자동으로 편성 콘텐츠가 재생됩니다.</li>
+                <li>6초마다 서버와 동기화되며, <strong>긴급방송</strong> 시 즉시 전체 화면으로 표시됩니다.</li>
+            </ol>
+        </div>
+    </div>
+    <div class="sg-panel">
+        <div class="sg-panel-head"><h2 class="sg-panel-title">단말별 플레이어 URL</h2></div>
+        <div class="table-responsive">
+            <table class="table table-hover sg-table mb-0">
+                <thead>
+                    <tr>
+                        <th>단말기번호</th>
+                        <th>단말기명</th>
+                        <th>화면</th>
+                        <th>플레이어 URL</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.Devices == null || Model.Devices.Count == 0)
+                    {
+                        <tr><td colspan="5" class="text-center text-muted py-4">단말기 없음</td></tr>
+                    }
+                    else
+                    {
+                        foreach (var d in Model.Devices)
+                        {
+                            var playerUrl = baseUrl + "?id=" + Uri.EscapeDataString(d.DeviceNo ?? "");
+                            <tr>
+                                <td class="sg-mono">@d.DeviceNo</td>
+                                <td>@d.DeviceName</td>
+                                <td>@d.ScreenMode</td>
+                                <td class="small text-break"><code class="sg-player-url">@playerUrl</code></td>
+                                <td>
+                                    <a href="@playerUrl" target="_blank" rel="noopener" class="btn btn-xs btn-outline-primary">열기</a>
+                                    <button type="button" class="btn btn-xs btn-outline-secondary sg-copy-url" data-url="@playerUrl">복사</button>
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        $(function () {
+            $(".sg-copy-url").on("click", function () {
+                var url = $(this).data("url");
+                if (navigator.clipboard) {
+                    navigator.clipboard.writeText(url);
+                    if (typeof Swal !== "undefined") Swal.fire({ icon: "success", title: "URL 복사됨", timer: 1000, showConfirmButton: false });
+                }
+            });
+        });
+    </script>
+}
