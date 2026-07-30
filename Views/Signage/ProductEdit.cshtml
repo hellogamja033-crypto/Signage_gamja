@@ -2,8 +2,8 @@
 @{
     Layout = "~/Views/Shared/_Layout.cshtml";
     ViewBag.SgPageHeaderTitle = Model.Id > 0 ? "제품 편집" : "제품 등록";
-    ViewBag.SgPageDesc = "18개 항목을 입력하면 마진율·최종견적가가 자동 계산됩니다. 홈페이지 노출을 켜면 공개 페이지에 표시됩니다.";
-    ViewBag.SgPageSteps = "기본정보 → 사양 → 견적 → 도면 → 홈페이지 노출 → 저장";
+    ViewBag.SgPageDesc = "제품 이미지·사양·견적을 등록하면 홈페이지 쇼핑몰 그리드와 상세 페이지에 표시됩니다.";
+    ViewBag.SgPageSteps = "기본정보 → 이미지 → 사양 → 견적 → 도면 → 홈페이지 노출 → 저장";
 }
 @section styles {
     <link href="~/assets/css/signage.css" rel="stylesheet" />
@@ -95,7 +95,27 @@
 
         <div class="col-lg-4">
             <div class="sg-panel mb-3">
-                <div class="sg-panel-head"><h2 class="sg-panel-title">④ 도면</h2></div>
+                <div class="sg-panel-head"><h2 class="sg-panel-title">④ 제품 이미지</h2></div>
+                <div class="sg-panel-body">
+                    <input type="hidden" id="sg_prd_image" value="@Model.ImagePath" />
+                    <div class="sg-product-image-preview mb-2" id="sg_prd_image_preview">
+                        @if (!string.IsNullOrWhiteSpace(Model.ImagePath))
+                        {
+                            <img src="@Model.ImagePath" alt="제품 이미지" class="img-fluid rounded border" />
+                        }
+                        else
+                        {
+                            <div class="text-muted small py-4 text-center border rounded bg-light">대표 이미지를 업로드하세요</div>
+                        }
+                    </div>
+                    <input type="file" class="form-control form-control-sm" id="sg_prd_image_file" accept=".png,.jpg,.jpeg,.webp,.gif" />
+                    <button type="button" class="btn btn-sm btn-outline-primary mt-2 w-100" id="sg_prd_upload_image">이미지 업로드</button>
+                    <p class="form-text mb-0 mt-2">홈·상세 페이지 썸네일로 사용됩니다.</p>
+                </div>
+            </div>
+
+            <div class="sg-panel mb-3">
+                <div class="sg-panel-head"><h2 class="sg-panel-title">⑤ 도면</h2></div>
                 <div class="sg-panel-body">
                     <input type="hidden" id="sg_prd_drawing" value="@Model.DrawingPath" />
                     @if (!string.IsNullOrWhiteSpace(Model.DrawingPath))
@@ -117,7 +137,7 @@
             </div>
 
             <div class="sg-panel mb-3">
-                <div class="sg-panel-head"><h2 class="sg-panel-title">⑤ 홈페이지 · 게시</h2></div>
+                <div class="sg-panel-head"><h2 class="sg-panel-title">⑥ 홈페이지 · 게시</h2></div>
                 <div class="sg-panel-body">
                     <div class="form-check form-switch mb-3">
                         <input class="form-check-input" type="checkbox" id="sg_prd_home" @(Model.ShowOnHomepage ? "checked=\"checked\"" : "") />

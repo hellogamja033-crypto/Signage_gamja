@@ -664,6 +664,33 @@
                 });
             });
 
+            $("#sg_prd_upload_image").on("click", function () {
+                var fileInput = $("#sg_prd_image_file")[0];
+                if (!fileInput || !fileInput.files || !fileInput.files.length) {
+                    alert("업로드할 제품 이미지를 선택하세요.");
+                    return;
+                }
+                var fd = new FormData();
+                fd.append("file", fileInput.files[0]);
+                fd.append("productId", parseInt($page.data("product-id"), 10) || 0);
+                fd.append("__RequestVerificationToken", getAntiForgery());
+                $.ajax({
+                    url: "/Signage/UploadProductImage",
+                    type: "POST",
+                    data: fd,
+                    processData: false,
+                    contentType: false,
+                    success: function (res) {
+                        if (res && res.success) {
+                            $("#sg_prd_image").val(res.path);
+                            $("#sg_prd_image_preview").html('<img src="' + res.path + '" alt="제품 이미지" class="img-fluid rounded border" />');
+                            if (typeof Swal !== "undefined") Swal.fire({ icon: "success", title: res.message, timer: 900, showConfirmButton: false });
+                            else alert(res.message);
+                        } else if (typeof Swal !== "undefined") Swal.fire("오류", (res && res.message) || "업로드 실패", "error");
+                    }
+                });
+            });
+
             $("#sg_prd_save").on("click", function () {
                 recalcProductPrices();
                 $.ajax({
@@ -689,6 +716,7 @@
                         ShippingCost: parseFloat($("#sg_prd_shipping").val()) || 0,
                         FinalEstimatePrice: parseFloat($("#sg_prd_final").val()) || 0,
                         DrawingPath: $("#sg_prd_drawing").val(),
+                        ImagePath: $("#sg_prd_image").val(),
                         ShowOnHomepage: $("#sg_prd_home").is(":checked"),
                         IsActive: $("#sg_prd_active").is(":checked"),
                         SortOrder: parseInt($("#sg_prd_sort").val(), 10) || 0,

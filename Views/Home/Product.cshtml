@@ -1,0 +1,148 @@
+@model GF_Admin.ViewModels.SignageProductDetailViewModel
+@{
+    Layout = "~/Views/Shared/_LayoutHome.cshtml";
+    var img = Model.DisplayImagePath;
+    var contactUrl = Url.Action("Index", "Home") + "#contact";
+    var appIconUrl = Url.Content("~/assets/img/gamja-tree-logo.png");
+    if (!string.IsNullOrWhiteSpace(img) && img.StartsWith("/"))
+    {
+        img = Url.Content("~" + img);
+    }
+}
+
+<div class="sg-home">
+    <header class="sg-home-header">
+        <div class="sg-home-header-inner">
+            <a href="@Url.Action("Index", "Home")" class="sg-home-brand">
+                <img src="@appIconUrl" alt="주식회사 GAMJA TREE" class="sg-home-brand-logo" width="160" height="160" />
+            </a>
+            <nav class="sg-home-nav">
+                <a href="@Url.Action("Index", "Home")#products">관련 제품</a>
+                <a href="@contactUrl">대여문의</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="sg-shop-detail">
+        <div class="sg-home-wrap sg-shop-wrap">
+            <nav class="sg-shop-breadcrumb" aria-label="경로">
+                <a href="@Url.Action("Index", "Home")">홈</a>
+                <span>/</span>
+                <a href="@Url.Action("Index", "Home")#products">관련 제품</a>
+                <span>/</span>
+                <strong>@Model.ProductName</strong>
+            </nav>
+
+            <div class="sg-shop-hero">
+                <div class="sg-shop-gallery">
+                    @if (!string.IsNullOrWhiteSpace(img))
+                    {
+                        <img src="@img" alt="@Model.ProductName" />
+                    }
+                    else
+                    {
+                        <div class="sg-shop-gallery-empty"><i class="fas fa-tv" aria-hidden="true"></i></div>
+                    }
+                </div>
+                <div class="sg-shop-summary">
+                    @if (!string.IsNullOrWhiteSpace(Model.Category))
+                    {
+                        <span class="sg-shop-category">@Model.Category</span>
+                    }
+                    <p class="sg-shop-code">@Model.ProductCode</p>
+                    <h1 class="sg-shop-title">@Model.ProductName</h1>
+                    @if (!string.IsNullOrWhiteSpace(Model.Summary))
+                    {
+                        <p class="sg-shop-lead">@Model.Summary</p>
+                    }
+                    <div class="sg-shop-price-box">
+                        <span class="sg-shop-price-label">최종견적가</span>
+                        <strong class="sg-shop-price">@Model.FinalEstimatePrice.ToString("N0")<small>원</small></strong>
+                        <ul class="sg-shop-price-break">
+                            <li><span>판매가</span><strong>@Model.SellingPrice.ToString("N0")원</strong></li>
+                            <li><span>설치비</span><strong>@Model.InstallationCost.ToString("N0")원</strong></li>
+                            <li><span>운송비</span><strong>@Model.ShippingCost.ToString("N0")원</strong></li>
+                        </ul>
+                    </div>
+                    <div class="sg-shop-actions">
+                        <a href="@contactUrl" class="sg-home-btn sg-home-btn--primary sg-home-btn--lg sg-shop-inquiry" data-product="@Model.ProductCode">견적 문의</a>
+                        <a href="@Url.Action("Index", "Home")#products" class="sg-home-btn sg-home-btn--hollow sg-home-btn--lg">목록으로</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sg-shop-sections">
+                <section class="sg-shop-panel">
+                    <h2>제품 사양</h2>
+                    <table class="sg-shop-table">
+                        <tbody>
+                            <tr><th>제품코드</th><td>@Model.ProductCode</td></tr>
+                            <tr><th>제품명</th><td>@Model.ProductName</td></tr>
+                            <tr><th>제조사</th><td>@(string.IsNullOrWhiteSpace(Model.Manufacturer) ? "-" : Model.Manufacturer)</td></tr>
+                            <tr><th>칩</th><td>@(string.IsNullOrWhiteSpace(Model.Chip) ? "-" : Model.Chip)</td></tr>
+                            <tr><th>전원공급 장치 브랜드</th><td>@(string.IsNullOrWhiteSpace(Model.PowerSupplyBrand) ? "-" : Model.PowerSupplyBrand)</td></tr>
+                            <tr><th>수신카드</th><td>@(string.IsNullOrWhiteSpace(Model.ReceivingCard) ? "-" : Model.ReceivingCard)</td></tr>
+                            <tr><th>제어프로그램</th><td>@(string.IsNullOrWhiteSpace(Model.ControlProgram) ? "-" : Model.ControlProgram)</td></tr>
+                            <tr><th>소비전력</th><td>@(string.IsNullOrWhiteSpace(Model.PowerConsumption) ? "-" : Model.PowerConsumption)</td></tr>
+                            <tr><th>무게</th><td>@(string.IsNullOrWhiteSpace(Model.Weight) ? "-" : Model.Weight)</td></tr>
+                            <tr><th>AS기간</th><td>@(string.IsNullOrWhiteSpace(Model.AsPeriod) ? "-" : Model.AsPeriod)</td></tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <section class="sg-shop-panel">
+                    <h2>견적 구성</h2>
+                    <table class="sg-shop-table">
+                        <tbody>
+                            <tr><th>원가</th><td>@Model.Cost.ToString("N0")원</td></tr>
+                            <tr><th>판매가</th><td>@Model.SellingPrice.ToString("N0")원</td></tr>
+                            <tr><th>설치비</th><td>@Model.InstallationCost.ToString("N0")원</td></tr>
+                            <tr><th>운송비</th><td>@Model.ShippingCost.ToString("N0")원</td></tr>
+                            <tr><th>마진율</th><td>@Model.MarginRate.ToString("N1")%</td></tr>
+                            <tr class="is-total"><th>최종견적가</th><td>@Model.FinalEstimatePrice.ToString("N0")원</td></tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <section class="sg-shop-panel sg-shop-panel--drawing">
+                    <h2>도면</h2>
+                    @if (!string.IsNullOrWhiteSpace(Model.DrawingPath))
+                    {
+                        if (Model.HasDrawingPdf)
+                        {
+                            <a class="sg-home-btn sg-home-btn--hollow" href="@Model.DrawingPath" target="_blank" rel="noopener">
+                                <i class="fas fa-file-pdf" aria-hidden="true"></i> 도면 PDF 열기
+                            </a>
+                        }
+                        else
+                        {
+                            <div class="sg-shop-drawing-preview">
+                                <img src="@Model.DrawingPath" alt="@Model.ProductName 도면" />
+                            </div>
+                            <a class="sg-home-btn sg-home-btn--hollow sg-home-btn--sm" href="@Model.DrawingPath" target="_blank" rel="noopener">원본 보기</a>
+                        }
+                    }
+                    else
+                    {
+                        <p class="sg-shop-muted">등록된 도면이 없습니다.</p>
+                    }
+                </section>
+            </div>
+        </div>
+    </section>
+
+    @Html.Partial("~/Views/Shared/_HomeFooter.cshtml")
+</div>
+
+<script>
+(function () {
+    var btn = document.querySelector(".sg-shop-inquiry");
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+        try {
+            var code = btn.getAttribute("data-product") || "";
+            if (code) sessionStorage.setItem("sg_product_inquiry", code);
+        } catch (e) { }
+    });
+})();
+</script>

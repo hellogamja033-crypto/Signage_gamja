@@ -27,6 +27,7 @@ BEGIN
         margin_rate          DECIMAL(9,2) NOT NULL CONSTRAINT DF_signage_products_margin DEFAULT (0),
         final_estimate_price DECIMAL(18,2) NOT NULL CONSTRAINT DF_signage_products_final DEFAULT (0),
         drawing_path         NVARCHAR(500) NULL,
+        image_path           NVARCHAR(500) NULL,
         category             NVARCHAR(80) NULL,
         summary              NVARCHAR(500) NULL,
         show_on_homepage     BIT NOT NULL CONSTRAINT DF_signage_products_home DEFAULT (0),

@@ -28,8 +28,8 @@
 
     string pageTitleDisplay = (ViewBag.pageTitle as string) ?? (ViewBag.Title as string) ?? "대시보드";
     string adminBrandSiteName = "디지털 사이니지 소프트웨어";
-    string adminBrandLogoUrl = Url.Content("~/assets/img/xsign-app-icon.png");
-    string adminBrandFaviconUrl = Url.Content("~/assets/img/xsign-app-icon.png");
+    string adminBrandLogoUrl = Url.Content("~/assets/img/gamja-tree-logo.png");
+    string adminBrandFaviconUrl = Url.Content("~/assets/img/favicon.png") + "?v=20260730";
     string adminDocumentTitle = pageTitleDisplay + " · " + adminBrandSiteName + " | 관리자";
 
     string adminPortalSkinClass = "";
@@ -60,6 +60,7 @@
     <title>@adminDocumentTitle</title>
     <link rel="icon" type="image/png" href="@adminBrandFaviconUrl" />
     <link rel="shortcut icon" href="@adminBrandFaviconUrl" />
+    <link rel="apple-touch-icon" href="@Url.Content("~/assets/img/apple-touch-icon.png")?v=20260730" />
     <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin="anonymous" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">

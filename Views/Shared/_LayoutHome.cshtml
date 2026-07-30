@@ -10,7 +10,10 @@
 
     <title>@(ViewBag.Title ?? "정선 디지털 사이니지")</title>
 
-    <link rel="icon" type="image/png" href="@Url.Content("~/assets/img/xsign-app-icon.png")" />
+    <link rel="icon" type="image/png" sizes="48x48" href="@Url.Content("~/assets/img/favicon.png")?v=20260730" />
+    <link rel="icon" type="image/png" sizes="32x32" href="@Url.Content("~/assets/img/favicon-32.png")?v=20260730" />
+    <link rel="shortcut icon" type="image/png" href="@Url.Content("~/assets/img/favicon.png")?v=20260730" />
+    <link rel="apple-touch-icon" href="@Url.Content("~/assets/img/apple-touch-icon.png")?v=20260730" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin="anonymous" />
 
@@ -65,6 +68,11 @@
 
             $(".sg-home-nav-dropdown-menu").on("click", function (e) {
                 e.stopPropagation();
+            });
+
+            $(".sg-home-nav-dropdown-menu").on("click", "a[href]", function () {
+                $("[data-sg-dropdown]").removeClass("is-open")
+                    .find(".sg-home-nav-dropdown-toggle").attr("aria-expanded", "false");
             });
 
             $("[data-sg-tabs]").each(function () {

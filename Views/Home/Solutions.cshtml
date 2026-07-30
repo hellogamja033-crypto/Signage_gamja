@@ -1,0 +1,64 @@
+@{
+    Layout = "~/Views/Shared/_LayoutHome.cshtml";
+    var appIconUrl = Url.Content("~/assets/img/gamja-tree-logo.png");
+    var solutions = ViewBag.Solutions as IList<GF_Admin.ViewModels.SignageSolutionCard>
+        ?? new List<GF_Admin.ViewModels.SignageSolutionCard>();
+    var contactUrl = Url.Action("Index", "Home") + "#contact";
+    var solutionsUrl = Url.Action("Solutions", "Home");
+    var heroImg = Url.Content("~/assets/img/sol-led.png");
+}
+
+<div class="sg-home">
+    <header class="sg-home-header">
+        <div class="sg-home-header-inner">
+            <a href="@Url.Action("Index", "Home")" class="sg-home-brand">
+                <img src="@appIconUrl" alt="주식회사 GAMJA TREE" class="sg-home-brand-logo" width="160" height="160" />
+            </a>
+            <nav class="sg-home-nav">
+                <a href="@Url.Action("Index", "Home")" class="sg-home-nav-link">홈</a>
+                <a href="@solutionsUrl" class="sg-home-nav-link">솔루션</a>
+                <a href="@Url.Action("Index", "Home")#products" class="sg-home-nav-link">관련 제품</a>
+                <a href="@contactUrl" class="sg-home-nav-link">대여문의</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="sg-solutions-hero">
+        <div class="sg-solutions-hero-bg" style="background-image:url('@heroImg')"></div>
+        <div class="sg-solutions-hero-mask"></div>
+        <div class="sg-home-wrap sg-solutions-hero-inner">
+            <p class="sg-home-eyebrow">Solutions</p>
+            <h1 class="sg-home-h2">솔루션</h1>
+            <p class="sg-home-lead">현장별 맞춤 사이니지 솔루션을 한눈에 확인하세요.</p>
+        </div>
+    </section>
+
+    <section class="sg-home-block sg-home-block--gray sg-solutions-page">
+        <div class="sg-home-wrap sg-solutions-grid">
+            @foreach (var s in solutions)
+            {
+                var img = string.IsNullOrWhiteSpace(s.ImagePath) ? null : Url.Content("~" + (s.ImagePath.StartsWith("/") ? s.ImagePath : "/" + s.ImagePath));
+                <article class="sg-solutions-card" id="@s.Slug">
+                    <div class="sg-solutions-card-media">
+                        @if (!string.IsNullOrWhiteSpace(img))
+                        {
+                            <img src="@img" alt="@s.Title" loading="lazy" />
+                        }
+                        else
+                        {
+                            <div class="sg-solutions-card-placeholder"><i class="fas @s.Icon" aria-hidden="true"></i></div>
+                        }
+                        <span class="sg-solutions-card-icon" aria-hidden="true"><i class="fas @s.Icon"></i></span>
+                    </div>
+                    <div class="sg-solutions-card-body">
+                        <h2 class="sg-solutions-card-title">@s.Title</h2>
+                        <p class="sg-solutions-card-summary">@s.Summary</p>
+                        <a href="@contactUrl" class="sg-home-btn sg-home-btn--hollow sg-home-btn--sm">문의하기</a>
+                    </div>
+                </article>
+            }
+        </div>
+    </section>
+
+    @Html.Partial("~/Views/Shared/_HomeFooter.cshtml")
+</div>

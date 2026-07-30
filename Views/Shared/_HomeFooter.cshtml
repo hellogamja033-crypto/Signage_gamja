@@ -1,0 +1,43 @@
+@{
+    var logoUrl = Url.Content("~/assets/img/gamja-tree-logo-w.png");
+    var adminUrl = Url.Content("~/Auth/Login");
+    var homeUrl = Url.Action("Index", "Home");
+}
+<footer class="sg-home-footer">
+    <div class="sg-home-footer-nav">
+        <div class="sg-home-wrap">
+            <ul class="sg-home-footer-menu">
+                <li><a href="@homeUrl#overview">회사소개</a></li>
+                <li><a href="@homeUrl#contact">고객지원</a></li>
+                <li><a href="@homeUrl#contact">A/S안내</a></li>
+                <li><a href="@homeUrl#products">설치사례</a></li>
+                <li><a href="@homeUrl#contact">FAQ</a></li>
+                <li><a href="@homeUrl#contact" class="is-accent">공지사항</a></li>
+                <li><a href="@homeUrl#contact">개인정보처리방침</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="sg-home-footer-copy">
+        <div class="sg-home-wrap sg-home-footer-copy-inner">
+            <div class="sg-home-footer-logo">
+                <a href="@homeUrl">
+                    <img src="@logoUrl" alt="주식회사 GAMJA TREE" width="180" height="122" />
+                </a>
+            </div>
+            <div class="sg-home-footer-txt">
+                <p>
+                    상호 : 주식회사 GAMJA TREE&nbsp;&nbsp;
+                    강원도 정선 남면 무릉리 145-1
+                </p>
+                <p>
+                    대표이사 : 임소율&nbsp;&nbsp;
+                    이메일 : <a href="mailto:hello_gamja033@gmail.com">hello_gamja033@gmail.com</a>
+                </p>
+                <p class="sg-home-footer-copyright">
+                    Copyright © 2026 EROSEDISPLAY All rights reserved.
+                    <a href="@adminUrl" class="sg-home-footer-admin" title="관리자">A</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</footer>
