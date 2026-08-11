@@ -1,0 +1,482 @@
+@model GF_Admin.ViewModels.CareCallListViewModel
+@using GF_Admin.Services
+@using System.Linq
+@{
+    Layout = "~/Views/Shared/_LayoutCareCall.cshtml";
+    ViewBag.Title = "행복시 AI 안부확인 케어콜 모니터링";
+    var now = DateTime.Now;
+    var dateBar = now.ToString("yyyy.MM.dd") + " (" + "일월화수목금토"[((int)now.DayOfWeek)] + ") " + now.ToString("HH:mm");
+    var allUsers = CareCallDemoData.AllUsers();
+    var riskUsers = allUsers
+        .Where(u => u.Status == "urgent" || u.Status == "risk" || u.Status == "no_response")
+        .OrderByDescending(u => u.RiskScore)
+        .Take(12)
+        .ToList();
+    if (riskUsers.Count == 0)
+    {
+        riskUsers = allUsers.OrderByDescending(u => u.RiskScore).Take(8).ToList();
+    }
+    var liveUser = riskUsers.FirstOrDefault()
+        ?? (Model.Users != null && Model.Users.Count > 0 ? Model.Users[0] : null);
+
+    // 표시 크기용 아바타 (원본 2MB → sm≈3KB / md≈12KB, 화질 유지)
+    Func<string, string, string> avatarUrl = (photo, size) =>
+    {
+        var p = string.IsNullOrEmpty(photo) ? "/assets/img/carecall-elder-f.jpg" : photo;
+        if (p.EndsWith("-sm.jpg", StringComparison.OrdinalIgnoreCase) || p.EndsWith("-md.jpg", StringComparison.OrdinalIgnoreCase))
+            p = p.Substring(0, p.Length - 7) + ".jpg";
+        if (p.EndsWith(".jpg", StringComparison.OrdinalIgnoreCase))
+            return p.Substring(0, p.Length - 4) + "-" + size + ".jpg";
+        return p;
+    };
+
+    // 이미지와 유사한 데모 스케일 (실제 목록은 아래 데모 유저 사용)
+    var demoTotal = 1248;
+    var demoDone = 1034;
+    var demoPending = demoTotal - demoDone;
+    var demoDonePct = Math.Round(demoDone * 100.0 / demoTotal, 1);
+    var demoPendingPct = Math.Round(demoPending * 100.0 / demoTotal, 1);
+
+    var cntDanger = riskUsers.Count(u => u.Status == "urgent");
+    var cntCaution = riskUsers.Count(u => u.Status == "risk");
+    var cntWatch = riskUsers.Count(u => u.Status == "no_response" || (u.Status != "urgent" && u.Status != "risk"));
+    if (cntDanger == 0 && cntCaution == 0 && cntWatch == 0 && riskUsers.Count > 0)
+    {
+        cntDanger = Math.Min(5, riskUsers.Count);
+        cntCaution = Math.Min(8, Math.Max(0, riskUsers.Count - cntDanger));
+        cntWatch = Math.Max(0, riskUsers.Count - cntDanger - cntCaution);
+    }
+    var cntRiskAll = riskUsers.Count;
+
+    // 감정 분포 데모 (%)
+    var emoStable = 72;
+    var emoCaution = 18;
+    var emoRisk = 10;
+
+    Func<GF_Admin.ViewModels.CareCallUserRow, string> riskKey = u =>
+    {
+        if (u.Status == "urgent") return "danger";
+        if (u.Status == "risk") return "caution";
+        return "watch";
+    };
+    Func<GF_Admin.ViewModels.CareCallUserRow, string> riskLabel = u =>
+    {
+        if (u.Status == "urgent") return "위험";
+        if (u.Status == "risk") return "주의";
+        return "관심";
+    };
+    Func<GF_Admin.ViewModels.CareCallUserRow, string> aiTone = u =>
+    {
+        if (u.Status == "urgent") return "is-danger";
+        if (u.Status == "risk") return "is-caution";
+        return "is-watch";
+    };
+    Func<int, string> callDur = id =>
+    {
+        var m = 2 + (id * 3 % 8);
+        var s = (id * 17) % 60;
+        return m.ToString("00") + ":" + s.ToString("00");
+    };
+    var liveRiskIcon = (liveUser != null && liveUser.Status == "urgent") ? "far fa-frown" : "far fa-smile";
+    var liveRiskClass = (liveUser != null && liveUser.Status == "urgent") ? "is-danger" : "is-ok";
+    var liveRiskText = (liveUser != null && liveUser.Status == "urgent") ? "감지됨" : "없음";
+    var livePhotoMd = liveUser != null ? avatarUrl(liveUser.PhotoUrl, "md") : null;
+}
+@section head {
+    @if (!string.IsNullOrEmpty(livePhotoMd))
+    {
+        <link rel="preload" as="image" href="@Url.Content("~" + livePhotoMd)" />
+    }
+}
+
+<div class="sg-ccd" data-sg-ccd>
+    <header class="sg-ccd-topbar">
+        <div class="sg-ccd-topbar-left">
+            <a href="@Url.Action("Index", "Home")" class="sg-ccd-brand" title="홈으로">
+                <span class="sg-ccd-brand-mark" aria-hidden="true">행</span>
+                <span class="sg-ccd-brand-text">
+                    <strong>행복시</strong>
+                    <small>AI 안부확인 케어콜 모니터링</small>
+                </span>
+            </a>
+        </div>
+        <div class="sg-ccd-topbar-right">
+            <button type="button" class="sg-ccd-ico-btn" aria-label="알림">
+                <i class="fas fa-bell" aria-hidden="true"></i>
+                <span class="sg-ccd-badge-dot">3</span>
+            </button>
+            <button type="button" class="sg-ccd-ico-btn" aria-label="도움말">
+                <i class="fas fa-question-circle" aria-hidden="true"></i>
+            </button>
+            <div class="sg-ccd-user">
+                <span class="sg-ccd-user-avatar" aria-hidden="true"><i class="fas fa-user"></i></span>
+                <span class="sg-ccd-user-name">케어매니저 <i class="fas fa-chevron-down" aria-hidden="true"></i></span>
+            </div>
+        </div>
+    </header>
+
+    <div class="sg-ccd-toolbar">
+        <button type="button" class="sg-ccd-menu-btn" data-ccd-nav-toggle aria-label="메뉴">
+            <i class="fas fa-bars" aria-hidden="true"></i>
+        </button>
+        <p class="sg-ccd-toolbar-time"><i class="far fa-clock" aria-hidden="true"></i> @dateBar</p>
+        <a href="@Url.Action("CareCall", "Home")" class="sg-ccd-refresh">
+            <i class="fas fa-sync-alt" aria-hidden="true"></i> 새로고침
+        </a>
+    </div>
+
+    <div class="sg-ccd-shell">
+        <aside class="sg-ccd-sidebar" data-ccd-sidebar>
+            <nav aria-label="케어콜 메뉴">
+                <a href="@Url.Action("CareCall", "Home")" class="is-active"><i class="fas fa-th-large" aria-hidden="true"></i><span>모니터링 홈</span></a>
+                <a href="#live"><i class="fas fa-phone-alt" aria-hidden="true"></i><span>안부확인</span></a>
+                <a href="#risk"><i class="fas fa-user-friends" aria-hidden="true"></i><span>대상자 관리</span></a>
+                <a href="#risk"><i class="fas fa-exclamation-triangle" aria-hidden="true"></i><span>위험군 관리</span></a>
+                <a href="@Url.Action("CareCallDetail", "Home", new { id = liveUser != null ? liveUser.Id : 1 })"><i class="fas fa-comments" aria-hidden="true"></i><span>상담 이력</span></a>
+                <a href="#analytics"><i class="fas fa-chart-bar" aria-hidden="true"></i><span>통계·분석</span></a>
+                <a href="@Url.Action("Index", "Home")#contact"><i class="fas fa-cog" aria-hidden="true"></i><span>시스템 설정</span></a>
+            </nav>
+            <a href="@Url.Action("Index", "Home")#carecall" class="sg-ccd-sidebar-foot">
+                <i class="fas fa-arrow-left" aria-hidden="true"></i> 소개 페이지로
+            </a>
+        </aside>
+
+        <main class="sg-ccd-content">
+            <div class="sg-ccd-grid">
+                @* —— 좌: 실시간 통화 —— *@
+                <section class="sg-ccd-col sg-ccd-col--live" id="live">
+                    <article class="sg-ccd-card sg-ccd-live">
+                        <header class="sg-ccd-card-head">
+                            <h2>실시간 안부확인 현황</h2>
+                            <span class="sg-ccd-live-pill"><i class="fas fa-circle" aria-hidden="true"></i> LIVE</span>
+                        </header>
+
+                        @if (liveUser != null)
+                        {
+                            var photo = avatarUrl(liveUser.PhotoUrl, "md");
+                            <div class="sg-ccd-live-body">
+                                <div class="sg-ccd-live-profile">
+                                    <img src="@Url.Content("~" + photo)" alt="" width="88" height="88" decoding="async" fetchpriority="high" />
+                                    <div>
+                                        <span class="sg-ccd-live-status"><i class="fas fa-phone" aria-hidden="true"></i> 통화 중</span>
+                                        <strong>@liveUser.Name <em>(@(liveUser.Age)세)</em></strong>
+                                        <p>@liveUser.Town · @liveUser.PhoneMasked</p>
+                                    </div>
+                                </div>
+
+                                <div class="sg-ccd-live-timer">
+                                    <span class="sg-ccd-live-timer-label">통화 시간</span>
+                                    <strong class="sg-ccd-live-timer-val" data-ccd-timer>02:35</strong>
+                                    <div class="sg-ccd-wave" aria-hidden="true">
+                                        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                                    </div>
+                                </div>
+
+                                <div class="sg-ccd-ai-box">
+                                    <h3>AI 실시간 분석</h3>
+                                    <ul>
+                                        <li><span>음성 톤</span><em class="is-ok">안정 <i class="far fa-smile" aria-hidden="true"></i></em></li>
+                                        <li><span>말 속도</span><em class="is-ok">보통 <i class="far fa-smile" aria-hidden="true"></i></em></li>
+                                        <li><span>응답성</span><em class="is-warn">다소 느림 <i class="far fa-meh" aria-hidden="true"></i></em></li>
+                                        <li><span>감정 상태</span><em class="is-warn">주의 <i class="far fa-meh" aria-hidden="true"></i></em></li>
+                                        <li><span>위험 신호</span><em class="@liveRiskClass">@liveRiskText <i class="@liveRiskIcon" aria-hidden="true"></i></em></li>
+                                    </ul>
+                                </div>
+
+                                <button type="button" class="sg-ccd-end-call" data-ccd-end-call>통화 종료</button>
+                            </div>
+                        }
+                    </article>
+
+                    <article class="sg-ccd-card sg-ccd-today">
+                        <header class="sg-ccd-card-head">
+                            <h2>오늘 안부확인 현황</h2>
+                        </header>
+                        <ul class="sg-ccd-today-stats">
+                            <li>
+                                <span>전체</span>
+                                <strong>@demoTotal.ToString("N0")</strong>
+                            </li>
+                            <li class="is-ok">
+                                <span>완료</span>
+                                <strong>@demoDone.ToString("N0")</strong>
+                                <small>@demoDonePct%</small>
+                            </li>
+                            <li class="is-pending">
+                                <span>미완료</span>
+                                <strong>@demoPending.ToString("N0")</strong>
+                                <small>@demoPendingPct%</small>
+                            </li>
+                        </ul>
+                    </article>
+                </section>
+
+                @* —— 중: 위험군 —— *@
+                <section class="sg-ccd-col sg-ccd-col--risk" id="risk">
+                    <article class="sg-ccd-card sg-ccd-risk">
+                        <header class="sg-ccd-card-head sg-ccd-card-head--row">
+                            <h2>위험군 현황</h2>
+                            <div class="sg-ccd-risk-tools">
+                                <label class="sg-ccd-select">
+                                    <span class="sr-only">지역</span>
+                                    <select>
+                                        <option>전체 지역</option>
+                                        <option>정선읍</option>
+                                        <option>고한읍</option>
+                                        <option>사북읍</option>
+                                    </select>
+                                </label>
+                                <button type="button" class="sg-ccd-excel"><i class="fas fa-file-excel" aria-hidden="true"></i> 엑셀</button>
+                            </div>
+                        </header>
+
+                        <div class="sg-ccd-tabs" role="tablist" data-ccd-risk-tabs>
+                            <button type="button" class="is-active" data-risk-tab="all" role="tab" aria-selected="true">전체 <em>@cntRiskAll</em></button>
+                            <button type="button" data-risk-tab="danger" role="tab" aria-selected="false">위험 <em>@cntDanger</em></button>
+                            <button type="button" data-risk-tab="caution" role="tab" aria-selected="false">주의 <em>@cntCaution</em></button>
+                            <button type="button" data-risk-tab="watch" role="tab" aria-selected="false">관심 <em>@cntWatch</em></button>
+                        </div>
+
+                        <div class="sg-ccd-table-wrap">
+                            <table class="sg-ccd-table">
+                                <thead>
+                                    <tr>
+                                        <th>위험도</th>
+                                        <th>대상자 정보</th>
+                                        <th>최근 통화</th>
+                                        <th>AI 분석 요약</th>
+                                        <th>관리</th>
+                                    </tr>
+                                </thead>
+                                <tbody data-ccd-risk-body>
+                                    @foreach (var u in riskUsers)
+                                    {
+                                        var photo = avatarUrl(u.PhotoUrl, "sm");
+                                        var key = riskKey(u);
+                                        var label = riskLabel(u);
+                                        var tone = aiTone(u);
+                                        <tr data-risk-row="@key">
+                                            <td><span class="sg-ccd-level sg-ccd-level--@key">@label</span></td>
+                                            <td>
+                                                <div class="sg-ccd-who">
+                                                    <img src="@Url.Content("~" + photo)" alt="" width="40" height="40" loading="lazy" decoding="async" />
+                                                    <div>
+                                                        <strong>@u.Name <em>(@(u.Age)세)</em></strong>
+                                                        <small>@u.Town · @u.PhoneMasked</small>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <strong>@u.LastCallAt.ToString("HH:mm")</strong>
+                                                <small>@callDur(u.Id)</small>
+                                            </td>
+                                            <td>
+                                                <span class="sg-ccd-ai-sum @tone">@u.RiskReason</span>
+                                                <small>@u.LastCallResult</small>
+                                            </td>
+                                            <td>
+                                                <a href="@Url.Action("CareCallDetail", "Home", new { id = u.Id })" class="sg-ccd-detail-link">상세보기</a>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                        <button type="button" class="sg-ccd-more" data-ccd-more>더보기 <i class="fas fa-chevron-down" aria-hidden="true"></i></button>
+                    </article>
+                </section>
+
+                @* —— 우: 분석 —— *@
+                <section class="sg-ccd-col sg-ccd-col--analytics" id="analytics">
+                    <article class="sg-ccd-card sg-ccd-analytics">
+                        <header class="sg-ccd-card-head">
+                            <h2>건강 · 감정 분석</h2>
+                        </header>
+
+                        <div class="sg-ccd-charts">
+                            <div class="sg-ccd-donut-wrap">
+                                <p class="sg-ccd-chart-label">감정 상태 분포</p>
+                                <div class="sg-ccd-donut" style="--p-stable:@emoStable; --p-caution:@emoCaution; --p-risk:@emoRisk;">
+                                    <svg viewBox="0 0 36 36" aria-hidden="true">
+                                        <circle class="sg-ccd-donut-bg" cx="18" cy="18" r="15.9"></circle>
+                                        <circle class="sg-ccd-donut-seg is-stable" cx="18" cy="18" r="15.9"
+                                                stroke-dasharray="@emoStable @(100 - emoStable)" stroke-dashoffset="25"></circle>
+                                        <circle class="sg-ccd-donut-seg is-caution" cx="18" cy="18" r="15.9"
+                                                stroke-dasharray="@emoCaution @(100 - emoCaution)" stroke-dashoffset="@(25 - emoStable)"></circle>
+                                        <circle class="sg-ccd-donut-seg is-risk" cx="18" cy="18" r="15.9"
+                                                stroke-dasharray="@emoRisk @(100 - emoRisk)" stroke-dashoffset="@(25 - emoStable - emoCaution)"></circle>
+                                    </svg>
+                                    <div class="sg-ccd-donut-center">
+                                        <strong>@demoTotal.ToString("N0")</strong>
+                                        <small>대상</small>
+                                    </div>
+                                </div>
+                                <ul class="sg-ccd-legend">
+                                    <li><i class="is-stable"></i> 안정 @emoStable%</li>
+                                    <li><i class="is-caution"></i> 주의 @emoCaution%</li>
+                                    <li><i class="is-risk"></i> 위험 @emoRisk%</li>
+                                </ul>
+                            </div>
+
+                            <div class="sg-ccd-line-wrap">
+                                <p class="sg-ccd-chart-label">최근 7일 감정 추이</p>
+                                <svg class="sg-ccd-line" viewBox="0 0 280 120" role="img" aria-label="7일 감정 추이 그래프">
+                                    <g class="sg-ccd-line-grid" aria-hidden="true">
+                                        <line x1="28" y1="10" x2="28" y2="95"></line>
+                                        <line x1="28" y1="95" x2="270" y2="95"></line>
+                                        <line x1="28" y1="35" x2="270" y2="35" stroke-dasharray="3 3"></line>
+                                        <line x1="28" y1="65" x2="270" y2="65" stroke-dasharray="3 3"></line>
+                                    </g>
+                                    <polyline class="is-stable" fill="none" points="40,42 80,38 120,45 160,40 200,36 240,40 260,34"></polyline>
+                                    <polyline class="is-caution" fill="none" points="40,70 80,68 120,62 160,66 200,72 240,68 260,74"></polyline>
+                                    <polyline class="is-risk" fill="none" points="40,88 80,86 120,84 160,80 200,82 240,78 260,76"></polyline>
+                                    <g class="sg-ccd-line-labels" aria-hidden="true">
+                                        <text x="40" y="110">D-6</text>
+                                        <text x="80" y="110">D-5</text>
+                                        <text x="120" y="110">D-4</text>
+                                        <text x="160" y="110">D-3</text>
+                                        <text x="200" y="110">D-2</text>
+                                        <text x="240" y="110">D-1</text>
+                                        <text x="260" y="110">오늘</text>
+                                    </g>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <p class="sg-ccd-chart-label">주요 건강 지표 <small>(7일 평균)</small></p>
+                        <ul class="sg-ccd-kpi">
+                            <li>
+                                <span>수면 시간</span>
+                                <strong>6.2<small>시간</small></strong>
+                                <em class="is-down">▼ 0.4</em>
+                            </li>
+                            <li>
+                                <span>활동량</span>
+                                <strong>2,345<small>걸음</small></strong>
+                                <em class="is-down">▼ 12%</em>
+                            </li>
+                            <li>
+                                <span>통화 시간</span>
+                                <strong>4.8<small>분</small></strong>
+                                <em class="is-up">▲ 0.6</em>
+                            </li>
+                            <li>
+                                <span>대화량</span>
+                                <strong>182<small>어절</small></strong>
+                                <em class="is-down">▼ 8%</em>
+                            </li>
+                        </ul>
+                    </article>
+
+                    <article class="sg-ccd-card sg-ccd-predict">
+                        <header class="sg-ccd-card-head">
+                            <h2>AI 위험 예측</h2>
+                        </header>
+                        <div class="sg-ccd-predict-body">
+                            <div class="sg-ccd-predict-stat">
+                                <span>예측 위험 대상</span>
+                                <strong>@cntRiskAll<small>명</small></strong>
+                            </div>
+                            <div class="sg-ccd-predict-acc">
+                                <div class="sg-ccd-predict-acc-row">
+                                    <span>예측 정확도</span>
+                                    <strong>92.3%</strong>
+                                </div>
+                                <div class="sg-ccd-progress" aria-hidden="true"><i style="width:92.3%"></i></div>
+                            </div>
+                            <a href="@Url.Action("CareCall", "Home", new { filter = "risk" })" class="sg-ccd-predict-btn">상세 보기</a>
+                        </div>
+                    </article>
+                </section>
+            </div>
+
+            <footer class="sg-ccd-footer">
+                © @(DateTime.Now.Year) 행복시 AI 안부확인 케어콜 · 데모 모니터링
+            </footer>
+        </main>
+    </div>
+</div>
+
+@section scripts {
+<script>
+(function () {
+    var root = document.querySelector("[data-sg-ccd]");
+    if (!root) return;
+
+    var timerEl = root.querySelector("[data-ccd-timer]");
+    if (timerEl) {
+        var sec = 2 * 60 + 35;
+        setInterval(function () {
+            sec += 1;
+            var m = Math.floor(sec / 60);
+            var s = sec % 60;
+            timerEl.textContent = (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+        }, 1000);
+    }
+
+    var endBtn = root.querySelector("[data-ccd-end-call]");
+    if (endBtn) {
+        endBtn.addEventListener("click", function () {
+            endBtn.textContent = "통화가 종료되었습니다";
+            endBtn.disabled = true;
+            endBtn.classList.add("is-done");
+            var status = root.querySelector(".sg-ccd-live-status");
+            if (status) status.innerHTML = '<i class="fas fa-phone-slash" aria-hidden="true"></i> 통화 종료';
+        });
+    }
+
+    var tabs = root.querySelectorAll("[data-ccd-risk-tabs] [data-risk-tab]");
+    var rows = root.querySelectorAll("[data-ccd-risk-body] [data-risk-row]");
+    tabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+            var key = tab.getAttribute("data-risk-tab");
+            tabs.forEach(function (t) {
+                var on = t === tab;
+                t.classList.toggle("is-active", on);
+                t.setAttribute("aria-selected", on ? "true" : "false");
+            });
+            rows.forEach(function (row) {
+                var show = key === "all" || row.getAttribute("data-risk-row") === key;
+                row.hidden = !show;
+            });
+        });
+    });
+
+    var more = root.querySelector("[data-ccd-more]");
+    if (more) {
+        more.addEventListener("click", function () {
+            root.querySelector(".sg-ccd-table-wrap").classList.toggle("is-expanded");
+            more.classList.toggle("is-open");
+        });
+    }
+
+    var toggle = root.querySelector("[data-ccd-nav-toggle]");
+    var sidebar = root.querySelector("[data-ccd-sidebar]");
+    if (toggle && sidebar) {
+        function closeSidebar() {
+            sidebar.classList.remove("is-open");
+            toggle.setAttribute("aria-expanded", "false");
+        }
+        function openSidebar() {
+            sidebar.classList.add("is-open");
+            toggle.setAttribute("aria-expanded", "true");
+        }
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.addEventListener("click", function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            if (sidebar.classList.contains("is-open")) closeSidebar();
+            else openSidebar();
+        });
+        document.addEventListener("click", function (e) {
+            if (!sidebar.classList.contains("is-open")) return;
+            if (sidebar.contains(e.target) || toggle.contains(e.target)) return;
+            closeSidebar();
+        });
+        document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape") closeSidebar();
+        });
+    }
+})();
+</script>
+}

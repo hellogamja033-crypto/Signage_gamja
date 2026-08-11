@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ko" class="sg-ccd-root">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@(ViewBag.Title ?? "AI 케어콜 모니터링")</title>
+    <link rel="icon" type="image/png" sizes="48x48" href="@Url.Content("~/assets/img/favicon.png")?v=20260730b" />
+    <link rel="icon" type="image/png" sizes="32x32" href="@Url.Content("~/assets/img/favicon-32.png")?v=20260730b" />
+    <link rel="shortcut icon" type="image/png" href="@Url.Content("~/assets/img/favicon.png")?v=20260730b" />
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com" />
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" crossorigin="anonymous" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" crossorigin="anonymous" /></noscript>
+    <link href="~/assets/css/signage-carecall-dashboard.css" rel="stylesheet" />
+    @RenderSection("styles", required: false)
+    @RenderSection("head", required: false)
+</head>
+<body>
+    @RenderBody()
+    @RenderSection("scripts", required: false)
+</body>
+</html>

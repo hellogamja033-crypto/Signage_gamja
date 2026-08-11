@@ -13,272 +13,694 @@
         <div class="sg-home-header-inner">
             <a href="@Url.Action("Index", "Home")" class="sg-home-brand" aria-describedby="sg_home_brand_tip sg_home_brand_toast">
                 <img src="@appIconUrl" alt="주식회사 GAMJA TREE" class="sg-home-brand-logo" width="160" height="160" />
-                <span class="sg-home-brand-tag" id="sg_home_brand_tip" role="tooltip">
-                    <span class="sg-home-brand-tag-line">여성기업 수의계약(최대 5천만 원) 및 나라장터 등록으로</span>
-                    <span class="sg-home-brand-tag-line">입증된 정선 맞춤형 스마트 솔루션</span>
+                <span class="sg-home-brand-tag" id="sg_home_brand_tip">
+                    <span class="sg-home-brand-tag-line">여성기업수의계약</span>
+                    <span class="sg-home-brand-tag-line">나라장터 등록</span>
+                    <span class="sg-home-brand-tag-line">정선의 맞춤형 솔루션</span>
                 </span>
             </a>
             <nav class="sg-home-nav">
-                <a href="#overview" class="sg-home-nav-link">개요</a>
-                <div class="sg-home-nav-dropdown" data-sg-dropdown>
-                    <button type="button" class="sg-home-nav-link sg-home-nav-dropdown-toggle" aria-expanded="false" aria-haspopup="true">
-                        솔루션 <i class="fas fa-chevron-down" aria-hidden="true"></i>
-                    </button>
-                    <div class="sg-home-nav-dropdown-menu sg-home-nav-dropdown-menu--wide" role="menu">
-                        <a href="@Url.Action("Solutions", "Home")#dust" class="sg-home-nav-dropdown-item" role="menuitem">미세먼지현황판</a>
-                        <a href="@Url.Action("Solutions", "Home")#mall" class="sg-home-nav-dropdown-item" role="menuitem">쇼핑몰안내</a>
-                        <a href="@Url.Action("Solutions", "Home")#building" class="sg-home-nav-dropdown-item" role="menuitem">건물안내</a>
-                        <a href="@Url.Action("Solutions", "Home")#banner" class="sg-home-nav-dropdown-item" role="menuitem">전자현수막</a>
-                        <a href="@Url.Action("Solutions", "Home")#lecture" class="sg-home-nav-dropdown-item" role="menuitem">강의실·회의실 안내</a>
-                        <a href="@Url.Action("Solutions", "Home")#led" class="sg-home-nav-dropdown-item" role="menuitem">LED전광판</a>
-                        <a href="@Url.Action("Solutions", "Home")" class="sg-home-nav-dropdown-item" role="menuitem">전체 솔루션 보기</a>
+                <div class="sg-home-nav-links">
+                    <a href="#overview" class="sg-home-nav-link">개요</a>
+                    <div class="sg-home-nav-dropdown" data-sg-dropdown>
+                        <button type="button" class="sg-home-nav-link sg-home-nav-dropdown-toggle" aria-expanded="false" aria-haspopup="true">
+                            솔루션 <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                        </button>
+                        <div class="sg-home-nav-dropdown-menu sg-home-nav-dropdown-menu--wide" role="menu">
+                            <a href="#carecall" class="sg-home-nav-dropdown-item" role="menuitem">AI 케어콜</a>
+                            <a href="#weather" class="sg-home-nav-dropdown-item" role="menuitem">실시간기상</a>
+                            <a href="#sol-health" class="sg-home-nav-dropdown-item" role="menuitem">건강알림</a>
+                            <a href="#sol-disaster" class="sg-home-nav-dropdown-item" role="menuitem">산불</a>
+                            <a href="#sol-notice" class="sg-home-nav-dropdown-item" role="menuitem">공고알림</a>
+                            <a href="#events" class="sg-home-nav-dropdown-item" role="menuitem">행사 지역</a>
+                            <a href="#sol-disaster" class="sg-home-nav-dropdown-item" role="menuitem">재난및 긴급</a>
+                        </div>
                     </div>
-                </div>
-                <div class="sg-home-nav-dropdown" data-sg-dropdown>
-                    <button type="button" class="sg-home-nav-link sg-home-nav-dropdown-toggle" aria-expanded="false" aria-haspopup="true">
-                        제품 <i class="fas fa-chevron-down" aria-hidden="true"></i>
-                    </button>
-                    <div class="sg-home-nav-dropdown-menu" role="menu">
-                        <a href="#products" class="sg-home-nav-dropdown-item" role="menuitem" data-product-cat="투명OLED">투명OLED</a>
-                        <a href="#products" class="sg-home-nav-dropdown-item" role="menuitem" data-product-cat="비디오월">비디오월</a>
-                        <a href="#products" class="sg-home-nav-dropdown-item" role="menuitem" data-product-cat="옥외용">옥외용</a>
-                        <a href="#products" class="sg-home-nav-dropdown-item" role="menuitem" data-product-cat="키오스크">키오스크</a>
-                        <a href="#products" class="sg-home-nav-dropdown-item" role="menuitem" data-product-cat="모니터">모니터</a>
-                        <a href="#products" class="sg-home-nav-dropdown-item" role="menuitem" data-product-cat="LED전광판">LED전광판</a>
+                    <div class="sg-home-nav-dropdown" data-sg-dropdown>
+                        <button type="button" class="sg-home-nav-link sg-home-nav-dropdown-toggle" aria-expanded="false" aria-haspopup="true">
+                            제품 <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                        </button>
+                        <div class="sg-home-nav-dropdown-menu" role="menu">
+                            <a href="#products" class="sg-home-nav-dropdown-item" role="menuitem" data-product-cat="투명OLED">투명OLED</a>
+                            <a href="#products" class="sg-home-nav-dropdown-item" role="menuitem" data-product-cat="비디오월">비디오월</a>
+                            <a href="#products" class="sg-home-nav-dropdown-item" role="menuitem" data-product-cat="옥외용">옥외용</a>
+                            <a href="#products" class="sg-home-nav-dropdown-item" role="menuitem" data-product-cat="키오스크">키오스크</a>
+                            <a href="#products" class="sg-home-nav-dropdown-item" role="menuitem" data-product-cat="모니터">모니터</a>
+                            <a href="#products" class="sg-home-nav-dropdown-item" role="menuitem" data-product-cat="LED전광판">LED전광판</a>
+                        </div>
                     </div>
+                    <a href="#contact" class="sg-home-nav-link">대여문의</a>
                 </div>
-                <a href="#contact" class="sg-home-nav-link">대여문의</a>
-                <a href="#contact" class="sg-home-nav-link">샘플보기</a>
-                <a href="@Url.Content("~/Auth/Login")" class="sg-home-btn sg-home-btn--outline">관리자 로그인</a>
-                <div class="sg-home-nav-dropdown sg-home-cta-dropdown" data-sg-dropdown>
-                    <button type="button" class="sg-home-btn sg-home-btn--primary sg-home-nav-dropdown-toggle sg-home-cta-dropdown-toggle" aria-expanded="false" aria-haspopup="true" aria-controls="sg_cta_dropdown_menu">
-                        무료 시연 신청 <i class="fas fa-chevron-down" aria-hidden="true"></i>
-                    </button>
-                    <div id="sg_cta_dropdown_menu" class="sg-home-nav-dropdown-menu sg-home-cta-dropdown-menu" role="menu" aria-label="무료 시연 신청 안내">
-                        <p class="sg-home-cta-dropdown-label" role="presentation">신청 후 진행 순서</p>
-                        <ul class="sg-home-cta-dropdown-list">
-                            <li role="none">
-                                <a href="#contact" class="sg-home-cta-dropdown-item" role="menuitem">
-                                    <span class="sg-home-cta-dropdown-num" aria-hidden="true">1</span>
-                                    <span class="sg-home-cta-dropdown-text">
-                                        <strong>담당자 상담</strong>
-                                        <small>10분 ~ 20분</small>
-                                    </span>
-                                </a>
-                            </li>
-                            <li role="none">
-                                <a href="#contact" class="sg-home-cta-dropdown-item" role="menuitem">
-                                    <span class="sg-home-cta-dropdown-num" aria-hidden="true">2</span>
-                                    <span class="sg-home-cta-dropdown-text">
-                                        <strong>기관 맞춤 화면 제작</strong>
-                                        <small>2일 ~ 3일</small>
-                                    </span>
-                                </a>
-                            </li>
-                            <li role="none">
-                                <a href="#contact" class="sg-home-cta-dropdown-item" role="menuitem">
-                                    <span class="sg-home-cta-dropdown-num" aria-hidden="true">3</span>
-                                    <span class="sg-home-cta-dropdown-text">
-                                        <strong>온라인 또는 방문 시연</strong>
-                                        <small>30분 ~ 60분</small>
-                                    </span>
-                                </a>
-                            </li>
-                            <li role="none">
-                                <a href="#contact" class="sg-home-cta-dropdown-item" role="menuitem">
-                                    <span class="sg-home-cta-dropdown-num" aria-hidden="true">4</span>
-                                    <span class="sg-home-cta-dropdown-text">
-                                        <strong>견적 및 도입 제안</strong>
-                                        <small>맞춤 제안서 안내</small>
-                                    </span>
-                                </a>
-                            </li>
-                        </ul>
-                        <div class="sg-home-cta-dropdown-gap" role="separator" aria-hidden="true"></div>
-                        <a href="#contact" class="sg-home-btn sg-home-btn--primary sg-home-cta-dropdown-demo" role="menuitem">정선군 전용 데모 무료 제작</a>
+                <div class="sg-home-nav-actions">
+                    <a href="@Url.Content("~/Auth/Login")" class="sg-home-btn sg-home-btn--outline">관리자 로그인</a>
+                    <div class="sg-home-nav-dropdown sg-home-cta-dropdown" data-sg-dropdown>
+                        <button type="button" class="sg-home-btn sg-home-btn--primary sg-home-nav-dropdown-toggle sg-home-cta-dropdown-toggle" aria-expanded="false" aria-haspopup="true" aria-controls="sg_cta_dropdown_menu">
+                            무료 시연 신청 <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                        </button>
+                        <div id="sg_cta_dropdown_menu" class="sg-home-nav-dropdown-menu sg-home-cta-dropdown-menu" role="menu" aria-label="무료 시연 신청 안내">
+                            <p class="sg-home-cta-dropdown-label" role="presentation">신청 후 진행 순서</p>
+                            <ul class="sg-home-cta-dropdown-list">
+                                <li role="none">
+                                    <a href="#contact" class="sg-home-cta-dropdown-item" role="menuitem">
+                                        <span class="sg-home-cta-dropdown-num" aria-hidden="true">1</span>
+                                        <span class="sg-home-cta-dropdown-text">
+                                            <strong>담당자 상담</strong>
+                                            <small>10분 ~ 20분</small>
+                                        </span>
+                                    </a>
+                                </li>
+                                <li role="none">
+                                    <a href="#contact" class="sg-home-cta-dropdown-item" role="menuitem">
+                                        <span class="sg-home-cta-dropdown-num" aria-hidden="true">2</span>
+                                        <span class="sg-home-cta-dropdown-text">
+                                            <strong>기관 맞춤 화면 제작</strong>
+                                            <small>2일 ~ 3일</small>
+                                        </span>
+                                    </a>
+                                </li>
+                                <li role="none">
+                                    <a href="#contact" class="sg-home-cta-dropdown-item" role="menuitem">
+                                        <span class="sg-home-cta-dropdown-num" aria-hidden="true">3</span>
+                                        <span class="sg-home-cta-dropdown-text">
+                                            <strong>온라인 또는 방문 시연</strong>
+                                            <small>30분 ~ 60분</small>
+                                        </span>
+                                    </a>
+                                </li>
+                                <li role="none">
+                                    <a href="#contact" class="sg-home-cta-dropdown-item" role="menuitem">
+                                        <span class="sg-home-cta-dropdown-num" aria-hidden="true">4</span>
+                                        <span class="sg-home-cta-dropdown-text">
+                                            <strong>견적 및 도입 제안</strong>
+                                            <small>맞춤 제안서 안내</small>
+                                        </span>
+                                    </a>
+                                </li>
+                            </ul>
+                            <div class="sg-home-cta-dropdown-gap" role="separator" aria-hidden="true"></div>
+                            <a href="#contact" class="sg-home-btn sg-home-btn--primary sg-home-cta-dropdown-demo" role="menuitem">정선군 전용 데모 무료 제작</a>
+                        </div>
                     </div>
                 </div>
             </nav>
         </div>
     </header>
 
-    <section class="sg-home-kv" id="overview">
-        <div class="sg-home-wrap sg-home-kv-frame">
-            <picture class="sg-home-kv-bg">
-                <img src="@Url.Content("~/assets/img/home-kv-jeongseon.png")" alt="정선 디지털 사이니지 · 노인복지 행정 간소화" />
-            </picture>
-            <div class="sg-home-kv-panel">
-                <div class="sg-home-kv-heading">
-                    <p class="sg-home-kv-badge">여성기업 구매 실적</p>
-                    <h1 class="sg-home-kv-title">AI스마트 복지</h1>
+    <section class="sg-home-block sg-carecall-stage" id="carecall">
+        @{
+            var cc = ViewBag.CareCallPreview as GF_Admin.ViewModels.CareCallListViewModel;
+            var ccListUrl = Url.Action("CareCall", "Home");
+            var ccTop = cc != null ? cc.TopRisk.Take(3).ToList() : new List<GF_Admin.ViewModels.CareCallUserRow>();
+            var ccFocus = ccTop.FirstOrDefault();
+            var ccFocusDetail = ccFocus != null ? Url.Action("CareCallDetail", "Home", new { id = ccFocus.Id }) : ccListUrl;
+            var ccTotal = cc != null ? cc.TotalCount : 50;
+            var ccDone = cc != null ? cc.CompletedCount : 38;
+            var ccMute = cc != null ? cc.NoResponseCount : 6;
+            var ccRisk = cc != null ? cc.RiskCount : 4;
+            var ccUrgent = cc != null ? cc.UrgentCount : 2;
+            var ccDateLabel = cc != null ? cc.Today.ToString("M월 d일") : DateTime.Today.ToString("M월 d일");
+            var ccFocusName = ccFocus != null ? ccFocus.Name : "김○○";
+            var ccFocusReason = ccFocus != null ? ccFocus.RiskReason : "최근 전화 미응답";
+            var ccFocusStatus = ccFocus != null ? ccFocus.StatusLabel : "긴급확인";
+            var ccFocusScore = ccFocus != null ? ccFocus.RiskScore : 98;
+            var ccFocusTown = ccFocus != null ? ccFocus.Town : "정선읍";
+            var ccFocusPhotoRaw = ccFocus != null && !string.IsNullOrEmpty(ccFocus.PhotoUrl)
+                ? ccFocus.PhotoUrl
+                : "/assets/img/carecall-elder-f.jpg";
+            if (ccFocusPhotoRaw.EndsWith("-sm.jpg") || ccFocusPhotoRaw.EndsWith("-md.jpg"))
+            {
+                ccFocusPhotoRaw = ccFocusPhotoRaw.Substring(0, ccFocusPhotoRaw.Length - 7) + ".jpg";
+            }
+            if (ccFocusPhotoRaw.EndsWith(".jpg"))
+            {
+                ccFocusPhotoRaw = ccFocusPhotoRaw.Substring(0, ccFocusPhotoRaw.Length - 4) + "-md.jpg";
+            }
+            var ccFocusPhoto = Url.Content("~" + ccFocusPhotoRaw);
+            Func<string, string> ccAvatarSm = (photo) =>
+            {
+                var p = string.IsNullOrEmpty(photo) ? "/assets/img/carecall-elder-f.jpg" : photo;
+                if (p.EndsWith("-sm.jpg") || p.EndsWith("-md.jpg"))
+                {
+                    p = p.Substring(0, p.Length - 7) + ".jpg";
+                }
+                if (p.EndsWith(".jpg"))
+                {
+                    p = p.Substring(0, p.Length - 4) + "-sm.jpg";
+                }
+                return Url.Content("~" + p);
+            };
+        }
+        <div class="sg-home-wrap sg-carecall-stage-inner">
+            <div class="sg-carecall-stage-copy">
+                <p class="sg-carecall-stage-brand"><i class="fas fa-headset" aria-hidden="true"></i> AI 케어콜</p>
+                <h2 class="sg-carecall-stage-title">도움이 급한 어르신부터<br>먼저 찾아갑니다</h2>
+                <p class="sg-carecall-stage-lead">AI가 매일 안부를 묻고, 위험군·긴급 대상만 우선순위로 보여 줍니다.</p>
+                <div class="sg-carecall-stage-cta">
+                    <a href="@ccListUrl" class="sg-home-btn sg-home-btn--primary sg-home-btn--lg">오늘 현황 열기</a>
+                    <a href="@ccFocusDetail" class="sg-home-btn sg-home-btn--hollow">1위 상세 보기</a>
                 </div>
-                <ul class="sg-home-kv-points">
-                    <li>빠르게 수의계약 도입</li>
-                    <li>강원 지역 맞춤형 AI고령 친화 플랫폼</li>
-                </ul>
-                <div class="sg-home-kv-actions">
-                    <a href="@cmsTrialUrl" class="sg-home-btn sg-home-btn--primary sg-home-btn--lg sg-home-kv-cta">
-                        <i class="fas fa-star" aria-hidden="true"></i>
-                        <span>지금 스마트 안부콜 도입하고<br />복지 평가 접수 올리기</span>
-                    </a>
+            </div>
+
+            <a href="@ccListUrl" class="sg-carecall-spotlight" aria-label="AI 케어콜 관리자 현황 열기">
+                <div class="sg-carecall-admin-chrome" aria-hidden="true">
+                    <span class="sg-carecall-admin-dots"><i></i><i></i><i></i></span>
+                    <span class="sg-carecall-admin-title"><i class="fas fa-headset"></i> AI 케어콜 관리자</span>
+                    <span class="sg-carecall-admin-live"><i class="fas fa-circle"></i> LIVE</span>
+                    <span class="sg-carecall-admin-open"><i class="fas fa-external-link-alt"></i> 현황 열기</span>
                 </div>
-                <p class="sg-home-kv-desc sg-home-kv-desc--sub">지역 복지만족도 up</p>
+                <div class="sg-carecall-spotlight-body">
+                    <div class="sg-carecall-spotlight-focus">
+                        <div class="sg-carecall-spotlight-focus-photo" aria-hidden="true" style="background-image:url('@ccFocusPhoto')"></div>
+                        <div class="sg-carecall-spotlight-focus-top">
+                            <span class="sg-carecall-spotlight-badge">@ccFocusStatus</span>
+                            <span class="sg-carecall-spotlight-date">@ccDateLabel · 우선 방문</span>
+                        </div>
+                        <p class="sg-carecall-spotlight-name">@ccFocusName</p>
+                        <p class="sg-carecall-spotlight-meta">@ccFocusTown · 위험도 <strong>@ccFocusScore</strong></p>
+                        <p class="sg-carecall-spotlight-reason">@ccFocusReason</p>
+                        <ol class="sg-carecall-spotlight-trend" aria-label="최근 상태 변화">
+                            <li>2월 양호</li>
+                            <li>3월 우울</li>
+                            <li>4월 식사↓</li>
+                            <li class="is-alert">5월 @ccFocusReason</li>
+                        </ol>
+                        <span class="sg-carecall-spotlight-go">지금 바로 확인 <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+                    </div>
+                    <div class="sg-carecall-spotlight-side">
+                        <ul class="sg-carecall-spotlight-metrics" aria-label="오늘 안부콜 현황">
+                            <li><span>완료</span><strong>@ccDone</strong></li>
+                            <li><span>미응답</span><strong>@ccMute</strong></li>
+                            <li class="is-warn"><span>위험군</span><strong>@ccRisk</strong></li>
+                            <li class="is-alert"><span>긴급</span><strong>@ccUrgent</strong></li>
+                        </ul>
+                        <div class="sg-carecall-spotlight-rank">
+                            <p>위험도 순위</p>
+                            <ol>
+                                @if (ccTop.Count > 0)
+                                {
+                                    var rank = 1;
+                                    foreach (var u in ccTop)
+                                    {
+                                        <li class="@(rank == 1 ? "is-top" : "")">
+                                            <em>@rank</em>
+                                            <span>
+                                                <strong>@u.Name</strong>
+                                                <small>@u.RiskReason</small>
+                                            </span>
+                                        </li>
+                                        rank++;
+                                    }
+                                }
+                                else
+                                {
+                                    <li class="is-top"><em>1</em><span><strong>김○○</strong><small>최근 전화 미응답</small></span></li>
+                                    <li><em>2</em><span><strong>이○○</strong><small>식사 못함 + 어지러움</small></span></li>
+                                    <li><em>3</em><span><strong>박○○</strong><small>식사감소</small></span></li>
+                                }
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="sg-home-wrap sg-carecall">
+            <div class="sg-carecall-pitch">
+
+                @{
+                    var effUsers = cc != null ? cc.Users : new List<GF_Admin.ViewModels.CareCallUserRow>();
+                    var effBeforeUsers = effUsers.OrderBy(u => u.Id).Take(20).ToList();
+                    var effAiUsers = effUsers
+                        .Where(u => u.Status == "urgent" || u.Status == "risk" || u.Status == "no_response")
+                        .OrderByDescending(u => u.RiskScore)
+                        .Take(12)
+                        .ToList();
+                    if (effAiUsers.Count == 0)
+                    {
+                        effAiUsers = effUsers.OrderByDescending(u => u.RiskScore).Take(12).ToList();
+                    }
+                    var effResultUsers = effAiUsers.Take(8).ToList();
+                }
+                <div class="sg-carecall-split sg-carecall-split--solo" data-sg-efficiency>
+                    <article class="sg-eff">
+                        <header class="sg-eff-head">
+                            <p class="sg-eff-kicker"><i class="fas fa-magic" aria-hidden="true"></i> 스마트 선별</p>
+                            <h3 class="sg-eff-title">방문은 줄이고, 위기는 먼저</h3>
+                            <p class="sg-eff-lead">AI가 위험군을 골라 주면, 같은 인력으로도 더 빠른 돌봄이 가능합니다.</p>
+                        </header>
+
+                        <div class="sg-eff-tabs" role="tablist" aria-label="돌봄 효율 시나리오">
+                            <button type="button" class="sg-eff-tab is-active" data-eff="before" role="tab" aria-selected="true" aria-pressed="true">
+                                <span class="sg-eff-tab-ico" aria-hidden="true"><i class="fas fa-users"></i></span>
+                                <span class="sg-eff-tab-copy">
+                                    <strong>기존</strong>
+                                    <small>전원 방문</small>
+                                </span>
+                            </button>
+                            <button type="button" class="sg-eff-tab is-ai" data-eff="ai" role="tab" aria-selected="false" aria-pressed="false">
+                                <span class="sg-eff-tab-ico" aria-hidden="true"><i class="fas fa-brain"></i></span>
+                                <span class="sg-eff-tab-copy">
+                                    <strong>AI 우선</strong>
+                                    <small>위험군 선별</small>
+                                </span>
+                            </button>
+                            <button type="button" class="sg-eff-tab is-result" data-eff="result" role="tab" aria-selected="false" aria-pressed="false">
+                                <span class="sg-eff-tab-ico" aria-hidden="true"><i class="fas fa-chart-line"></i></span>
+                                <span class="sg-eff-tab-copy">
+                                    <strong>효과</strong>
+                                    <small>인력 효율</small>
+                                </span>
+                            </button>
+                        </div>
+
+                        <div class="sg-eff-stage" data-eff-panel aria-live="polite">
+                            <div class="sg-eff-pane is-active" data-eff-detail="before">
+                                <div class="sg-eff-hero sg-eff-hero--before">
+                                    <div class="sg-eff-hero-metric">
+                                        <span class="sg-eff-hero-label">방문 대상</span>
+                                        <strong class="sg-eff-hero-num">100<span>명</span></strong>
+                                        <em>위험도 구분 없이 전수 방문</em>
+                                    </div>
+                                    <p class="sg-eff-hero-note">이동·대기 시간이 길고, 급한 어르신을 놓치기 쉽습니다.</p>
+                                </div>
+                                <div class="sg-eff-people">
+                                    <p class="sg-eff-people-label">전수 방문 예시 · @(effBeforeUsers.Count)명</p>
+                                    <ul class="sg-eff-people-grid">
+                                        @foreach (var u in effBeforeUsers)
+                                        {
+                                            <li>
+                                                <a href="@Url.Action("CareCallDetail", "Home", new { id = u.Id })" class="sg-eff-person">
+                                                    <img class="sg-eff-avatar" src="@ccAvatarSm(u.PhotoUrl)" alt="" width="40" height="40" loading="lazy" decoding="async" />
+                                                    <span>
+                                                        <strong>@u.Name</strong>
+                                                        <small>@u.Town · @(u.Age)세</small>
+                                                    </span>
+                                                </a>
+                                            </li>
+                                        }
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="sg-eff-pane" data-eff-detail="ai" hidden>
+                                <div class="sg-eff-hero sg-eff-hero--ai">
+                                    <div class="sg-eff-hero-metric">
+                                        <span class="sg-eff-hero-label">우선 방문</span>
+                                        <strong class="sg-eff-hero-num">@(effAiUsers.Count)<span>명</span></strong>
+                                        <em>AI 위험도 점수로 자동 선별</em>
+                                    </div>
+                                    <p class="sg-eff-hero-note">미응답·긴급을 먼저 보여 주어, 도움이 시급한 분부터 찾아갑니다.</p>
+                                </div>
+                                <div class="sg-eff-people">
+                                    <p class="sg-eff-people-label">우선 방문 위험군 · @(effAiUsers.Count)명</p>
+                                    <ul class="sg-eff-people-grid">
+                                        @{ var aiRank = 1; }
+                                        @foreach (var u in effAiUsers)
+                                        {
+                                            <li>
+                                                <a href="@Url.Action("CareCallDetail", "Home", new { id = u.Id })" class="sg-eff-person @(aiRank == 1 ? "is-top" : null)">
+                                                    <span class="sg-eff-rank">@aiRank</span>
+                                                    <img class="sg-eff-avatar" src="@ccAvatarSm(u.PhotoUrl)" alt="" width="40" height="40" loading="lazy" decoding="async" />
+                                                    <span>
+                                                        <strong>@u.Name</strong>
+                                                        <small>@u.RiskReason</small>
+                                                    </span>
+                                                </a>
+                                            </li>
+                                            aiRank++;
+                                        }
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="sg-eff-pane" data-eff-detail="result" hidden>
+                                <div class="sg-eff-hero sg-eff-hero--result">
+                                    <div class="sg-eff-hero-metric">
+                                        <span class="sg-eff-hero-label">대응 밀도</span>
+                                        <strong class="sg-eff-hero-num sg-eff-hero-num--icon" aria-label="상승"><i class="fas fa-chart-line" aria-hidden="true"></i></strong>
+                                        <em>같은 인력 · 더 빠른 위기 대응</em>
+                                    </div>
+                                    <p class="sg-eff-hero-note">전수 방문 부담은 줄이고, 위기 어르신에게 더 빨리 다가갑니다.</p>
+                                </div>
+                                <div class="sg-eff-people">
+                                    <p class="sg-eff-people-label">우선 대응 내역 · @(effResultUsers.Count)명</p>
+                                    <ul class="sg-eff-people-grid">
+                                        @{ var resultRank = 1; }
+                                        @foreach (var u in effResultUsers)
+                                        {
+                                            <li>
+                                                <a href="@Url.Action("CareCallDetail", "Home", new { id = u.Id })" class="sg-eff-person">
+                                                    <span class="sg-eff-rank is-soft">@resultRank</span>
+                                                    <img class="sg-eff-avatar" src="@ccAvatarSm(u.PhotoUrl)" alt="" width="40" height="40" loading="lazy" decoding="async" />
+                                                    <span>
+                                                        <strong>@u.Name</strong>
+                                                        <small>@u.Town · @u.LastCallResult</small>
+                                                    </span>
+                                                </a>
+                                            </li>
+                                            resultRank++;
+                                        }
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
             </div>
         </div>
     </section>
 
-    <section class="sg-home-block sg-home-block--white" id="solution">
+<section class="sg-home-kv sg-home-block--gray" id="overview">
+        <div class="sg-home-wrap sg-home-kv-frame">
+            <div class="sg-home-kv-panel">
+                <div class="sg-home-kv-heading">
+                    <h1 class="sg-home-kv-title">AI스마트 복지</h1>
+                </div>
+                <ul class="sg-home-kv-points" aria-label="핵심 도입 포인트">
+                    <li>
+                        <span class="sg-home-kv-point-ico" aria-hidden="true"><i class="fas fa-file-signature"></i></span>
+                        <span class="sg-home-kv-point-body">
+                            <strong>빠르게 수의계약 도입</strong>
+                            <small>여성기업 실적으로 행정 절차를 단축합니다</small>
+                        </span>
+                    </li>
+                    <li>
+                        <span class="sg-home-kv-point-ico" aria-hidden="true"><i class="fas fa-map-marked-alt"></i></span>
+                        <span class="sg-home-kv-point-body">
+                            <strong>강원 지역 맞춤형 AI고령 친화 플랫폼</strong>
+                            <small>정선·강원 현장에 맞춘 복지·사이니지 연동</small>
+                        </span>
+                    </li>
+                    <li class="sg-home-kv-point--cta">
+                        <a href="@cmsTrialUrl" class="sg-home-kv-point-link">
+                            <span class="sg-home-kv-point-ico" aria-hidden="true"><i class="fas fa-star"></i></span>
+                            <span class="sg-home-kv-point-body">
+                                <strong>지금 스마트 안부콜 도입하고</strong>
+                                <small>복지 평가 접수 올리기</small>
+                            </span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <picture class="sg-home-kv-bg">
+                <img src="@Url.Content("~/assets/img/home-kv-jeongseon.png")" alt="정선 디지털 사이니지 · 노인복지 행정 간소화" />
+            </picture>
+        </div>
+    </section>
+
+    <section class="sg-home-block sg-welfare-board-section" id="welfare-board"
+             aria-label="정선군 노인복지관 사이니지 미리보기"
+             data-weather-api="@Url.Content("~/WeatherApi.aspx")"
+             data-events-api=""
+             data-icon-base="@Url.Content("~/assets/img/weather/")">
+        <div class="sg-home-wrap">
+            <div class="sg-welfare-board" id="sg_welfare_board">
+                <header class="sg-welfare-board-head">
+                    <div class="sg-welfare-board-brand">
+                        <img src="@Url.Content("~/assets/img/welfare-board-logo.svg")" alt="" width="44" height="44" />
+                        <strong>정선군 노인복지관</strong>
+                    </div>
+                    <time class="sg-welfare-board-clock" data-wb-clock datetime="">—</time>
+                </header>
+
+                <div class="sg-welfare-board-grid">
+                    <article class="sg-welfare-card sg-welfare-card--quote">
+                        <h3 class="sg-welfare-card-title">
+                            <img src="@Url.Content("~/assets/img/welfare-board-heart.svg")" alt="" width="36" height="36" />
+                            어르신 복지 안내
+                        </h3>
+                        <div class="sg-welfare-quote">
+                            <p class="sg-welfare-quote-label">오늘의 한마디</p>
+                            <p class="sg-welfare-quote-text">건강한 오늘이 행복한 내일을 만듭니다</p>
+                        </div>
+                        <img class="sg-welfare-quote-art" src="@Url.Content("~/assets/img/welfare-board-flowers.svg")" alt="" width="160" height="110" />
+                        <p class="sg-welfare-quote-foot">정선군 어르신들의 행복한 삶을 응원합니다.</p>
+                    </article>
+
+                    <article class="sg-welfare-card sg-welfare-card--weather">
+                        <h3 class="sg-welfare-card-title">오늘의 날씨</h3>
+                        <div class="sg-welfare-wx-now">
+                            <img class="sg-welfare-wx-icon" data-wb-icon src="@Url.Content("~/assets/img/weather/wx-partly.png")" alt="" width="96" height="96" />
+                            <div class="sg-welfare-wx-main">
+                                <p class="sg-welfare-wx-temp"><span data-wb-temp>—</span><small>°C</small></p>
+                                <p class="sg-welfare-wx-cond"><span data-wb-cond>불러오는 중…</span> <span class="sg-welfare-wx-sep">|</span> 체감 <span data-wb-feel>—</span>°C</p>
+                                <p class="sg-welfare-wx-dust">미세먼지 : <span data-wb-dust>보통 (—)</span></p>
+                                <p class="sg-welfare-wx-meta">강수확률 <span data-wb-pop>—</span>% <span class="sg-welfare-wx-sep">|</span> 습도 <span data-wb-reh>—</span>%</p>
+                            </div>
+                        </div>
+                        <ul class="sg-welfare-wx-days" id="sg_wb_days" aria-label="단기 예보"></ul>
+                    </article>
+
+                    <article class="sg-welfare-card sg-welfare-card--news">
+                        <h3 class="sg-welfare-card-title">복지관 소식</h3>
+                        <ul class="sg-welfare-news-list" id="sg_wb_news" data-wb-news></ul>
+                        <img class="sg-welfare-news-ico" src="@Url.Content("~/assets/img/welfare-board-megaphone.svg")" alt="" width="48" height="48" />
+                    </article>
+
+                    <article class="sg-welfare-card sg-welfare-card--clinic">
+                        <div class="sg-welfare-clinic-head">
+                            <h3 class="sg-welfare-card-title">진료 안내</h3>
+                            <p class="sg-welfare-clinic-sub" data-wb-clinic-label>행사·진료 일정</p>
+                        </div>
+                        <ul class="sg-welfare-clinic-list" id="sg_wb_clinic" data-wb-clinic></ul>
+                        <p class="sg-welfare-clinic-note">* 진료는 사전 접수 후 이용 가능합니다.</p>
+                    </article>
+                </div>
+
+                <footer class="sg-welfare-board-foot">
+                    정선군 노인복지관 | 행복한 어르신, 함께하는 정선군
+                </footer>
+            </div>
+        </div>
+    </section>
+
+<section class="sg-home-block sg-home-block--white" id="solution">
         <div class="sg-home-wrap sg-home-text-center">
             <p class="sg-home-eyebrow">부서 간 칸막이를 허무는</p>
             <h2 class="sg-home-h2 sg-home-h2--accent">‘AI 돌봄·재난 통합 관제 대시보드’</h2>
         </div>
         <div class="sg-home-wrap sg-home-cards-3">
-            <article class="sg-home-card">
-                <ul class="sg-home-card-highlights sg-home-card-highlights--weather" aria-label="일기예보 핵심 안내">
-                    <li><span class="sg-home-card-hl-ico" aria-hidden="true"><i class="fas fa-cloud-sun"></i></span><span class="sg-home-card-hl-txt">오늘 날씨</span></li>
-                    <li><span class="sg-home-card-hl-ico" aria-hidden="true"><i class="fas fa-temperature-high"></i></span><span class="sg-home-card-hl-txt">폭염주의</span></li>
-                    <li><span class="sg-home-card-hl-ico" aria-hidden="true"><i class="fas fa-snowflake"></i></span><span class="sg-home-card-hl-txt">경로당 냉방쉼터</span></li>
-                    <li><span class="sg-home-card-hl-ico" aria-hidden="true"><i class="fas fa-map-marker-alt"></i></span><span class="sg-home-card-hl-txt">경로당 위치 표기</span></li>
-                </ul>
+            <article class="sg-home-card" id="sol-weather">
                 <div class="sg-home-card-img sg-home-card-img--round">
                     <img src="@Url.Content("~/assets/img/home-card-weather.png")" alt="일기예보" loading="lazy" />
                 </div>
                 <h3 class="sg-home-h3">일기예보</h3>
                 <div class="sg-wx-stack">
-                <div class="sg-wx" aria-label="정선 날씨">
-                    <div class="sg-wx-main">
-                        <div class="sg-wx-loc"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> 정선</div>
-                        <div class="sg-wx-now">
-                            <i class="fas fa-sun sg-wx-icon sg-wx-icon--sun" aria-hidden="true"></i>
-                            <div class="sg-wx-now-text">
-                                <span class="sg-wx-temp">18<span>℃</span></span>
-                                <span class="sg-wx-cond">맑음</span>
+                    <div class="sg-wx" id="sg_wx_card" aria-label="정선 날씨" data-wx-card="1">
+                        <div class="sg-wx-main">
+                            <div class="sg-wx-loc"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> <span data-card-loc>정선</span></div>
+                            <div class="sg-wx-now">
+                                <span class="sg-home-card-hl-ico" aria-hidden="true"><img data-card-icon src="@Url.Content("~/assets/img/weather/wx-partly.png")" alt="" width="64" height="64" /></span>
+                                <div class="sg-wx-now-text">
+                                    <span class="sg-wx-temp"><span data-card-temp>—</span><span>℃</span></span>
+                                    <span class="sg-wx-cond" data-card-cond>불러오는 중…</span>
+                                </div>
                             </div>
+                            <div class="sg-wx-meta" data-card-meta>기상청 단기예보 연동</div>
                         </div>
-                        <div class="sg-wx-meta">오늘 · 체감 17℃ · 습도 42%</div>
+                        <div class="sg-wx-days" id="sg_wx_card_days">
+                            <div class="sg-wx-day is-today" data-card-day="0">
+                                <span class="sg-wx-day-label">오늘</span>
+                                <img class="sg-wx-day-ico" data-card-day-icon src="@Url.Content("~/assets/img/weather/wx-sunny.png")" alt="" width="40" height="40" />
+                                <span class="sg-wx-day-temps">
+                                    <span class="sg-wx-day-temp sg-wx-day-temp--max" data-card-day-max>—</span>
+                                    <span class="sg-wx-day-temp sg-wx-day-temp--min" data-card-day-min>—</span>
+                                </span>
+                            </div>
+                            <div class="sg-wx-day" data-card-day="1">
+                                <span class="sg-wx-day-label">내일</span>
+                                <img class="sg-wx-day-ico" data-card-day-icon src="@Url.Content("~/assets/img/weather/wx-partly.png")" alt="" width="40" height="40" />
+                                <span class="sg-wx-day-temps">
+                                    <span class="sg-wx-day-temp sg-wx-day-temp--max" data-card-day-max>—</span>
+                                    <span class="sg-wx-day-temp sg-wx-day-temp--min" data-card-day-min>—</span>
+                                </span>
+                            </div>
+                            <div class="sg-wx-day" data-card-day="2">
+                                <span class="sg-wx-day-label">모레</span>
+                                <img class="sg-wx-day-ico" data-card-day-icon src="@Url.Content("~/assets/img/weather/wx-cloudy.png")" alt="" width="40" height="40" />
+                                <span class="sg-wx-day-temps">
+                                    <span class="sg-wx-day-temp sg-wx-day-temp--max" data-card-day-max>—</span>
+                                    <span class="sg-wx-day-temp sg-wx-day-temp--min" data-card-day-min>—</span>
+                                </span>
+                            </div>
+                            <a class="sg-wx-day sg-wx-day--week" href="#weather" data-card-week>
+                                <span class="sg-wx-day-label">주간</span>
+                                <img class="sg-wx-day-ico" src="@Url.Content("~/assets/img/weather/wx-partly.png")" alt="" width="40" height="40" />
+                                <span class="sg-wx-day-temp">한눈에</span>
+                            </a>
+                        </div>
                     </div>
-                    <div class="sg-wx-days">
-                        <div class="sg-wx-day is-today">
-                            <span class="sg-wx-day-label">오늘</span>
-                            <i class="fas fa-sun" aria-hidden="true"></i>
-                            <span class="sg-wx-day-temp">18°</span>
-                        </div>
-                        <div class="sg-wx-day">
-                            <span class="sg-wx-day-label">내일</span>
-                            <i class="fas fa-cloud-sun" aria-hidden="true"></i>
-                            <span class="sg-wx-day-temp">15°</span>
-                        </div>
-                        <div class="sg-wx-day">
-                            <span class="sg-wx-day-label">모레</span>
-                            <i class="fas fa-cloud" aria-hidden="true"></i>
-                            <span class="sg-wx-day-temp">14°</span>
-                        </div>
-                        <div class="sg-wx-day">
-                            <span class="sg-wx-day-label">주간</span>
-                            <i class="fas fa-calendar-alt" aria-hidden="true"></i>
-                            <span class="sg-wx-day-temp">한눈에</span>
-                        </div>
-                    </div>
-                </div>
-                <ul class="sg-wx-alerts" aria-label="기상·복지 안내">
-                    <li class="sg-wx-alert sg-wx-alert--warn">
-                        <span class="sg-wx-alert-icon" aria-hidden="true"><i class="fas fa-walking"></i></span>
-                        <span class="sg-wx-alert-copy">
-                            <strong>어르신 외출 주의보</strong>
-                            <small>한파·강풍 시 외출 자제 안내</small>
-                        </span>
-                    </li>
-                    <li class="sg-wx-alert sg-wx-alert--shelter">
-                        <span class="sg-wx-alert-icon" aria-hidden="true"><i class="fas fa-house-user"></i></span>
-                        <span class="sg-wx-alert-copy">
-                            <strong>냉방·난방 쉼터 위치</strong>
-                            <small>읍·면 복지관·경로당 운영 현황</small>
-                        </span>
-                    </li>
-                    <li class="sg-wx-alert sg-wx-alert--freeze">
-                        <span class="sg-wx-alert-icon" aria-hidden="true"><i class="fas fa-snowflake"></i></span>
-                        <span class="sg-wx-alert-copy">
-                            <strong>동파 주의 안내</strong>
-                            <small>수도계량기·배관 동파 예방 수칙</small>
-                        </span>
-                    </li>
-                </ul>
+                    <ul class="sg-wx-alerts" aria-label="기상·복지 안내">
+                        <li>
+                            <button type="button" class="sg-wx-alert sg-wx-alert--warn" data-sg-demo-item
+                                data-demo-icon="fas fa-walking"
+                                data-demo-tone="warn"
+                                data-demo-title="어르신 외출 주의보"
+                                data-demo-sub="한파·강풍 시 외출 자제 안내"
+                                data-demo-body="오늘 정선 지역에 한파·강풍이 예상됩니다.&#10;어르신께서는 가급적 외출을 자제해 주시고,&#10;외출 시 따뜻한 옷차림과 미끄럼에 주의하세요."
+                                data-demo-meta="송출 대상 · 경로당·복지관 단말">
+                                <span class="sg-home-card-hl-ico" aria-hidden="true"><i class="fas fa-walking"></i></span>
+                                <span class="sg-wx-alert-copy">
+                                    <strong>어르신 외출 주의보</strong>
+                                    <small>한파·강풍 시 외출 자제 안내</small>
+                                </span>
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" class="sg-wx-alert sg-wx-alert--shelter" data-sg-demo-item
+                                data-demo-icon="fas fa-house-user"
+                                data-demo-tone="shelter"
+                                data-demo-title="냉방·난방 쉼터 위치"
+                                data-demo-sub="읍·면 복지관·경로당 운영 현황"
+                                data-demo-body="가까운 쉼터를 안내합니다.&#10;· 정선읍 종합복지관 09:00–18:00&#10;· 고한읍 경로당 냉방 운영 중&#10;· 사북읍 보건지소 대기실 개방"
+                                data-demo-meta="실시간 운영 현황 · 지도 연동">
+                                <span class="sg-home-card-hl-ico" aria-hidden="true"><i class="fas fa-house-user"></i></span>
+                                <span class="sg-wx-alert-copy">
+                                    <strong>냉방·난방 쉼터 위치</strong>
+                                    <small>읍·면 복지관·경로당 운영 현황</small>
+                                </span>
+                            </button>
+                        </li>
+                        <li class="sg-demo-extra" hidden>
+                            <button type="button" class="sg-wx-alert sg-wx-alert--freeze" data-sg-demo-item
+                                data-demo-icon="fas fa-snowflake"
+                                data-demo-tone="freeze"
+                                data-demo-title="동파 주의 안내"
+                                data-demo-sub="수도계량기·배관 동파 예방 수칙"
+                                data-demo-body="밤사이 기온이 영하로 떨어집니다.&#10;수도계량기 보온커버를 확인하시고,&#10;장시간 미사용 시 물을 약간 틀어 두세요."
+                                data-demo-meta="동절기 자동 송출 · 읍면 전체">
+                                <span class="sg-home-card-hl-ico" aria-hidden="true"><i class="fas fa-snowflake"></i></span>
+                                <span class="sg-wx-alert-copy">
+                                    <strong>동파 주의 안내</strong>
+                                    <small>수도계량기·배관 동파 예방 수칙</small>
+                                </span>
+                            </button>
+                        </li>
+                    </ul>
+                    <button type="button" class="sg-demo-more-btn" data-sg-demo-more>더보기</button>
                 </div>
             </article>
-            <article class="sg-home-card">
-                <ul class="sg-home-card-highlights sg-home-card-highlights--health" aria-label="건강·안전 핵심 안내">
-                    <li><span class="sg-home-card-hl-ico" aria-hidden="true"><i class="fas fa-clinic-medical"></i></span><span class="sg-home-card-hl-txt">병원 안내</span></li>
-                    <li><span class="sg-home-card-hl-ico" aria-hidden="true"><i class="fas fa-ambulance"></i></span><span class="sg-home-card-hl-txt">119</span></li>
-                    <li><span class="sg-home-card-hl-ico" aria-hidden="true"><i class="fas fa-heartbeat"></i></span><span class="sg-home-card-hl-txt">AI 안부확인</span></li>
-                    <li class="is-empty" aria-hidden="true">&nbsp;</li>
-                </ul>
+            <article class="sg-home-card" id="sol-health">
                 <div class="sg-home-card-img sg-home-card-img--round">
                     <img src="@Url.Content("~/assets/img/home-card-health.png")" alt="건강 및 보건소, 소방소" loading="lazy" />
                 </div>
                 <h3 class="sg-home-h3">건강 및 보건소, 소방소</h3>
                 <div class="sg-info-stack">
-                <ul class="sg-info-list" aria-label="보건·안전 안내">
-                    <li class="sg-info-item">
-                        <span class="sg-info-icon sg-info-icon--clinic"><i class="fas fa-clinic-medical" aria-hidden="true"></i></span>
-                        <span class="sg-info-copy">
-                            <strong>보건소 진료안내</strong>
-                            <small>평일 09:00–18:00 · 당일 접수</small>
-                        </span>
-                    </li>
-                    <li class="sg-info-item">
-                        <span class="sg-info-icon sg-info-icon--vaccine"><i class="fas fa-syringe" aria-hidden="true"></i></span>
-                        <span class="sg-info-copy">
-                            <strong>예방접종 일정</strong>
-                            <small>이번 주 화·목 접종</small>
-                        </span>
-                    </li>
-                    <li class="sg-info-item">
-                        <span class="sg-info-icon sg-info-icon--fire"><i class="fas fa-fire-extinguisher" aria-hidden="true"></i></span>
-                        <span class="sg-info-copy">
-                            <strong>소방서 안전수칙</strong>
-                            <small>화재·대피 요령 안내</small>
-                        </span>
-                    </li>
-                    <li class="sg-info-item">
-                        <span class="sg-info-icon sg-info-icon--phone"><i class="fas fa-phone-alt" aria-hidden="true"></i></span>
-                        <span class="sg-info-copy">
-                            <strong>긴급연락처</strong>
-                            <small>119 · 보건소 대표번호</small>
-                        </span>
-                    </li>
-                </ul>
-                <ul class="sg-wx-alerts" aria-label="재난·환경 실시간 안내">
-                    <li class="sg-wx-alert sg-wx-alert--wildfire">
-                        <span class="sg-wx-alert-icon" aria-hidden="true"><i class="fas fa-fire"></i></span>
-                        <span class="sg-wx-alert-copy">
-                            <strong>실시간 산불 현황</strong>
-                            <small>강원 지역 산불 발생·진화 상황</small>
-                        </span>
-                    </li>
-                    <li class="sg-wx-alert sg-wx-alert--trail">
-                        <span class="sg-wx-alert-icon" aria-hidden="true"><i class="fas fa-mountain"></i></span>
-                        <span class="sg-wx-alert-copy">
-                            <strong>입산 통제 구간</strong>
-                            <small>등산로·입산 금지 구역 안내</small>
-                        </span>
-                    </li>
-                    <li class="sg-wx-alert sg-wx-alert--evac">
-                        <span class="sg-wx-alert-icon" aria-hidden="true"><i class="fas fa-map-marked-alt"></i></span>
-                        <span class="sg-wx-alert-copy">
-                            <strong>긴급 대피소 안내</strong>
-                            <small>가까운 대피소·집합장소 위치</small>
-                        </span>
-                    </li>
-                </ul>
+                    <ul class="sg-info-list" aria-label="보건·안전 안내">
+                        <li>
+                            <button type="button" class="sg-info-item" data-sg-demo-item
+                                data-demo-icon="fas fa-clinic-medical"
+                                data-demo-tone="clinic"
+                                data-demo-title="보건소 진료안내"
+                                data-demo-sub="평일 09:00–18:00 · 당일 접수"
+                                data-demo-body="정선군보건소 진료 안내&#10;평일 09:00–18:00 (점심 12:00–13:00)&#10;당일 접수는 17:00까지&#10;문의 033-560-XXXX"
+                                data-demo-meta="보건소·지소 단말 송출">
+                                <span class="sg-home-card-hl-ico sg-info-icon--clinic" aria-hidden="true"><i class="fas fa-clinic-medical"></i></span>
+                                <span class="sg-info-copy">
+                                    <strong>보건소 진료안내</strong>
+                                    <small>평일 09:00–18:00 · 당일 접수</small>
+                                </span>
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" class="sg-info-item" data-sg-demo-item
+                                data-demo-icon="fas fa-phone-alt"
+                                data-demo-tone="phone"
+                                data-demo-title="긴급연락처"
+                                data-demo-sub="119 · 보건소 대표번호"
+                                data-demo-body="긴급 연락처&#10;소방·응급 119&#10;경찰 112&#10;정선군보건소 033-560-XXXX&#10;독거노인 응급안전 안심서비스 연계"
+                                data-demo-meta="상시 표시 · 큰글씨">
+                                <span class="sg-home-card-hl-ico sg-info-icon--phone" aria-hidden="true"><i class="fas fa-phone-alt"></i></span>
+                                <span class="sg-info-copy">
+                                    <strong>긴급연락처</strong>
+                                    <small>119 · 보건소 대표번호</small>
+                                </span>
+                            </button>
+                        </li>
+                        <li class="sg-demo-extra" hidden>
+                            <button type="button" class="sg-info-item" data-sg-demo-item
+                                data-demo-icon="fas fa-syringe"
+                                data-demo-tone="vaccine"
+                                data-demo-title="예방접종 일정"
+                                data-demo-sub="이번 주 화·목 접종"
+                                data-demo-body="이번 주 예방접종 일정&#10;화요일·목요일 오전 접종&#10;대상: 어르신 인플루엔자·폐렴구균&#10;사전 예약 또는 당일 접수 가능"
+                                data-demo-meta="접종 주간 자동 안내">
+                                <span class="sg-home-card-hl-ico sg-info-icon--vaccine" aria-hidden="true"><i class="fas fa-syringe"></i></span>
+                                <span class="sg-info-copy">
+                                    <strong>예방접종 일정</strong>
+                                    <small>이번 주 화·목 접종</small>
+                                </span>
+                            </button>
+                        </li>
+                        <li class="sg-demo-extra" hidden>
+                            <button type="button" class="sg-info-item" data-sg-demo-item
+                                data-demo-icon="fas fa-fire-extinguisher"
+                                data-demo-tone="fire"
+                                data-demo-title="소방서 안전수칙"
+                                data-demo-sub="화재·대피 요령 안내"
+                                data-demo-body="화재 발생 시 행동 요령&#10;1. 경보를 울리고 대피&#10;2. 젖은 수건으로 코·입을 가리기&#10;3. 119에 즉시 신고&#10;평소 소화기·대피로를 확인해 주세요."
+                                data-demo-meta="소방·안전 정기 송출">
+                                <span class="sg-home-card-hl-ico sg-info-icon--fire" aria-hidden="true"><i class="fas fa-fire-extinguisher"></i></span>
+                                <span class="sg-info-copy">
+                                    <strong>소방서 안전수칙</strong>
+                                    <small>화재·대피 요령 안내</small>
+                                </span>
+                            </button>
+                        </li>
+                    </ul>
+                    <button type="button" class="sg-demo-more-btn" data-sg-demo-more>더보기</button>
+                    <ul class="sg-wx-alerts" id="sol-disaster" aria-label="재난·환경 실시간 안내">
+                        <li>
+                            <button type="button" class="sg-wx-alert sg-wx-alert--wildfire" data-sg-demo-item
+                                data-demo-icon="fas fa-fire"
+                                data-demo-tone="wildfire"
+                                data-demo-title="실시간 산불 현황"
+                                data-demo-sub="강원 지역 산불 발생·진화 상황"
+                                data-demo-body="강원 산불 현황 (데모)&#10;발생 지역: ○○면 일대&#10;진화율: 65% · 주의 단계&#10;인근 주민은 대피방송에 따라 주세요."
+                                data-demo-meta="재난문자·API 연동 송출">
+                                <span class="sg-home-card-hl-ico" aria-hidden="true"><i class="fas fa-fire"></i></span>
+                                <span class="sg-wx-alert-copy">
+                                    <strong>실시간 산불 현황</strong>
+                                    <small>강원 지역 산불 발생·진화 상황</small>
+                                </span>
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" class="sg-wx-alert sg-wx-alert--evac" data-sg-demo-item
+                                data-demo-icon="fas fa-map-marked-alt"
+                                data-demo-tone="evac"
+                                data-demo-title="긴급 대피소 안내"
+                                data-demo-sub="가까운 대피소·집합장소 위치"
+                                data-demo-body="가까운 긴급 대피소&#10;· 정선읍 종합복지관&#10;· 고한읍 체육관&#10;· 사북읍 주민센터&#10;지도에서 위치를 확인해 주세요."
+                                data-demo-meta="지도 핀·거리 안내 연동">
+                                <span class="sg-home-card-hl-ico" aria-hidden="true"><i class="fas fa-map-marked-alt"></i></span>
+                                <span class="sg-wx-alert-copy">
+                                    <strong>긴급 대피소 안내</strong>
+                                    <small>가까운 대피소·집합장소 위치</small>
+                                </span>
+                            </button>
+                        </li>
+                        <li class="sg-demo-extra" hidden>
+                            <button type="button" class="sg-wx-alert sg-wx-alert--trail" data-sg-demo-item
+                                data-demo-icon="fas fa-mountain"
+                                data-demo-tone="trail"
+                                data-demo-title="입산 통제 구간"
+                                data-demo-sub="등산로·입산 금지 구역 안내"
+                                data-demo-body="오늘 입산 통제 구간&#10;· ○○산 등산로 전면 통제&#10;· △△계곡 탐방로 일부 제한&#10;산불 조심 기간에는 입산을 자제해 주세요."
+                                data-demo-meta="산림청·군 공고 연동">
+                                <span class="sg-home-card-hl-ico" aria-hidden="true"><i class="fas fa-mountain"></i></span>
+                                <span class="sg-wx-alert-copy">
+                                    <strong>입산 통제 구간</strong>
+                                    <small>등산로·입산 금지 구역 안내</small>
+                                </span>
+                            </button>
+                        </li>
+                    </ul>
+                    <button type="button" class="sg-demo-more-btn" data-sg-demo-more>더보기</button>
                 </div>
             </article>
-            <article class="sg-home-card">
-                <ul class="sg-home-card-highlights sg-home-card-highlights--jobs" aria-label="일자리·알림 핵심 안내">
-                    <li><span class="sg-home-card-hl-ico" aria-hidden="true"><i class="fas fa-user-check"></i></span><span class="sg-home-card-hl-txt">AI 안부확인</span></li>
-                    <li><span class="sg-home-card-hl-ico" aria-hidden="true"><i class="fas fa-bullhorn"></i></span><span class="sg-home-card-hl-txt">복지사업 및 공고알림</span></li>
-                    <li class="is-empty" aria-hidden="true">&nbsp;</li>
-                    <li class="is-empty" aria-hidden="true">&nbsp;</li>
-                </ul>
+            <article class="sg-home-card" id="sol-notice">
                 <div class="sg-home-card-img sg-home-card-img--round">
                     <img src="@Url.Content("~/assets/img/home-card-jobs.png")" alt="일자리 및 알림공고" loading="lazy" />
                 </div>
@@ -290,187 +712,235 @@
                         <span class="sg-feed-time">방금 갱신</span>
                     </div>
                     <ul class="sg-feed-list">
-                        <li class="sg-feed-item">
-                            <span class="sg-feed-badge sg-feed-badge--fest">축제</span>
-                            <span class="sg-feed-copy">
-                                <strong>정선아리랑제</strong>
-                                <small>10.10–10.13 · 아리랑시장 일대</small>
-                            </span>
-                            <span class="sg-feed-status">진행예정</span>
+                        <li>
+                            <button type="button" class="sg-feed-item" data-sg-demo-item
+                                data-demo-icon="fas fa-calendar-check"
+                                data-demo-tone="fest"
+                                data-demo-title="정선아리랑제"
+                                data-demo-sub="10.10–10.13 · 아리랑시장 일대"
+                                data-demo-body="정선아리랑제 안내&#10;기간: 10.10–10.13&#10;장소: 아리랑시장 일대&#10;교통·안전·행사 일정을&#10;전 단말에서 함께 안내합니다."
+                                data-demo-meta="축제 API · 진행예정">
+                                <span class="sg-home-card-hl-ico sg-feed-badge--fest" aria-hidden="true"><i class="fas fa-calendar-check"></i></span>
+                                <span class="sg-feed-copy">
+                                    <strong>정선아리랑제</strong>
+                                    <small>10.10–10.13 · 아리랑시장 일대</small>
+                                </span>
+                                <span class="sg-feed-status">진행예정</span>
+                            </button>
                         </li>
-                        <li class="sg-feed-item">
-                            <span class="sg-feed-badge sg-feed-badge--job">일자리</span>
-                            <span class="sg-feed-copy">
-                                <strong>공공일자리 모집</strong>
-                                <small>어르신 적합 · 맞춤형 큰글씨</small>
-                            </span>
-                            <span class="sg-feed-status is-open">모집중</span>
+                        <li>
+                            <button type="button" class="sg-feed-item" data-sg-demo-item
+                                data-demo-icon="fas fa-briefcase"
+                                data-demo-tone="job"
+                                data-demo-title="공공일자리 모집"
+                                data-demo-sub="어르신 적합 · 맞춤형 큰글씨"
+                                data-demo-body="정선군 공공일자리 모집 중&#10;어르신 적합 직무 · 큰글씨 안내&#10;접수: 읍·면 행정복지센터&#10;문의는 군청 일자리담당으로"
+                                data-demo-meta="일자리 API · 모집중">
+                                <span class="sg-home-card-hl-ico sg-feed-badge--job" aria-hidden="true"><i class="fas fa-briefcase"></i></span>
+                                <span class="sg-feed-copy">
+                                    <strong>공공일자리 모집</strong>
+                                    <small>어르신 적합 · 맞춤형 큰글씨</small>
+                                </span>
+                                <span class="sg-feed-status is-open">모집중</span>
+                            </button>
                         </li>
-                        <li class="sg-feed-item">
-                            <span class="sg-feed-badge sg-feed-badge--notice">알림</span>
-                            <span class="sg-feed-copy">
-                                <strong>행사 교통·안전 안내</strong>
-                                <small>전 단말 동시 송출</small>
-                            </span>
-                            <span class="sg-feed-status">송출중</span>
+                        <li>
+                            <button type="button" class="sg-feed-item" data-sg-demo-item
+                                data-demo-icon="fas fa-bullhorn"
+                                data-demo-tone="notice"
+                                data-demo-title="행사 교통·안전 안내"
+                                data-demo-sub="전 단말 동시 송출"
+                                data-demo-body="행사 당일 교통·안전 안내&#10;우회도로·주차장을 확인해 주세요.&#10;안전요원 안내에 따라 주시고&#10;긴급 상황은 119에 신고하세요."
+                                data-demo-meta="전 단말 동시 송출">
+                                <span class="sg-home-card-hl-ico sg-feed-badge--notice" aria-hidden="true"><i class="fas fa-bullhorn"></i></span>
+                                <span class="sg-feed-copy">
+                                    <strong>행사 교통·안전 안내</strong>
+                                    <small>전 단말 동시 송출</small>
+                                </span>
+                                <span class="sg-feed-status">송출중</span>
+                            </button>
                         </li>
-                        <li class="sg-feed-item">
-                            <span class="sg-feed-badge sg-feed-badge--heat">폭염</span>
-                            <span class="sg-feed-copy">
-                                <strong>폭염 외출 위험</strong>
-                                <small>온열질환 주의 · 야외활동 자제 안내</small>
-                            </span>
-                            <span class="sg-feed-status">주의보</span>
+                        <li class="sg-demo-extra" hidden>
+                            <button type="button" class="sg-feed-item" data-sg-demo-item
+                                data-demo-icon="fas fa-temperature-high"
+                                data-demo-tone="heat"
+                                data-demo-title="폭염 외출 위험"
+                                data-demo-sub="온열질환 주의 · 야외활동 자제 안내"
+                                data-demo-body="폭염 주의보 발효&#10;야외활동을 줄이고&#10;시원한 곳에서 쉬어 주세요.&#10;어지러움·구토 시 119에 연락"
+                                data-demo-meta="기상 연동 · 주의보">
+                                <span class="sg-home-card-hl-ico sg-feed-badge--heat" aria-hidden="true"><i class="fas fa-temperature-high"></i></span>
+                                <span class="sg-feed-copy">
+                                    <strong>폭염 외출 위험</strong>
+                                    <small>온열질환 주의 · 야외활동 자제 안내</small>
+                                </span>
+                                <span class="sg-feed-status">주의보</span>
+                            </button>
                         </li>
-                        <li class="sg-feed-item">
-                            <span class="sg-feed-badge sg-feed-badge--cold">한파</span>
-                            <span class="sg-feed-copy">
-                                <strong>한파 난방비 지원</strong>
-                                <small>취약계층 난방비·보온용품 지원 안내</small>
-                            </span>
-                            <span class="sg-feed-status is-open">접수중</span>
+                        <li class="sg-demo-extra" hidden>
+                            <button type="button" class="sg-feed-item" data-sg-demo-item
+                                data-demo-icon="fas fa-snowflake"
+                                data-demo-tone="cold"
+                                data-demo-title="한파 난방비 지원"
+                                data-demo-sub="취약계층 난방비·보온용품 지원 안내"
+                                data-demo-body="한파 대비 난방비 지원 안내&#10;취약계층 난방비·보온용품 지원&#10;신청: 읍·면 행정복지센터&#10;접수 기간을 확인해 주세요."
+                                data-demo-meta="복지 공고 · 접수중">
+                                <span class="sg-home-card-hl-ico sg-feed-badge--cold" aria-hidden="true"><i class="fas fa-snowflake"></i></span>
+                                <span class="sg-feed-copy">
+                                    <strong>한파 난방비 지원</strong>
+                                    <small>취약계층 난방비·보온용품 지원 안내</small>
+                                </span>
+                                <span class="sg-feed-status is-open">접수중</span>
+                            </button>
                         </li>
-                        <li class="sg-feed-item">
-                            <span class="sg-feed-badge sg-feed-badge--fire">산불</span>
-                            <span class="sg-feed-copy">
-                                <strong>산불 실시간 알림</strong>
-                                <small>발생 지역·대피 경로 즉시 송출</small>
-                            </span>
-                            <span class="sg-feed-status">송출중</span>
+                        <li class="sg-demo-extra" hidden>
+                            <button type="button" class="sg-feed-item" data-sg-demo-item
+                                data-demo-icon="fas fa-fire"
+                                data-demo-tone="fire"
+                                data-demo-title="산불 실시간 알림"
+                                data-demo-sub="발생 지역·대피 경로 즉시 송출"
+                                data-demo-body="산불 실시간 알림&#10;발생 지역과 대피 경로를&#10;즉시 사이니지에 송출합니다.&#10;방송 안내에 따라 안전히 대피하세요."
+                                data-demo-meta="재난 즉시 송출">
+                                <span class="sg-home-card-hl-ico sg-feed-badge--fire" aria-hidden="true"><i class="fas fa-fire"></i></span>
+                                <span class="sg-feed-copy">
+                                    <strong>산불 실시간 알림</strong>
+                                    <small>발생 지역·대피 경로 즉시 송출</small>
+                                </span>
+                                <span class="sg-feed-status">송출중</span>
+                            </button>
                         </li>
                     </ul>
-                    <div class="sg-feed-foot">정선군 축제 행사의 격을 높이다</div>
+                    <button type="button" class="sg-demo-more-btn" data-sg-demo-more>더보기</button>
                 </div>
             </article>
         </div>
     </section>
 
-    <section class="sg-home-block sg-home-block--gray">
+    <section class="sg-home-block sg-home-block--gray" id="weather"
+             data-weather-api="@Url.Content("~/WeatherApi.aspx")"
+             aria-label="정선군 기상청 실시간 기상">
         <div class="sg-home-wrap sg-home-text-center">
-            <h2 class="sg-home-h2">정선군 행사 자동 등록 - 국내 최고 수준 AI 엔진 연동 모델</h2>
-            <p class="sg-home-lead">소방소.관광지.축제.행사 실시간 안내</p>
+            <h2 class="sg-home-h2">정선군 실시간 기상</h2>
+            <p class="sg-home-lead">기상청 공공데이터 · 초단기실황 · 단기예보</p>
         </div>
-        <div class="sg-home-wrap sg-map-board" aria-label="정선군 행사 자동 등록 지도">
+        <div class="sg-home-wrap sg-wx-live">
+            <div class="sg-wx-live-panel" id="sg_wx_live" data-sky="3" data-pty="0">
+                <div class="sg-wx-live-hero">
+                    <div class="sg-wx-live-hero-top">
+                        <span class="sg-wx-live-badge"><i class="fas fa-broadcast-tower" aria-hidden="true"></i> LIVE</span>
+                        <button type="button" class="sg-wx-live-refresh" id="sg_wx_refresh" title="새로고침">
+                            <i class="fas fa-sync-alt" aria-hidden="true"></i> 갱신
+                        </button>
+                    </div>
+                    <div class="sg-wx-live-main">
+                        <div class="sg-wx-live-icon" aria-hidden="true">
+                            <img data-wx-icon src="@Url.Content("~/assets/img/weather/wx-partly.png")" alt="" width="256" height="256" />
+                        </div>
+                        <div class="sg-wx-live-now">
+                            <p class="sg-wx-live-place" data-wx-place>정선군 정선읍</p>
+                            <p class="sg-wx-live-temp"><span data-wx-temp>—</span><small>℃</small></p>
+                            <p class="sg-wx-live-cond" data-wx-cond>불러오는 중…</p>
+                            <p class="sg-wx-live-meta" data-wx-meta></p>
+                        </div>
+                    </div>
+                </div>
+                <ul class="sg-wx-live-stats" aria-label="실황 상세">
+                    <li class="sg-wx-stat sg-wx-stat--humid">
+                        <span class="sg-wx-live-stat-label"><img class="sg-wx-stat-ico" src="@Url.Content("~/assets/img/weather/wx-humidity.png")" alt="" width="32" height="32" /> 습도</span>
+                        <strong data-wx-reh>—%</strong>
+                    </li>
+                    <li class="sg-wx-stat sg-wx-stat--wind">
+                        <span class="sg-wx-live-stat-label"><img class="sg-wx-stat-ico" src="@Url.Content("~/assets/img/weather/wx-wind.png")" alt="" width="32" height="32" /> 바람</span>
+                        <strong data-wx-wsd>— m/s</strong>
+                        <small data-wx-vec></small>
+                    </li>
+                    <li class="sg-wx-stat sg-wx-stat--rain">
+                        <span class="sg-wx-live-stat-label"><img class="sg-wx-stat-ico" src="@Url.Content("~/assets/img/weather/wx-rain.png")" alt="" width="32" height="32" /> 1시간 강수</span>
+                        <strong data-wx-rn1>—</strong>
+                    </li>
+                    <li class="sg-wx-stat sg-wx-stat--sky">
+                        <span class="sg-wx-live-stat-label"><img class="sg-wx-stat-ico" src="@Url.Content("~/assets/img/weather/wx-cloudy.png")" alt="" width="32" height="32" /> 하늘</span>
+                        <strong data-wx-sky>—</strong>
+                    </li>
+                </ul>
+                <div class="sg-wx-live-days" aria-label="일별 예보">
+                    <div class="sg-wx-live-hours-head">
+                        <span><i class="fas fa-calendar-week" aria-hidden="true"></i> 오늘~모레 · 단기예보</span>
+                    </div>
+                    <ul class="sg-wx-live-day-list" id="sg_wx_days"></ul>
+                </div>
+                <div class="sg-wx-live-hours" aria-label="초단기 예보">
+                    <div class="sg-wx-live-hours-head">
+                        <span><i class="fas fa-clock" aria-hidden="true"></i> 시간별 예보</span>
+                    </div>
+                    <ul class="sg-wx-live-hour-list" id="sg_wx_hours"></ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="sg-home-block sg-home-block--dark" id="events">
+        <div class="sg-home-wrap sg-home-text-center">
+            <h2 class="sg-home-h2">정선군 행사 자동 등록</h2>
+            <p class="sg-home-lead">소방·관광·축제 실시간 안내</p>
+        </div>
+        <div class="sg-home-wrap sg-map-board" id="sg_map_board" data-map-api="@Url.Action("MapEvents", "Home")" aria-label="정선군 행사 자동 등록 지도">
             <div class="sg-map-stage">
                 <img class="sg-map-base" src="@Url.Content("~/assets/img/home-jeongseon-county-map.png")" alt="정선군 행정지도" loading="lazy" />
-                <div class="sg-map-pins" role="list">
-                    <div class="sg-map-pin is-live" style="--x:48%; --y:46%; --delay:0.2s" role="listitem">
-                        <span class="sg-map-pin-pulse" aria-hidden="true"></span>
-                        <span class="sg-map-pin-dot" aria-hidden="true"><i class="fas fa-map-marker-alt"></i></span>
-                        <span class="sg-map-pin-card">
-                            <span class="sg-map-pin-badge">LIVE</span>
-                            <strong>정선아리랑제</strong>
-                            <small>정선읍 · 아리랑시장</small>
-                        </span>
-                    </div>
-                    <div class="sg-map-pin" style="--x:74%; --y:58%; --delay:0.55s" role="listitem">
-                        <span class="sg-map-pin-pulse" aria-hidden="true"></span>
-                        <span class="sg-map-pin-dot" aria-hidden="true"><i class="fas fa-map-marker-alt"></i></span>
-                        <span class="sg-map-pin-card">
-                            <span class="sg-map-pin-badge sg-map-pin-badge--new">NEW</span>
-                            <strong>사북 탄광문화제</strong>
-                            <small>사북읍 · 문화거리</small>
-                        </span>
-                    </div>
-                    <div class="sg-map-pin" style="--x:72%; --y:76%; --delay:0.9s" role="listitem">
-                        <span class="sg-map-pin-pulse" aria-hidden="true"></span>
-                        <span class="sg-map-pin-dot" aria-hidden="true"><i class="fas fa-map-marker-alt"></i></span>
-                        <span class="sg-map-pin-card">
-                            <span class="sg-map-pin-badge sg-map-pin-badge--soon">예정</span>
-                            <strong>고한 눈꽃축제</strong>
-                            <small>고한읍 · 스키장 일대</small>
-                        </span>
-                    </div>
-                    <div class="sg-map-pin" style="--x:68%; --y:28%; --delay:1.25s" role="listitem">
-                        <span class="sg-map-pin-pulse" aria-hidden="true"></span>
-                        <span class="sg-map-pin-dot" aria-hidden="true"><i class="fas fa-map-marker-alt"></i></span>
-                        <span class="sg-map-pin-card">
-                            <span class="sg-map-pin-badge sg-map-pin-badge--new">NEW</span>
-                            <strong>임계 산나물축제</strong>
-                            <small>임계면 · 특산물거리</small>
-                        </span>
-                    </div>
-                    <div class="sg-map-pin" style="--x:72%; --y:52%; --delay:1.6s" role="listitem">
-                        <span class="sg-map-pin-pulse" aria-hidden="true"></span>
-                        <span class="sg-map-pin-dot" aria-hidden="true"><i class="fas fa-map-marker-alt"></i></span>
-                        <span class="sg-map-pin-card">
-                            <span class="sg-map-pin-badge">LIVE</span>
-                            <strong>화암동굴 특별전시</strong>
-                            <small>화암면 · 동굴광장</small>
-                        </span>
-                    </div>
+                <div class="sg-map-pins" id="sg_map_pins" role="list"></div>
+                <div class="sg-map-selected" id="sg_map_selected" hidden>
+                    <p class="sg-map-selected-badge"><i class="fas fa-broadcast-tower" aria-hidden="true"></i> <span data-map-sel-badge>선택됨</span></p>
+                    <strong data-map-sel-title></strong>
+                    <small data-map-sel-place></small>
+                    <p data-map-sel-summary></p>
+                    <span class="sg-map-selected-target" data-map-sel-target></span>
                 </div>
             </div>
             <aside class="sg-map-feed" aria-label="자동 등록 행사">
                 <div class="sg-map-feed-head">
                     <span class="sg-map-feed-live"><i class="fas fa-circle" aria-hidden="true"></i> AI 자동 등록</span>
-                    <span class="sg-map-feed-count">행사 5곳</span>
+                    <span class="sg-map-feed-count" id="sg_map_feed_count">불러오는 중…</span>
                 </div>
-                <ul class="sg-map-feed-list">
-                    <li class="sg-map-feed-item is-live">
-                        <span class="sg-map-feed-dot"></span>
-                        <span class="sg-map-feed-copy">
-                            <strong>정선아리랑제</strong>
-                            <small>정선읍 · 방금 지도에 표시</small>
-                        </span>
-                        <span class="sg-map-feed-tag">송출중</span>
-                    </li>
-                    <li class="sg-map-feed-item">
-                        <span class="sg-map-feed-dot"></span>
-                        <span class="sg-map-feed-copy">
-                            <strong>사북 탄광문화제</strong>
-                            <small>사북읍 · 자동 등록 완료</small>
-                        </span>
-                        <span class="sg-map-feed-tag">신규</span>
-                    </li>
-                    <li class="sg-map-feed-item">
-                        <span class="sg-map-feed-dot"></span>
-                        <span class="sg-map-feed-copy">
-                            <strong>고한 눈꽃축제</strong>
-                            <small>고한읍 · 일정 동기화</small>
-                        </span>
-                        <span class="sg-map-feed-tag">예정</span>
-                    </li>
-                    <li class="sg-map-feed-item">
-                        <span class="sg-map-feed-dot"></span>
-                        <span class="sg-map-feed-copy">
-                            <strong>임계 산나물축제</strong>
-                            <small>임계면 · 위치 매칭</small>
-                        </span>
-                        <span class="sg-map-feed-tag">신규</span>
-                    </li>
-                    <li class="sg-map-feed-item is-live">
-                        <span class="sg-map-feed-dot"></span>
-                        <span class="sg-map-feed-copy">
-                            <strong>화암동굴 특별전시</strong>
-                            <small>화암면 · 단말 송출</small>
-                        </span>
-                        <span class="sg-map-feed-tag">송출중</span>
-                    </li>
-                </ul>
-                <p class="sg-map-feed-foot">행사 등록 시 지도·사이니지에 자동 반영</p>
+                <ul class="sg-map-feed-list" id="sg_map_feed_list"></ul>
+                <p class="sg-map-feed-foot">행사 등록 시 지도·사이니지에 자동 반영 · 항목 클릭 시 송출 선택</p>
             </aside>
+        </div>
+    </section>
+
+    <section class="sg-home-block sg-home-block--white" id="scenarios">
+        <div class="sg-home-wrap sg-home-text-center">
+            <h2 class="sg-home-h2">현장 적용 시나리오</h2>
+            <p class="sg-home-lead">돌봄·행정·날씨 안내까지 한 화면에서</p>
         </div>
         <div class="sg-home-wrap sg-home-scenarios">
             <article class="sg-home-scenario sg-home-scenario--left">
                 <div class="sg-home-scenario-text">
-                    <img class="sg-home-scenario-icon" src="@string.Format(bqIcon, "2-2-event-promotions-icon")" alt="" width="96" height="96" />
+                    <span class="sg-home-scenario-icon sg-home-scenario-icon--loneliness" aria-hidden="true"><i class="fas fa-hand-holding-heart"></i></span>
                     <h3 class="sg-home-h3-sm">고독사 예방</h3>
                     <p class="sg-home-body">위험 징후를 조기에 발견</p>
+                    <ul class="sg-info-list sg-scenario-points" aria-label="고독사 예방 안내">
+                        <li class="sg-info-item sg-scenario-point--loneliness">
+                            <span class="sg-home-card-hl-ico" aria-hidden="true"><i class="fas fa-phone-volume"></i></span>
+                            <span class="sg-info-copy">
+                                <strong>미응답·이상 징후 시 담당자 즉시 알림</strong>
+                            </span>
+                        </li>
+                    </ul>
                 </div>
                 <div class="sg-home-scenario-media">
-                    <img src="@Url.Content("~/assets/img/home-scenario-jobs.png")" alt="정선 어르신 취업정보" loading="lazy" />
+                    <img src="@Url.Content("~/assets/img/home-carecall-dashboard.png")" alt="고독사 예방 안내" loading="lazy" />
                 </div>
             </article>
             <article class="sg-home-scenario sg-home-scenario--right">
                 <div class="sg-home-scenario-text">
-                    <img class="sg-home-scenario-icon" src="@string.Format(bqIcon, "2-3-maps-and-directories-icon")" alt="" width="96" height="96" />
+                    <span class="sg-home-scenario-icon sg-home-scenario-icon--admin" aria-hidden="true"><i class="fas fa-bullhorn"></i></span>
                     <h3 class="sg-home-h3-sm">행정 효율 향상</h3>
                     <p class="sg-home-body">소통이 살아나는 행정/정선군 전용 알림 솔루션<br />행정 소식부터 위급 상황전파까지</p>
-                    <ul class="sg-scenario-points" aria-label="행정 알림 안내">
-                        <li class="sg-scenario-point sg-scenario-point--map">
-                            <span class="sg-scenario-point-icon" aria-hidden="true"><i class="fas fa-map-marker-alt"></i></span>
-                            <span class="sg-scenario-point-copy">해당 공고 클릭 시 정선 지도에서 위치 확인</span>
+                    <ul class="sg-info-list sg-scenario-points" aria-label="행정 알림 안내">
+                        <li class="sg-info-item sg-scenario-point--map">
+                            <span class="sg-home-card-hl-ico" aria-hidden="true"><i class="fas fa-map-marker-alt"></i></span>
+                            <span class="sg-info-copy">
+                                <strong>해당 공고 클릭 시 정선 지도에서 위치 확인</strong>
+                            </span>
                         </li>
                     </ul>
                 </div>
@@ -480,27 +950,27 @@
             </article>
             <article class="sg-home-scenario sg-home-scenario--left">
                 <div class="sg-home-scenario-text">
-                    <img class="sg-home-scenario-icon" src="@string.Format(bqIcon, "2-4-real-time-scoreboard-icon")" alt="" width="96" height="96" />
+                    <span class="sg-home-scenario-icon sg-home-scenario-icon--care" aria-hidden="true"><i class="fas fa-heartbeat"></i></span>
                     <h3 class="sg-home-h3-sm">데이터 기반 돌봄</h3>
                     <p class="sg-home-body">정선군 어르신 인지건강을 위한 교육·운동 안내</p>
-                    <ul class="sg-scenario-points" aria-label="치매교육 알림">
-                        <li class="sg-scenario-point sg-scenario-point--edu">
-                            <span class="sg-scenario-point-icon" aria-hidden="true"><i class="fas fa-chalkboard-teacher"></i></span>
-                            <span class="sg-scenario-point-copy">
+                    <ul class="sg-info-list sg-scenario-points" aria-label="치매교육 알림">
+                        <li class="sg-info-item sg-scenario-point--edu">
+                            <span class="sg-home-card-hl-ico" aria-hidden="true"><i class="fas fa-chalkboard-teacher"></i></span>
+                            <span class="sg-info-copy">
                                 <strong>이번 주 치매예방교실</strong>
                                 <small>읍·면 복지관 · 보호자 동반 가능</small>
                             </span>
                         </li>
-                        <li class="sg-scenario-point sg-scenario-point--exercise">
-                            <span class="sg-scenario-point-icon" aria-hidden="true"><i class="fas fa-dumbbell"></i></span>
-                            <span class="sg-scenario-point-copy">
+                        <li class="sg-info-item sg-scenario-point--exercise">
+                            <span class="sg-home-card-hl-ico" aria-hidden="true"><i class="fas fa-dumbbell"></i></span>
+                            <span class="sg-info-copy">
                                 <strong>매일 10분 인지운동</strong>
                                 <small>큰글씨 동작 가이드 송출</small>
                             </span>
                         </li>
-                        <li class="sg-scenario-point sg-scenario-point--care">
-                            <span class="sg-scenario-point-icon" aria-hidden="true"><i class="fas fa-heartbeat"></i></span>
-                            <span class="sg-scenario-point-copy">
+                        <li class="sg-info-item sg-scenario-point--care">
+                            <span class="sg-home-card-hl-ico" aria-hidden="true"><i class="fas fa-heartbeat"></i></span>
+                            <span class="sg-info-copy">
                                 <strong>조기검진·상담 안내</strong>
                                 <small>보건소 치매안심센터 연계</small>
                             </span>
@@ -513,21 +983,27 @@
             </article>
             <article class="sg-home-scenario sg-home-scenario--right">
                 <div class="sg-home-scenario-text">
-                    <img class="sg-home-scenario-icon" src="@string.Format(bqIcon, "2-5-bulletin-board-icon")" alt="" width="96" height="96" />
+                    <span class="sg-home-scenario-icon sg-home-scenario-icon--weather" aria-hidden="true"><i class="fas fa-cloud-sun-rain"></i></span>
                     <h3 class="sg-home-h3-sm">날씨-사이니지 연계</h3>
                     <p class="sg-home-body">정선 하·동절기 취약계층 안전사고 예방 폭우알림</p>
-                    <ul class="sg-scenario-points" aria-label="날씨 안전 안내">
-                        <li class="sg-scenario-point sg-scenario-point--risk">
-                            <span class="sg-scenario-point-icon" aria-hidden="true"><i class="fas fa-shield-alt"></i></span>
-                            <span class="sg-scenario-point-copy">오늘 위험도</span>
+                    <ul class="sg-info-list sg-scenario-points" aria-label="날씨 안전 안내">
+                        <li class="sg-info-item sg-scenario-point--risk">
+                            <span class="sg-home-card-hl-ico" aria-hidden="true"><i class="fas fa-shield-alt"></i></span>
+                            <span class="sg-info-copy">
+                                <strong>오늘 위험도</strong>
+                            </span>
                         </li>
-                        <li class="sg-scenario-point sg-scenario-point--out">
-                            <span class="sg-scenario-point-icon" aria-hidden="true"><i class="fas fa-walking"></i></span>
-                            <span class="sg-scenario-point-copy">어르신 외출주의</span>
+                        <li class="sg-info-item sg-scenario-point--out">
+                            <span class="sg-home-card-hl-ico" aria-hidden="true"><i class="fas fa-walking"></i></span>
+                            <span class="sg-info-copy">
+                                <strong>어르신 외출주의</strong>
+                            </span>
                         </li>
-                        <li class="sg-scenario-point sg-scenario-point--cool">
-                            <span class="sg-scenario-point-icon" aria-hidden="true"><i class="fas fa-house-user"></i></span>
-                            <span class="sg-scenario-point-copy">냉방 쉼터</span>
+                        <li class="sg-info-item sg-scenario-point--cool">
+                            <span class="sg-home-card-hl-ico" aria-hidden="true"><i class="fas fa-house-user"></i></span>
+                            <span class="sg-info-copy">
+                                <strong>냉방 쉼터</strong>
+                            </span>
                         </li>
                     </ul>
                 </div>
@@ -587,13 +1063,13 @@
                 </div>
                 <div class="sg-home-tab-panel" id="create-3" role="tabpanel">
                     <img src="@Url.Content("~/assets/img/home-tab-engage.png")" alt="쉬운 참여·안내" loading="lazy" />
-                    <p class="sg-home-body">이동식·렌탈 사이니지 배치부터 철수, 콘텐츠 원격제어까지 알아서 관리</p>
+                    <p class="sg-home-body">큰글씨·쉬운 안내로 어르신도 바로 이해하고 참여할 수 있습니다.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <section class="sg-home-block sg-home-block--white">
+    <section class="sg-home-block sg-home-block--dark" id="manage">
         <div class="sg-home-wrap sg-home-text-center">
             <h2 class="sg-home-h2">간편한 콘텐츠 관리</h2>
             <p class="sg-home-lead">클라우드에서 콘텐츠를 쉽게 생성, 예약 및 푸시하여 사용자가 어디에 있든 최신 상태로 유지할 수 있습니다.</p>
@@ -605,84 +1081,10 @@
                 <p class="sg-home-body">행정국 담당자의 고품질 안내 메시지 제작 및 송출</p>
             </article>
             <article class="sg-home-manage-card">
-                <img src="@Url.Content("~/assets/img/home-manage-access.png")" alt="정보 취약층도" loading="lazy" />
-                <h3 class="sg-home-h3-sm">정보 취약층도</h3>
+                <img src="@Url.Content("~/assets/img/home-manage-access.png")" alt="정보 취약층도 쉽게" loading="lazy" />
+                <h3 class="sg-home-h3-sm">정보 취약층도 쉽게</h3>
                 <p class="sg-home-body">쉽게 알아볼 수 있는 행정 메시지</p>
             </article>
-        </div>
-    </section>
-
-    <section class="sg-home-block sg-home-block--white" id="carecall">
-        <div class="sg-home-wrap sg-home-text-center">
-            <p class="sg-home-eyebrow">개인별 통화 정리 · 월간 리포트</p>
-            <h2 class="sg-home-h2">AI 케어콜</h2>
-            <p class="sg-home-lead">통화 내용을 개인별로 정리하고, 한 달치를 한 장으로 모아 공무원에게 전달합니다.</p>
-        </div>
-
-        <div class="sg-home-wrap sg-carecall">
-            <div class="sg-carecall-hero">
-                <div class="sg-carecall-visual">
-                    <img src="@Url.Content("~/assets/img/home-carecall-monthly-report.png")" alt="AI 케어콜 월간 안부 리포트 — 개인별 통화 정리 한 페이지" loading="lazy" />
-                    <div class="sg-carecall-float" aria-hidden="true">
-                        <div class="sg-carecall-float-head">
-                            <span class="sg-carecall-live"><i class="fas fa-file-alt"></i> 월간 한 장 전달</span>
-                            <span>7월</span>
-                        </div>
-                        <ul class="sg-carecall-float-list">
-                            <li class="is-risk"><strong>김○○ 어르신</strong><span>통화 8회 · 주의 전달</span></li>
-                            <li><strong>박○○ 어르신</strong><span>통화 6회 · 안정</span></li>
-                            <li><strong>이○○ 어르신</strong><span>통화 7회 · 정기안부</span></li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="sg-carecall-copy">
-                    <p class="sg-carecall-kicker">한 페이지로 끝나는 월간 돌봄 보고</p>
-                    <h3 class="sg-carecall-title">AI 케어콜이 기록한 <em>개인별 통화</em>를 정리하고, 한 달 내용을 집약해 공무원이 바로 확인할 수 있는 <em>한 장 리포트</em>로 전달합니다.</h3>
-                    <p class="sg-carecall-desc">어르신의 통화 이력·건강·감정 흐름을 개인별로 모아 월간 요약으로 만들고, 담당 공무원에게 한 페이지로 전달해 현장 조치와 행정 보고를 빠르게 돕습니다.</p>
-                    <ol class="sg-carecall-steps" aria-label="케어콜 월간 전달 흐름">
-                        <li>
-                            <span class="sg-carecall-step-num">1</span>
-                            <span class="sg-carecall-step-body">
-                                <strong>개인별 통화 정리</strong>
-                                <small>통화 내용·상태 변화를 어르신별로 기록</small>
-                            </span>
-                        </li>
-                        <li>
-                            <span class="sg-carecall-step-num">2</span>
-                            <span class="sg-carecall-step-body">
-                                <strong>한 달 내용 집약</strong>
-                                <small>월간 통화·주의 건을 한눈에 요약</small>
-                            </span>
-                        </li>
-                        <li>
-                            <span class="sg-carecall-step-num">3</span>
-                            <span class="sg-carecall-step-body">
-                                <strong>공무원 한 페이지 전달</strong>
-                                <small>담당자가 바로 확인·조치할 수 있게 공유</small>
-                            </span>
-                        </li>
-                    </ol>
-                    <a href="@cmsTrialUrl" class="sg-home-btn sg-home-btn--primary sg-home-btn--lg">월간 리포트 살펴보기</a>
-                </div>
-            </div>
-
-            <div class="sg-carecall-cards">
-                <article class="sg-carecall-card">
-                    <span class="sg-carecall-card-icon" aria-hidden="true"><i class="fas fa-user-clock"></i></span>
-                    <h4>개인별 통화 정리</h4>
-                    <p>어르신마다 통화 이력과 건강·감정 메모를 개인 단위로 정리합니다.</p>
-                </article>
-                <article class="sg-carecall-card">
-                    <span class="sg-carecall-card-icon" aria-hidden="true"><i class="fas fa-calendar-check"></i></span>
-                    <h4>한 달 내용 집약</h4>
-                    <p>한 달간의 안부 통화를 모아 주의가 필요한 흐름까지 한눈에 요약합니다.</p>
-                </article>
-                <article class="sg-carecall-card sg-carecall-card--accent">
-                    <span class="sg-carecall-card-icon" aria-hidden="true"><i class="fas fa-share-square"></i></span>
-                    <h4>공무원 한 페이지 전달</h4>
-                    <p>집약된 월간 내용을 한 장으로 구성해 담당 공무원에게 바로 전달합니다.</p>
-                </article>
-            </div>
         </div>
     </section>
 
@@ -796,6 +1198,23 @@
 
     @Html.Partial("~/Views/Shared/_HomeFooter.cshtml")
 
+    <div class="sg-demo-modal" id="sg_demo_modal" hidden>
+        <div class="sg-demo-modal-backdrop" data-sg-demo-close tabindex="-1"></div>
+        <div class="sg-demo-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="sg_demo_modal_title">
+            <button type="button" class="sg-demo-modal-close" data-sg-demo-close aria-label="닫기"><i class="fas fa-times" aria-hidden="true"></i></button>
+            <p class="sg-demo-modal-badge"><i class="fas fa-tv" aria-hidden="true"></i> DEMO · 사이니지 송출 미리보기</p>
+            <div class="sg-demo-screen" data-demo-tone="warn">
+                <div class="sg-demo-screen-bg" aria-hidden="true"></div>
+                <div class="sg-demo-screen-icon" aria-hidden="true"><i class="fas fa-walking" data-demo-icon-el></i></div>
+                <h3 class="sg-demo-screen-title" id="sg_demo_modal_title">제목</h3>
+                <p class="sg-demo-screen-sub" data-demo-sub-el>부제</p>
+                <pre class="sg-demo-screen-body" data-demo-body-el></pre>
+                <p class="sg-demo-screen-meta" data-demo-meta-el></p>
+            </div>
+            <p class="sg-demo-modal-note">실제 단말에서는 큰글씨·고대비로 자동 송출됩니다.</p>
+        </div>
+    </div>
+
     <div class="sg-home-fab" aria-label="빠른 실행">
         <button type="button" class="sg-home-fab-btn sg-home-fab-btn--top" id="sg_scroll_top" aria-label="맨 위로" title="맨 위로" hidden>
             <i class="fas fa-chevron-up" aria-hidden="true"></i>
@@ -808,7 +1227,7 @@
     </div>
 
     <div class="sg-home-brand-toast" id="sg_home_brand_toast" role="status" aria-live="polite" aria-hidden="true">
-        <img src="@brandToastIconUrl" alt="" class="sg-home-brand-toast-icon" width="36" height="36" />
+        <img src="@brandToastIconUrl" alt="" class="sg-home-brand-toast-icon" width="40" height="40" />
         <span class="sg-home-brand-toast-addr">강원도 정선군 남면 415-1</span>
         <span class="sg-home-brand-toast-sep" aria-hidden="true"></span>
         <span class="sg-home-brand-toast-msg">수의계약우대 내용</span>
@@ -846,7 +1265,6 @@
     var chatForm = document.getElementById("sg_chat_form");
     var chatInput = document.getElementById("sg_chat_input");
     var chatBody = document.getElementById("sg_chat_body");
-    var brandLink = document.querySelector(".sg-home-brand");
     var brandToast = document.getElementById("sg_home_brand_toast");
 
     function setBrandToast(show) {
@@ -855,17 +1273,27 @@
         brandToast.setAttribute("aria-hidden", show ? "false" : "true");
     }
 
-    if (brandLink && brandToast) {
-        brandLink.addEventListener("mouseenter", function () { setBrandToast(true); });
-        brandLink.addEventListener("mouseleave", function () { setBrandToast(false); });
-        brandLink.addEventListener("focus", function () { setBrandToast(true); });
-        brandLink.addEventListener("blur", function () { setBrandToast(false); });
+    var brandTipHideTimer = null;
+
+    function showBrandTip() {
+        if (brandTipHideTimer) {
+            clearTimeout(brandTipHideTimer);
+            brandTipHideTimer = null;
+        }
+        setBrandToast(true);
+        brandTipHideTimer = setTimeout(function () {
+            setBrandToast(false);
+            brandTipHideTimer = null;
+        }, 2000);
     }
 
     function onScroll() {
-        if (!topBtn) return;
-        if (window.scrollY > 420) topBtn.removeAttribute("hidden");
-        else topBtn.setAttribute("hidden", "hidden");
+        var y = window.scrollY || window.pageYOffset || 0;
+        if (topBtn) {
+            if (y > 420) topBtn.removeAttribute("hidden");
+            else topBtn.setAttribute("hidden", "hidden");
+        }
+        if (y > 80) showBrandTip();
     }
 
     function setChatOpen(open) {
@@ -899,6 +1327,621 @@
 
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
+
+    document.querySelectorAll("[data-sg-efficiency]").forEach(function (root) {
+        var buttons = root.querySelectorAll("[data-eff]");
+        var details = root.querySelectorAll("[data-eff-detail]");
+        buttons.forEach(function (btn) {
+            btn.addEventListener("click", function () {
+                var key = btn.getAttribute("data-eff");
+                buttons.forEach(function (b) {
+                    var on = b === btn;
+                    b.classList.toggle("is-active", on);
+                    b.setAttribute("aria-pressed", on ? "true" : "false");
+                    b.setAttribute("aria-selected", on ? "true" : "false");
+                });
+                details.forEach(function (d) {
+                    var on = d.getAttribute("data-eff-detail") === key;
+                    d.classList.toggle("is-active", on);
+                    if (on) d.removeAttribute("hidden");
+                    else d.setAttribute("hidden", "hidden");
+                });
+            });
+        });
+    });
+
+    (function initSolutionDemoModal() {
+        var modal = document.getElementById("sg_demo_modal");
+        if (!modal) return;
+        var screen = modal.querySelector(".sg-demo-screen");
+        var titleEl = document.getElementById("sg_demo_modal_title");
+        var subEl = modal.querySelector("[data-demo-sub-el]");
+        var bodyEl = modal.querySelector("[data-demo-body-el]");
+        var metaEl = modal.querySelector("[data-demo-meta-el]");
+        var iconEl = modal.querySelector("[data-demo-icon-el]");
+        var lastFocus = null;
+
+        function openDemo(btn) {
+            lastFocus = btn;
+            var tone = btn.getAttribute("data-demo-tone") || "warn";
+            var icon = btn.getAttribute("data-demo-icon") || "fas fa-info-circle";
+            titleEl.textContent = btn.getAttribute("data-demo-title") || "";
+            subEl.textContent = btn.getAttribute("data-demo-sub") || "";
+            bodyEl.textContent = (btn.getAttribute("data-demo-body") || "").replace(/&#10;/g, "\n");
+            metaEl.textContent = btn.getAttribute("data-demo-meta") || "";
+            iconEl.className = icon;
+            screen.setAttribute("data-demo-tone", tone);
+            modal.removeAttribute("hidden");
+            document.body.classList.add("sg-demo-modal-open");
+            var closeBtn = modal.querySelector(".sg-demo-modal-close");
+            if (closeBtn) closeBtn.focus();
+        }
+
+        function closeDemo() {
+            modal.setAttribute("hidden", "hidden");
+            document.body.classList.remove("sg-demo-modal-open");
+            if (lastFocus && lastFocus.focus) lastFocus.focus();
+        }
+
+        document.querySelectorAll("[data-sg-demo-item]").forEach(function (btn) {
+            btn.addEventListener("click", function () { openDemo(btn); });
+        });
+        document.querySelectorAll("[data-sg-demo-more]").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+                var host = btn.parentElement;
+                if (!host) return;
+                var extras = host.querySelectorAll(".sg-demo-extra");
+                var open = btn.getAttribute("aria-expanded") === "true";
+                extras.forEach(function (el) {
+                    if (open) el.setAttribute("hidden", "hidden");
+                    else el.removeAttribute("hidden");
+                });
+                btn.setAttribute("aria-expanded", open ? "false" : "true");
+                btn.textContent = open ? "더보기" : "접기";
+            });
+        });
+        modal.querySelectorAll("[data-sg-demo-close]").forEach(function (el) {
+            el.addEventListener("click", closeDemo);
+        });
+        document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape" && !modal.hasAttribute("hidden")) closeDemo();
+        });
+    })();
+
+    (function initMapBoard() {
+        var board = document.getElementById("sg_map_board");
+        if (!board) return;
+        var api = board.getAttribute("data-map-api") || "/api/demo/map-events";
+        var pinsEl = document.getElementById("sg_map_pins");
+        var feedEl = document.getElementById("sg_map_feed_list");
+        var countEl = document.getElementById("sg_map_feed_count");
+        var selectedEl = document.getElementById("sg_map_selected");
+        var events = [];
+        var selectedId = null;
+
+        function esc(s) {
+            return String(s == null ? "" : s)
+                .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+        }
+
+        function selectEvent(id) {
+            selectedId = id;
+            var item = null;
+            for (var i = 0; i < events.length; i++) {
+                if (events[i].Id === id || events[i].id === id) { item = events[i]; break; }
+            }
+            if (!item) return;
+
+            var pins = pinsEl.querySelectorAll(".sg-map-pin");
+            for (var p = 0; p < pins.length; p++) {
+                var on = String(pins[p].getAttribute("data-id")) === String(id);
+                pins[p].classList.toggle("is-active", on);
+                pins[p].setAttribute("aria-pressed", on ? "true" : "false");
+            }
+            var feeds = feedEl.querySelectorAll(".sg-map-feed-item");
+            for (var f = 0; f < feeds.length; f++) {
+                var fon = String(feeds[f].getAttribute("data-id")) === String(id);
+                feeds[f].classList.toggle("is-active", fon);
+                feeds[f].setAttribute("aria-selected", fon ? "true" : "false");
+            }
+
+            var title = item.Title || item.title;
+            var town = item.Town || item.town;
+            var place = item.Place || item.place;
+            var summary = item.Summary || item.summary;
+            var target = item.BroadcastTarget || item.broadcastTarget;
+            var badge = item.FeedTag || item.feedTag || item.Badge || item.badge;
+
+            selectedEl.querySelector("[data-map-sel-badge]").textContent = badge + " · 선택됨";
+            selectedEl.querySelector("[data-map-sel-title]").textContent = title;
+            selectedEl.querySelector("[data-map-sel-place]").textContent = town + " · " + place;
+            selectedEl.querySelector("[data-map-sel-summary]").textContent = summary;
+            selectedEl.querySelector("[data-map-sel-target]").textContent = target;
+            selectedEl.removeAttribute("hidden");
+            selectedEl.classList.add("is-show");
+        }
+
+        function render(list) {
+            events = list || [];
+            if (countEl) countEl.textContent = "행사 " + events.length + "곳";
+            pinsEl.innerHTML = "";
+            feedEl.innerHTML = "";
+
+            events.forEach(function (e, idx) {
+                var id = e.Id != null ? e.Id : e.id;
+                var isLive = e.IsLive === true || e.isLive === true;
+                var badgeClass = e.BadgeClass || e.badgeClass || "";
+                var tones = ["pink", "warm", "mint", "lavender", "peach", "sky"];
+                var tone = tones[idx % tones.length];
+                var pin = document.createElement("button");
+                pin.type = "button";
+                pin.className = "sg-map-pin" + (isLive ? " is-live" : "");
+                pin.setAttribute("role", "listitem");
+                pin.setAttribute("data-id", id);
+                pin.setAttribute("aria-pressed", "false");
+                pin.style.setProperty("--x", e.X || e.x);
+                pin.style.setProperty("--y", e.Y || e.y);
+                pin.style.setProperty("--delay", e.Delay || e.delay || (0.2 + idx * 0.35) + "s");
+                pin.innerHTML =
+                    '<span class="sg-map-pin-pulse" aria-hidden="true"></span>' +
+                    '<span class="sg-map-pin-dot" aria-hidden="true"><i class="fas fa-map-marker-alt"></i></span>' +
+                    '<span class="sg-map-pin-card sg-map-pin-card--' + tone + '">' +
+                    '<span class="sg-map-pin-badge ' + esc(badgeClass) + '">' + esc(e.Badge || e.badge) + '</span>' +
+                    '<strong>' + esc(e.Title || e.title) + '</strong>' +
+                    '<small>' + esc((e.Town || e.town) + " · " + (e.Place || e.place)) + '</small>' +
+                    "</span>";
+                pin.addEventListener("click", function () { selectEvent(id); });
+                pinsEl.appendChild(pin);
+
+                var li = document.createElement("li");
+                li.className = "sg-map-feed-item" + (isLive ? " is-live" : "");
+                li.setAttribute("data-id", id);
+                li.setAttribute("role", "button");
+                li.setAttribute("tabindex", "0");
+                li.setAttribute("aria-selected", "false");
+                li.innerHTML =
+                    '<span class="sg-map-feed-dot"></span>' +
+                    '<span class="sg-map-feed-copy">' +
+                    "<strong>" + esc(e.Title || e.title) + "</strong>" +
+                    "<small>" + esc((e.Town || e.town) + " · " + (e.FeedNote || e.feedNote)) + "</small>" +
+                    "</span>" +
+                    '<span class="sg-map-feed-tag">' + esc(e.FeedTag || e.feedTag) + "</span>";
+                li.addEventListener("click", function () { selectEvent(id); });
+                li.addEventListener("keydown", function (ev) {
+                    if (ev.key === "Enter" || ev.key === " ") {
+                        ev.preventDefault();
+                        selectEvent(id);
+                    }
+                });
+                feedEl.appendChild(li);
+            });
+
+            if (events.length) {
+                var first = events[0];
+                selectEvent(first.Id != null ? first.Id : first.id);
+            }
+        }
+
+        if (window.jQuery) {
+            window.jQuery.getJSON(api)
+                .done(function (res) {
+                    if (res && res.success && res.events) render(res.events);
+                    else if (countEl) countEl.textContent = "행사 없음";
+                })
+                .fail(function () {
+                    if (countEl) countEl.textContent = "연동 실패";
+                });
+        } else {
+            var xhr = new XMLHttpRequest();
+            xhr.open("GET", api, true);
+            xhr.onload = function () {
+                try {
+                    var res = JSON.parse(xhr.responseText);
+                    if (res && res.success && res.events) render(res.events);
+                } catch (err) {
+                    if (countEl) countEl.textContent = "연동 실패";
+                }
+            };
+            xhr.onerror = function () { if (countEl) countEl.textContent = "연동 실패"; };
+            xhr.send();
+        }
+    })();
+
+    (function initWeatherLive() {
+        var root = document.getElementById("weather");
+        if (!root) return;
+        var api = root.getAttribute("data-weather-api") || "/WeatherApi.aspx";
+        var panel = document.getElementById("sg_wx_live");
+        var hoursEl = document.getElementById("sg_wx_hours");
+        var daysEl = document.getElementById("sg_wx_days");
+        var card = document.getElementById("sg_wx_card");
+        var refreshBtn = document.getElementById("sg_wx_refresh");
+        var iconBase = (function () {
+            var probe = panel.querySelector("[data-wx-icon]");
+            var src = probe && probe.getAttribute("src");
+            if (src) return src.replace(/wx-[a-z]+\.png(\?.*)?$/i, "");
+            return "/assets/img/weather/";
+        })();
+
+        function txt(sel, value, scope) {
+            var el = (scope || panel).querySelector(sel);
+            if (el) el.textContent = value == null || value === "" ? "—" : String(value);
+        }
+        function num(v, digits) {
+            if (v == null || v === "") return null;
+            var n = Number(v);
+            if (isNaN(n)) return null;
+            return typeof digits === "number" ? n.toFixed(digits) : String(n);
+        }
+        function iconKeyFrom(data) {
+            if (data && data.iconKey) return data.iconKey;
+            var pty = Number(data && data.ptyCode) || 0;
+            var sky = Number(data && data.skyCode) || 0;
+            if (pty === 3 || pty === 7) return "snow";
+            if (pty === 2 || pty === 6) return "sleet";
+            if (pty > 0) return "rain";
+            if (sky === 4) return "cloudy";
+            if (sky === 3) return "partly";
+            return "sunny";
+        }
+        function iconUrl(key) {
+            var map = {
+                sunny: "wx-sunny.png",
+                partly: "wx-partly.png",
+                cloudy: "wx-cloudy.png",
+                rain: "wx-rain.png",
+                snow: "wx-snow.png",
+                sleet: "wx-sleet.png",
+                wind: "wx-wind.png",
+                humidity: "wx-humidity.png"
+            };
+            return iconBase + (map[key] || map.partly);
+        }
+        function setIconImg(el, key) {
+            if (!el) return;
+            el.setAttribute("src", iconUrl(key || "partly"));
+        }
+        function hourTone(h) {
+            var pty = Number(h && h.ptyCode) || 0;
+            var sky = Number(h && h.skyCode) || 0;
+            if (pty > 0) return "is-rain";
+            if (sky === 1) return "is-clear";
+            if (sky === 4) return "is-overcast";
+            return "is-cloud";
+        }
+        function fmtTemp(v) {
+            if (v == null || v === "") return null;
+            var n = Number(v);
+            if (isNaN(n)) return null;
+            return Math.abs(n - Math.round(n)) < 0.05 ? String(Math.round(n)) : n.toFixed(1);
+        }
+        function dayTempText(d) {
+            if (!d) return "—";
+            var mn = fmtTemp(d.minTemp);
+            var mx = fmtTemp(d.maxTemp);
+            if (mn != null && mx != null) return mn + "/" + mx + "°";
+            if (mx != null) return mx + "°";
+            if (mn != null) return mn + "°";
+            var t = fmtTemp(d.temperatureC);
+            return t != null ? t + "°" : "—";
+        }
+        function renderHours(hours) {
+            if (!hoursEl) return;
+            hoursEl.innerHTML = "";
+            if (!hours || !hours.length) {
+                hoursEl.innerHTML = "<li><span class=\"sg-wx-h-time\">—</span><span class=\"sg-wx-h-cond\">예보 없음</span></li>";
+                return;
+            }
+            hours.forEach(function (h) {
+                var li = document.createElement("li");
+                li.className = hourTone(h);
+                var t = fmtTemp(h.temperatureC);
+                var key = iconKeyFrom(h);
+                li.innerHTML =
+                    '<span class="sg-wx-h-time">' + (h.timeLabel || "") + "</span>" +
+                    '<img class="sg-wx-h-ico" src="' + iconUrl(key) + '" alt="" width="48" height="48" />' +
+                    '<span class="sg-wx-h-temp">' + (t != null ? t + "°" : "—") + "</span>" +
+                    '<span class="sg-wx-h-cond">' + (h.conditionText || "") + "</span>";
+                hoursEl.appendChild(li);
+            });
+        }
+        function renderDays(days) {
+            if (!daysEl) return;
+            daysEl.innerHTML = "";
+            if (!days || !days.length) {
+                daysEl.innerHTML = "<li class=\"sg-wx-d-empty\">일별 예보 없음</li>";
+                return;
+            }
+            days.slice(0, 7).forEach(function (d, i) {
+                var li = document.createElement("li");
+                li.className = hourTone(d) + (i === 0 ? " is-today" : "");
+                var key = iconKeyFrom(d);
+                var mx = fmtTemp(d.maxTemp != null ? d.maxTemp : d.temperatureC);
+                var mn = fmtTemp(d.minTemp);
+                li.innerHTML =
+                    '<span class="sg-wx-d-label">' + (d.label || "") + "</span>" +
+                    '<img class="sg-wx-d-ico" src="' + iconUrl(key) + '" alt="" width="48" height="48" />' +
+                    '<span class="sg-wx-d-temps">' +
+                        '<span class="sg-wx-d-temp sg-wx-d-temp--max">' + (mx != null ? mx + "°" : "—") + "</span>" +
+                        '<span class="sg-wx-d-temp sg-wx-d-temp--min">' + (mn != null ? mn + "°" : "—") + "</span>" +
+                    "</span>" +
+                    '<span class="sg-wx-d-cond">' + (d.conditionText || "") + "</span>";
+                daysEl.appendChild(li);
+            });
+        }
+        function applyCard(data) {
+            if (!card) return;
+            var loc = data.location || "정선";
+            var shortLoc = loc.indexOf("정선") >= 0 ? "정선" : loc;
+            txt("[data-card-loc]", shortLoc, card);
+            var temp = fmtTemp(data.temperatureC);
+            txt("[data-card-temp]", temp != null ? temp : "—", card);
+            txt("[data-card-cond]", data.success ? (data.conditionText || "—") : (data.message || "조회 실패"), card);
+            setIconImg(card.querySelector("[data-card-icon]"), iconKeyFrom(data));
+
+            var metaParts = [];
+            metaParts.push("오늘");
+            var today = (data.days || []).filter(function (d) { return d.dayOffset === 0; })[0]
+                || (data.days && data.days[0]);
+            if (today && today.maxTemp != null) metaParts.push("최고 " + fmtTemp(today.maxTemp) + "℃");
+            if (today && today.minTemp != null) metaParts.push("최저 " + fmtTemp(today.minTemp) + "℃");
+            var reh = num(data.humidityPct, 0);
+            if (reh != null) metaParts.push("습도 " + reh + "%");
+            txt("[data-card-meta]", metaParts.join(" · "), card);
+
+            var days = data.days || [];
+            for (var i = 0; i < 3; i++) {
+                var slot = card.querySelector('[data-card-day="' + i + '"]');
+                if (!slot) continue;
+                var d = days[i];
+                var lab = slot.querySelector(".sg-wx-day-label");
+                var ic = slot.querySelector("[data-card-day-icon]");
+                var maxEl = slot.querySelector("[data-card-day-max]");
+                var minEl = slot.querySelector("[data-card-day-min]");
+                if (!d) {
+                    if (maxEl) maxEl.textContent = "—";
+                    if (minEl) minEl.textContent = "—";
+                    continue;
+                }
+                if (lab) lab.textContent = d.label || lab.textContent;
+                setIconImg(ic, iconKeyFrom(d));
+                var mx = fmtTemp(d.maxTemp != null ? d.maxTemp : d.temperatureC);
+                var mn = fmtTemp(d.minTemp);
+                if (maxEl) maxEl.textContent = mx != null ? mx + "°" : "—";
+                if (minEl) minEl.textContent = mn != null ? mn + "°" : "—";
+                slot.classList.toggle("is-today", i === 0 || d.dayOffset === 0);
+            }
+            var week = card.querySelector("[data-card-week] .sg-wx-day-temp");
+            if (week) week.textContent = data.midAvailable ? "중기+" : "한눈에";
+        }
+        function apply(data) {
+            if (!data) return;
+            panel.classList.toggle("is-error", !data.success);
+            panel.setAttribute("data-sky", String(data.skyCode != null ? data.skyCode : 3));
+            panel.setAttribute("data-pty", String(data.ptyCode != null ? data.ptyCode : 0));
+            txt("[data-wx-place]", data.location || "정선군");
+            var temp = fmtTemp(data.temperatureC);
+            txt("[data-wx-temp]", temp != null ? temp : "—");
+            txt("[data-wx-cond]", data.success ? (data.conditionText || "—") : (data.message || "조회 실패"));
+            var meta = [];
+            if (data.observedAt) meta.push(data.observedAt);
+            if (data.fetchedAt) meta.push("갱신 " + data.fetchedAt);
+            txt("[data-wx-meta]", meta.join(" · "));
+            var reh = num(data.humidityPct, 0);
+            txt("[data-wx-reh]", reh != null ? reh + "%" : "—");
+            var wsd = num(data.windSpeedMs, 1);
+            txt("[data-wx-wsd]", wsd != null ? wsd + " m/s" : "—");
+            txt("[data-wx-vec]", data.windDirText || "");
+            txt("[data-wx-rn1]", data.rainfall1h || "—");
+            txt("[data-wx-sky]", data.skyText && data.skyText !== "—" ? data.skyText : (data.ptyText || "—"));
+            setIconImg(panel.querySelector("[data-wx-icon]"), iconKeyFrom(data));
+            renderHours(data.hours);
+            renderDays(data.days);
+            applyCard(data);
+        }
+        function load(force) {
+            var url = api + (force ? (api.indexOf("?") >= 0 ? "&" : "?") + "refresh=true" : "");
+            if (refreshBtn) refreshBtn.disabled = true;
+            if (window.fetch) {
+                fetch(url, { credentials: "same-origin" })
+                    .then(function (r) { return r.json(); })
+                    .then(apply)
+                    .catch(function () {
+                        apply({ success: false, message: "기상 데이터를 불러오지 못했습니다.", location: "정선군", hours: [], days: [] });
+                    })
+                    .then(function () { if (refreshBtn) refreshBtn.disabled = false; });
+            } else {
+                var xhr = new XMLHttpRequest();
+                xhr.open("GET", url, true);
+                xhr.onload = function () {
+                    try { apply(JSON.parse(xhr.responseText)); }
+                    catch (e) { apply({ success: false, message: "기상 데이터를 불러오지 못했습니다.", hours: [], days: [] }); }
+                    if (refreshBtn) refreshBtn.disabled = false;
+                };
+                xhr.onerror = function () {
+                    apply({ success: false, message: "기상 데이터를 불러오지 못했습니다.", hours: [], days: [] });
+                    if (refreshBtn) refreshBtn.disabled = false;
+                };
+                xhr.send();
+            }
+        }
+        if (refreshBtn) refreshBtn.addEventListener("click", function () { load(true); });
+        load(false);
+        setInterval(function () { load(false); }, 10 * 60 * 1000);
+    })();
+
+    (function initWelfareBoard() {
+        var root = document.getElementById("welfare-board");
+        if (!root) return;
+        var weatherApi = root.getAttribute("data-weather-api") || "/WeatherApi.aspx";
+        var eventsApi = (root.getAttribute("data-events-api") || "").trim();
+        var iconBase = root.getAttribute("data-icon-base") || "/assets/img/weather/";
+        if (iconBase.slice(-1) !== "/") iconBase += "/";
+        var clockEl = root.querySelector("[data-wb-clock]");
+        var daysEl = document.getElementById("sg_wb_days");
+        var newsEl = document.getElementById("sg_wb_news");
+        var clinicEl = document.getElementById("sg_wb_clinic");
+        var clinicLabel = root.querySelector("[data-wb-clinic-label]");
+
+        var demoNews = [
+            "2024년 노인일자리 참여자 모집 안내",
+            "건강증진 프로그램 신규 회원 모집",
+            "6월 문화여가 프로그램 일정 안내",
+            "정선군 어르신 효도 지원 사업 안내"
+        ];
+        var demoClinic = [
+            { badge: "내과 진료", whenHtml: "5. 27. <em>(월)</em> 오전 10:00~12:00" },
+            { badge: "한방 진료", whenHtml: "5. 28. <em>(화)</em> 오전 10:00~12:00" },
+            { badge: "치과 진료", whenHtml: "5. 30. <em>(목)</em> 오후 2:00~4:00" }
+        ];
+
+        function pad(n) { return n < 10 ? "0" + n : String(n); }
+        function weekKo(d) { return ["일", "월", "화", "수", "목", "금", "토"][d.getDay()]; }
+        function ampmKo(h) {
+            if (h === 0) return { label: "오전", h: 12 };
+            if (h < 12) return { label: "오전", h: h };
+            if (h === 12) return { label: "오후", h: 12 };
+            return { label: "오후", h: h - 12 };
+        }
+        function tickClock() {
+            if (!clockEl) return;
+            var now = new Date();
+            var ap = ampmKo(now.getHours());
+            var text = now.getFullYear() + ". " + (now.getMonth() + 1) + ". " + now.getDate()
+                + ". (" + weekKo(now) + ") " + ap.label + " " + ap.h + ":" + pad(now.getMinutes());
+            clockEl.textContent = text;
+            clockEl.setAttribute("datetime", now.toISOString());
+        }
+        function fmtTemp(v) {
+            if (v == null || v === "") return null;
+            var n = Number(v);
+            if (isNaN(n)) return null;
+            return Math.abs(n - Math.round(n)) < 0.05 ? String(Math.round(n)) : n.toFixed(1);
+        }
+        function iconKey(d) {
+            if (d && d.iconKey) return d.iconKey;
+            var pty = Number(d && d.ptyCode) || 0;
+            var sky = Number(d && d.skyCode) || 0;
+            if (pty === 3 || pty === 7) return "snow";
+            if (pty === 2 || pty === 6) return "sleet";
+            if (pty > 0) return "rain";
+            if (sky === 4) return "cloudy";
+            if (sky === 3) return "partly";
+            return "sunny";
+        }
+        function iconUrl(key) {
+            var map = {
+                sunny: "wx-sunny.png", partly: "wx-partly.png", cloudy: "wx-cloudy.png",
+                rain: "wx-rain.png", snow: "wx-snow.png", sleet: "wx-sleet.png"
+            };
+            return iconBase + (map[key] || map.partly);
+        }
+        function setTxt(sel, v) {
+            var el = root.querySelector(sel);
+            if (el) el.textContent = v == null || v === "" ? "—" : String(v);
+        }
+        function renderNews(items) {
+            if (!newsEl) return;
+            newsEl.innerHTML = "";
+            (items || []).forEach(function (t) {
+                var li = document.createElement("li");
+                li.textContent = typeof t === "string" ? t : (t.title || t.text || "");
+                newsEl.appendChild(li);
+            });
+        }
+        function renderClinic(items, label) {
+            if (clinicLabel && label) clinicLabel.textContent = label;
+            if (!clinicEl) return;
+            clinicEl.innerHTML = "";
+            (items || []).forEach(function (it) {
+                var li = document.createElement("li");
+                li.innerHTML =
+                    '<span class="sg-welfare-clinic-badge">' + (it.badge || it.category || "안내") + "</span>" +
+                    '<span class="sg-welfare-clinic-when">' + (it.whenHtml || it.when || it.schedule || "") + "</span>";
+                clinicEl.appendChild(li);
+            });
+        }
+        function renderDays(days) {
+            if (!daysEl) return;
+            daysEl.innerHTML = "";
+            var list = (days || []).filter(function (d) { return Number(d.dayOffset) >= 1; }).slice(0, 4);
+            if (!list.length) list = (days || []).slice(0, 4);
+            list.forEach(function (d) {
+                var mx = fmtTemp(d.maxTemp != null ? d.maxTemp : d.temperatureC);
+                var mn = fmtTemp(d.minTemp);
+                var li = document.createElement("li");
+                li.innerHTML =
+                    '<span class="sg-wb-d-label">' + (d.weekday || d.label || "") + "</span>" +
+                    '<img src="' + iconUrl(iconKey(d)) + '" alt="" width="48" height="48" />' +
+                    '<span class="sg-wb-d-temps">' +
+                        '<span class="sg-wb-d-max">' + (mx != null ? mx + "°C" : "—") + "</span>" +
+                        '<span class="sg-wb-d-min">' + (mn != null ? mn + "°C" : "—") + "</span>" +
+                    "</span>";
+                daysEl.appendChild(li);
+            });
+        }
+        function applyWeather(data) {
+            if (!data || !data.success) {
+                setTxt("[data-wb-cond]", (data && data.message) || "조회 실패");
+                return;
+            }
+            var temp = fmtTemp(data.temperatureC);
+            setTxt("[data-wb-temp]", temp != null ? temp : "—");
+            setTxt("[data-wb-cond]", data.conditionText || "—");
+            setTxt("[data-wb-feel]", temp != null ? temp : "—");
+            var reh = data.humidityPct != null ? Math.round(Number(data.humidityPct)) : null;
+            setTxt("[data-wb-reh]", reh != null && !isNaN(reh) ? reh : "—");
+            var pop = null;
+            if (data.hours && data.hours.length && data.hours[0].popPct != null)
+                pop = Math.round(Number(data.hours[0].popPct));
+            setTxt("[data-wb-pop]", pop != null && !isNaN(pop) ? pop : "—");
+            setTxt("[data-wb-dust]", "보통 (35)");
+            var icon = root.querySelector("[data-wb-icon]");
+            if (icon) icon.setAttribute("src", iconUrl(iconKey(data)));
+            renderDays(data.days);
+        }
+        function loadWeather() {
+            var url = weatherApi + (weatherApi.indexOf("?") >= 0 ? "&" : "?") + "t=" + Date.now();
+            if (window.fetch) {
+                fetch(url, { credentials: "same-origin" })
+                    .then(function (r) { return r.json(); })
+                    .then(applyWeather)
+                    .catch(function () { applyWeather({ success: false, message: "기상 조회 실패" }); });
+            }
+        }
+        function loadEvents() {
+            function useDemo() {
+                renderNews(demoNews);
+                var m = new Date().getMonth() + 1;
+                renderClinic(demoClinic, m + "월 진료 일정");
+            }
+            if (!eventsApi) { useDemo(); return; }
+            if (!window.fetch) { useDemo(); return; }
+            fetch(eventsApi, { credentials: "same-origin" })
+                .then(function (r) { return r.json(); })
+                .then(function (data) {
+                    if (!data || data.success === false) { useDemo(); return; }
+                    var news = data.news || data.notices || [];
+                    var clinic = data.clinic || data.schedules || data.events || [];
+                    if (!news.length && !clinic.length) { useDemo(); return; }
+                    if (news.length) renderNews(news);
+                    else renderNews(demoNews);
+                    if (clinic.length) renderClinic(clinic, data.clinicLabel || data.label || null);
+                    else {
+                        var m = new Date().getMonth() + 1;
+                        renderClinic(demoClinic, m + "월 진료 일정");
+                    }
+                })
+                .catch(useDemo);
+        }
+
+        tickClock();
+        setInterval(tickClock, 30 * 1000);
+        loadWeather();
+        loadEvents();
+        setInterval(loadWeather, 10 * 60 * 1000);
+    })();
 
     if (chatToggle) {
         chatToggle.addEventListener("click", function () {
